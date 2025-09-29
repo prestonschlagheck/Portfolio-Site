@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
+import NextImage from 'next/image';
 
 type SoftwareItem = { name: string; slug: string };
 const SOFTWARES: SoftwareItem[] = [
@@ -168,10 +169,12 @@ const SoftwareSection = () => {
       >
         {!imageError && currentSrc ? (
           <>
-            <img
+            <NextImage
               key={`${item.slug}-${currentSrc}`}
               src={currentSrc}
               alt={`${item.name} logo`}
+              width={100}
+              height={60}
               className={`object-contain brightness-0 invert transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
               style={{ 
                 maxWidth: logoSize.maxWidth, 
