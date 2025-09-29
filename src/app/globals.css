@@ -114,12 +114,12 @@ h3, h4, h5, h6 {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(104, 205, 88, 0.6);
+  background: #1a1c1d;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(104, 205, 88, 0.8);
+  background: #2a2c2d;
 }
 
 /* Custom animations */
