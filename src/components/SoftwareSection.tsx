@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 type SoftwareItem = { name: string; slug: string };
@@ -28,10 +28,30 @@ const SOFTWARES: SoftwareItem[] = [
 const SoftwareSection = () => {
   const prefersReducedMotion = useReducedMotion();
 
+  // Preload problematic logos
+  React.useEffect(() => {
+    const problematicLogos = ['railway', 'openai', 'xai'];
+    problematicLogos.forEach(slug => {
+      const img = new Image();
+      img.src = `/logos/${slug}.svg`;
+      // Preload backup PNG as well
+      const imgPng = new Image();
+      imgPng.src = `/logos/${slug}.png`;
+    });
+  }, []);
+
   const Logo = ({ item }: { item: SoftwareItem }) => {
     const [srcIndex, setSrcIndex] = useState(0);
     const [imageError, setImageError] = useState(false);
-    const sources = [
+    const [loadTimeout, setLoadTimeout] = useState<NodeJS.Timeout | null>(null);
+    
+    // Special handling for problematic logos - prioritize SVG for these
+    const isProblematicLogo = ['railway', 'openai', 'xai'].includes(item.slug);
+    const sources = isProblematicLogo ? [
+      `/logos/${item.slug}.svg`,
+      `/logos/${item.slug}.png`,
+      `/logos/${item.slug}.webp`,
+    ] : [
       `/logos/${item.slug}.png`,
       `/logos/${item.slug}.svg`,
       `/logos/${item.slug}.webp`,
@@ -110,18 +130,35 @@ const SoftwareSection = () => {
     const logoSpacing = getLogoSpacing(item.slug);
     
     const handleImageError = () => {
+      if (loadTimeout) clearTimeout(loadTimeout);
       if (srcIndex < sources.length - 1) {
         // Try next source
-        setSrcIndex(srcIndex + 1);
+        setSrcIndex(prev => prev + 1);
       } else {
         // All sources failed, show text fallback
         setImageError(true);
       }
     };
+
+    const handleImageLoad = () => {
+      if (loadTimeout) clearTimeout(loadTimeout);
+    };
+
+    // Set timeout for loading
+    React.useEffect(() => {
+      const timeout = setTimeout(() => {
+        handleImageError();
+      }, 5000); // 5 second timeout
+      setLoadTimeout(timeout);
+
+      return () => {
+        if (timeout) clearTimeout(timeout);
+      };
+    }, [currentSrc, item.name]);
     
     return (
       <div 
-        className="flex-shrink-0 flex items-center justify-center" 
+        className="flex-shrink-0 flex items-center justify-center relative" 
         style={{ 
           marginRight: logoSpacing, 
           minWidth: '100px', 
@@ -130,6 +167,7 @@ const SoftwareSection = () => {
       >
         {!imageError && currentSrc ? (
           <img
+            key={`${item.slug}-${srcIndex}`}
             src={currentSrc}
             alt={`${item.name} logo`}
             className="object-contain brightness-0 invert"
@@ -143,6 +181,8 @@ const SoftwareSection = () => {
               marginLeft: logoSize.marginLeft || '0px'
             }}
             onError={handleImageError}
+            onLoad={handleImageLoad}
+            loading="eager"
             draggable={false}
           />
         ) : (
