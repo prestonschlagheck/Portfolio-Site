@@ -6,8 +6,26 @@ import Image from 'next/image';
 
 const projects = [
   {
+    title: "CogNodes Website",
+    description: "Built a comprehensive website and sales platform for CogNodes, an AI automation company specializing in business scaling solutions. Developed conversion-focused landing pages showcasing AI receptionist services and automated quote generation.",
+    technologies: ["Next.js", "React", "TypeScript"],
+    timeline: "3 months",
+    teamSize: "Solo project",
+    status: "Completed",
+    link: "https://cognodes.vercel.app/"
+  },
+  {
+    title: "Lipid 360 Learning Center",
+    description: "Created a comprehensive healthcare education platform featuring interactive modules and clinical resources for cardiovascular medicine professionals. Developed user-friendly interface with seamless navigation and responsive design.",
+    technologies: ["Next.js", "React", "TypeScript"],
+    timeline: "4 months",
+    teamSize: "Solo project",
+    status: "Completed",
+    link: "https://lipid360-lc.vercel.app/"
+  },
+  {
     title: "Riggy's Truck Parking Website",
-    description: "Modernized user interface and payment processing system for a truck parking company, enabling streamlined booking experiences and enhanced online presence. Implemented optimized payment flows to reduce transaction steps and improve overall user satisfaction.",
+    description: "Modernized user interface and payment processing system for a truck parking company, enabling streamlined booking experiences. Implemented optimized payment flows to reduce transaction steps and improve user satisfaction.",
     technologies: ["HTML", "PHP", "WordPress"],
     timeline: "3 months",
     teamSize: "Solo project",
@@ -16,7 +34,7 @@ const projects = [
   },
   {
     title: "Customizable Personal Portfolio",
-    description: "A design-focused, user-friendly portfolio built with numerous languages. This project showcases a user's progress and interest in a visually engaging and accessible way. If you are interested in having your own custom portfolio, please reach out.",
+    description: "A design-focused, user-friendly portfolio built with modern web technologies showcasing user progress in a visually engaging way. Features accessible design patterns and customizable components for personal branding.",
     technologies: ["Next.js", "React", "TypeScript"],
     timeline: "2 months",
     teamSize: "Solo project",
@@ -25,7 +43,7 @@ const projects = [
   },
   {
     title: "TIANS Website",
-    description: "Designed and developed the website for Trinity Institute for Applied Neuroscience and Spirituality (TIANS). Created a modern, accessible interface focusing on user experience and content presentation.",
+    description: "Designed and developed the website for Trinity Institute for Applied Neuroscience and Spirituality. Created a modern, accessible interface focusing on user experience and content presentation.",
     technologies: ["HTML", "Wix"],
     timeline: "3 months",
     teamSize: "Solo project",
@@ -34,29 +52,13 @@ const projects = [
   },
   {
     title: "G.AI.NS Investment Advisor",
-    description: "A financial dashboard powered by OpenAI that provides short-term investment recommendations based on real-time market analysis. Features AI-driven insights and personalized trading suggestions tailored to user preferences.",
+    description: "A financial dashboard powered by OpenAI providing short-term investment recommendations based on real-time market analysis. Features AI-driven insights and personalized trading suggestions tailored to user preferences.",
     technologies: ["Next.js", "React", "OpenAI API"],
     timeline: "4 months",
     teamSize: "Solo project",
     status: "In Progress",
     link: "https://gainsinvest.com"
   },
-  {
-    title: "Tickr",
-    description: "A streamlined event management platform that enables organizations to generate and manage unique QR codes for member check-ins. Features customizable event creation, real-time attendance tracking, and secure member verification.",
-    technologies: ["React", "Node.js", "QR API"],
-    timeline: "5 months",
-    teamSize: "Solo project",
-    status: "In Progress"
-  },
-  {
-    title: "Bread",
-    description: "A comprehensive financial flow chart application that enables users to upload and analyze spending, income, and financial data through interactive inflows and outflows visualizations. Designed to provide clear insights into spending patterns and support informed financial decision-making.",
-    technologies: ["React", "Node.js", "Chart.js"],
-    timeline: "4 months",
-    teamSize: "Solo project",
-    status: "In Progress"
-  }
 ];
 
 const ProjectsSection = () => {
@@ -102,8 +104,13 @@ const ProjectsSection = () => {
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
                 whileHover={{ y: -5 }}
-                className="glass rounded-2xl relative"
+                className={`glass rounded-2xl relative ${project.status === "Completed" && project.link ? 'cursor-pointer' : ''}`}
                 style={{ padding: '20px' }}
+                onClick={() => {
+                  if (project.status === "Completed" && project.link) {
+                    window.open(project.link, '_blank', 'noopener,noreferrer');
+                  }
+                }}
               >
                 {/* External Link Arrow for Completed Projects */}
                 {project.status === "Completed" && project.link && (
@@ -111,7 +118,8 @@ const ProjectsSection = () => {
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="absolute top-3 right-3 w-7 h-7 bg-[#1a1a1a]/60 hover:bg-[#1a1a1a]/80 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110 group"
+                    className="absolute top-3 right-3 w-7 h-7 bg-[#1a1a1a]/60 hover:bg-[#1a1a1a]/80 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110 group z-10"
+                    onClick={(e) => e.stopPropagation()}
                   >
                     <ExternalLink size={14} className="text-[#a1a1aa] group-hover:text-white" />
                   </a>
@@ -140,14 +148,33 @@ const ProjectsSection = () => {
                       </div>
                     )}
                     <div className="flex items-center gap-2">
-                      <Image
-                        src="/profile-new.png"
-                        alt="Profile"
-                        width={24}
-                        height={24}
-                        className="rounded-full grayscale"
-                      />
-                      <span className="text-sm text-[#82868e]">1 Developer</span>
+                      {project.title === "Riggy's Truck Parking Website" ? (
+                        <div className="flex items-center">
+                          <Image
+                            src="/profile-new.png"
+                            alt="Profile"
+                            width={24}
+                            height={24}
+                            className="rounded-full grayscale z-10 relative"
+                          />
+                          <div className="w-6 h-6 bg-gray-400 rounded-full -ml-6 flex items-center justify-center border-2 border-[#0a0b0c]">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-gray-300">
+                              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
+                            </svg>
+                          </div>
+                        </div>
+                      ) : (
+                        <Image
+                          src="/profile-new.png"
+                          alt="Profile"
+                          width={24}
+                          height={24}
+                          className="rounded-full grayscale"
+                        />
+                      )}
+                      <span className="text-sm text-[#82868e]">
+                        {project.title === "Riggy's Truck Parking Website" ? "2 Developers" : "1 Developer"}
+                      </span>
                     </div>
                   </div>
                 </div>
@@ -173,9 +200,9 @@ const ProjectsSection = () => {
                 <div style={{ marginBottom: '9px' }}>
                   <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Objectives</h4>
                   <div className="space-y-4">
-                    {project.description.split('. ').slice(0, 3).map((point, pointIndex) => (
+                    {project.description.split('. ').slice(0, 2).map((point, pointIndex) => (
                       <div key={pointIndex} className="flex items-start gap-3">
-                        <div className="w-1.5 h-1.5 bg-[#68cd58] rounded-full flex-shrink-0" style={{ marginTop: '9px' }}></div>
+                        <div className="w-1.5 h-1.5 bg-[#68cd58] rounded-full flex-shrink-0" style={{ marginTop: '8px' }}></div>
                         <p className="text-sm text-[#82868e] leading-relaxed">
                           {point.endsWith('.') ? point : point + '.'}
                         </p>

@@ -134,7 +134,7 @@ const InterestsSection = () => {
 
             {/* Resume */}
             <motion.a
-              href="/resume.pdf"
+              href="/preston_schlagheck_resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 30 }}

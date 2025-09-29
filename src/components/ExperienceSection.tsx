@@ -25,84 +25,94 @@ interface TagConfig {
 
 const experiences: Experience[] = [
   {
+    title: "Generative & Agentic AI Integrations Intern",
+    company: "US HealthConnect, Inc.",
+    location: "Fort Washington, Pennsylvania",
+    period: "Sep 2025 - Present",
+    description: "Engineered AI automation agents and designed UX features, reducing drafting time by 20% and increasing session time by 25%.",
+    technologies: [],
+    current: true,
+    type: "internship",
+    category: 'web-development'
+  },
+  {
     title: "Web Developer",
     company: "Direct Journeyline Holdings, LLC",
     location: "Knoxville, Tennessee",
     period: "Jul 2025 - Present",
-    description: "Maintain booking-integrated websites and streamline backend workflows to reduce manual reporting.",
+    description: "Designed revenue-driving web pages with analytics tracking, reducing click-path length by 50%.",
     technologies: [],
     current: true,
     category: 'web-development'
+  },
+  {
+    title: "Monster Energy Collegiate Ambassador",
+    company: "Monster Beverage Corporation",
+    location: "Corona, California",
+    period: "Aug 2025 - Present",
+    description: "Executed campus marketing campaigns, expanding product trials by 400+ units per event.",
+    technologies: [],
+    current: true,
+    category: 'service'
+  },
+  {
+    title: "Alpha Fund Chair",
+    company: "Alpha Kappa Psi - Beta Upsilon",
+    location: "Columbia, South Carolina",
+    period: "Mar 2025 - Present",
+    description: "Managed $22K student investment portfolio on pace to beat 8% annual return target.",
+    technologies: [],
+    current: true,
+    category: 'leadership'
   },
   {
     title: "Bar Back",
     company: "BAR New Haven",
     location: "New Haven, Connecticut",
     period: "Jun 2025 - Aug 2025",
-    description: "Assisting bartenders, servers, and wait staff to ensure efficiency internally.",
+    description: "Supported bartenders and wait staff to maintain high-efficiency service standards.",
     technologies: [],
     current: false,
     category: 'service'
   },
   {
-    title: "Member Services Associate",
+    title: "Member Services & Operations Associate",
     company: "Madison Country Club",
     location: "Madison, Connecticut",
-    period: "May 2025 - Jul 2025",
-    description: "Managed daily transactions, scheduled tee times, and served as primary contact for 500+ club members.",
+    period: "Apr 2022 - Jun 2025",
+    description: "Managed $10K+ daily transactions and coordinated 12+ annual tournaments with 8-12 staff.",
     technologies: [],
     current: false,
     category: 'service'
   },
   {
-    title: "Outside Operations Assistant",
-    company: "Madison Country Club",
-    location: "Madison, Connecticut",
-    period: "Apr 2022 - May 2025",
-    description: "Planned and coordinated 14 major tournaments and social events annually while overseeing 100 daily tee times and maintaining a fleet of 50 golf carts.",
-    technologies: [],
-    current: false,
-    type: "previous",
-    category: 'service'
-  },
-  {
-    title: "Web Developer",
+    title: "Web Development Intern",
     company: "Guilford Fund For Education",
     location: "Guilford, Connecticut",
-    period: "Oct 2021 - Dec 2024",
-    description: "Developed 30 web pages and managed email campaigns reaching 750+ subscribers while securing 40+ sponsors.",
+    period: "Jun 2021 - Dec 2024",
+    description: "Developed 30+ web pages with analytics and secured 40+ sponsors reaching 750+ subscribers.",
     technologies: [],
     current: false,
     type: "internship",
     category: 'web-development'
   },
   {
-    title: "Summer Research Intern",
+    title: "Neuroscience Research Intern",
     company: "Trinity Institute for Applied Neuroscience & Spirituality",
-    location: "New Haven, Connecticut",
+    location: "Branford, Connecticut",
     period: "Jun 2021 - Aug 2021",
-    description: "Designed organization website and conducted analysis of 10 academic studies with visual enhancement.",
+    description: "Analyzed 10 academic studies for external publications and redesigned website, boosting session time by 38%.",
     technologies: [],
     current: false,
     type: "internship",
     category: 'internships'
   },
   {
-    title: "Alpha Fund Chair",
-    company: "Alpha Kappa Psi - Beta Upsilon",
-    location: "Columbia, South Carolina",
-    period: "Jun 2025 - Present",
-    description: "Leading fundraising initiatives and managing financial resources for fraternity chapter operations.",
-    technologies: [],
-    current: true,
-    category: 'leadership'
-  },
-  {
-    title: "Graphic & Apparel Design Chair",
+    title: "Annual Chapter Expectations Chair",
     company: "Sigma Phi Epsilon - SC Alpha",
     location: "Columbia, South Carolina",
-    period: "Nov 2024 - Present",
-    description: "Managing graphic design projects and apparel development while serving in multiple leadership roles.",
+    period: "Oct 2024 - Present",
+    description: "Designed programming exceeding IFC benchmarks, maintaining #1 GPA ranking among 23 fraternities.",
     technologies: [],
     current: true,
     category: 'leadership'
@@ -148,7 +158,7 @@ const ExperienceSection = () => {
 
   const getTagConfig = (exp: Experience): TagConfig | null => {
     // Remove tags for specific positions and all current positions
-    if (exp.title === "Member Services Associate" || exp.title === "Outside Operations Assistant" || exp.title === "Bar Back" || exp.current) {
+    if (exp.title === "Member Services & Operations Associate" || exp.title === "Bar Back" || exp.current) {
       return null;
     }
     
@@ -393,15 +403,11 @@ const ExperienceSection = () => {
                 {/* Objectives Section */}
                 <div style={{ marginBottom: '9px' }}>
                   <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Objectives</h4>
-                  <div className="space-y-4">
-                    {exp.description.split('. ').slice(0, 3).map((point, pointIndex) => (
-                      <div key={pointIndex} className="flex items-start gap-3">
-                        <div className="w-1.5 h-1.5 bg-[#68cd58] rounded-full flex-shrink-0" style={{ marginTop: '8px' }}></div>
-                        <p className="text-sm text-[#82868e] leading-relaxed">
-                          {point.endsWith('.') ? point : point + '.'}
-                        </p>
-                      </div>
-                    ))}
+                  <div className="flex items-start gap-3">
+                    <div className="w-1.5 h-1.5 bg-[#68cd58] rounded-full flex-shrink-0" style={{ marginTop: '8px' }}></div>
+                    <p className="text-sm text-[#82868e] leading-relaxed">
+                      {exp.description}
+                    </p>
                   </div>
                 </div>
 
