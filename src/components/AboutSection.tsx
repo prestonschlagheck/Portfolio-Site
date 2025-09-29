@@ -41,41 +41,65 @@ const AboutSection = () => {
             viewport={{ once: true, margin: isDesktop ? '0px' : '-50px' }}
             className="text-center w-full flex justify-center"
           >
-            <div 
-              className="w-[141px] h-[141px] md:w-[158px] md:h-[158px] rounded-full shadow-2xl flex items-center justify-center bg-[#0f1011] border-2 border-[#1a1c1d]"
-            >
-              <div className="w-[132px] h-[132px] md:w-[150px] md:h-[150px] rounded-full overflow-hidden">
-                <Image
-                  src="/profile-new.png"
-                  alt="Preston Schlagheck"
-                  width={147}
-                  height={147}
-                  className="w-full h-full object-cover"
-                  style={{ transform: 'scale(1.32)' }}
-                  priority
-                />
+            <div className="relative w-[147px] h-[147px] md:w-[164px] md:h-[164px] flex items-center justify-center">
+              {/* Static Gray Border (Track) */}
+              <div 
+                className="absolute w-[145px] h-[145px] md:w-[162px] md:h-[162px] rounded-full"
+                style={{
+                  border: '4px solid #1a1c1d',
+                  background: 'transparent'
+                }}
+              >
+              </div>
+              
+              {/* Animated Green Border Track */}
+              <div 
+                className="absolute w-[145px] h-[145px] md:w-[162px] md:h-[162px] rounded-full z-10"
+                style={{
+                  background: `conic-gradient(from 0deg, transparent 0deg, transparent 286deg, rgba(104, 205, 88, 0) 295deg, rgba(104, 205, 88, 0.1) 304deg, rgba(104, 205, 88, 0.3) 313deg, rgba(104, 205, 88, 0.4) 318deg, rgba(104, 205, 88, 0.4) 325deg, rgba(104, 205, 88, 0.3) 330deg, rgba(104, 205, 88, 0.1) 335deg, rgba(104, 205, 88, 0) 340deg, transparent 340deg)`,
+                  animation: 'spin 5s linear infinite',
+                  maskImage: 'radial-gradient(circle, transparent 64px, black 67px, black 78px, transparent 81px)',
+                  WebkitMaskImage: 'radial-gradient(circle, transparent 64px, black 67px, black 78px, transparent 81px)'
+                }}
+              >
+              </div>
+              
+              {/* Profile Container */}
+              <div 
+                className="relative w-[135px] h-[135px] md:w-[152px] md:h-[152px] rounded-full shadow-2xl flex items-center justify-center bg-[#0f1011] z-20"
+                style={{ border: 'none' }}
+              >
+                <div className="w-[126px] h-[126px] md:w-[144px] md:h-[144px] rounded-full overflow-hidden">
+                  <Image
+                    src="/profile-new.png"
+                    alt="Preston Schlagheck"
+                    width={147}
+                    height={147}
+                    className="w-full h-full object-cover"
+                    style={{ transform: 'scale(1.32)' }}
+                    priority
+                  />
+                </div>
               </div>
             </div>
           </motion.div>
 
           {/* Spacer 1 - Mobile only */}
-          {!isDesktop && <div style={{ height: '16px' }}></div>}
+          {!isDesktop && <div style={{ height: '20px' }}></div>}
 
           {/* Desktop Spacer Below Profile Picture */}
-          {isDesktop && <div style={{ height: '24px' }}></div>}
+          {isDesktop && <div style={{ height: '32px' }}></div>}
 
           {/* Main Heading */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
+          <motion.h2 
+            initial={{ opacity: 0, y: 50 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: isDesktop ? 0.3 : 0.15, delay: isDesktop ? 0.15 : 0.08 }}
-            viewport={{ once: true, margin: isDesktop ? '0px' : '-50px' }}
-            className="text-center w-full flex justify-center"
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-4xl lg:text-5xl font-bold text-center text-white"
           >
-            <h1 className="text-4xl lg:text-5xl font-bold text-center text-white">
-              {isDesktop ? "Hello, I'm Preston Schlagheck" : "Hi, I'm Preston Schlagheck"}
-            </h1>
-          </motion.div>
+            Hello, I'm Preston Schlagheck
+          </motion.h2>
 
           {/* Spacer 2 - Mobile only */}
           {!isDesktop && <div style={{ height: '12px' }}></div>}
