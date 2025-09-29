@@ -41,22 +41,40 @@ const SoftwareSection = () => {
   }, []);
 
   const Logo = ({ item }: { item: SoftwareItem }) => {
-    const [srcIndex, setSrcIndex] = useState(0);
+    const [currentSrc, setCurrentSrc] = useState<string>('');
     const [imageError, setImageError] = useState(false);
-    const [loadTimeout, setLoadTimeout] = useState<NodeJS.Timeout | null>(null);
+    const [isLoaded, setIsLoaded] = useState(false);
     
-    // Special handling for problematic logos - prioritize SVG for these
-    const isProblematicLogo = ['railway', 'openai', 'xai'].includes(item.slug);
-    const sources = isProblematicLogo ? [
-      `/logos/${item.slug}.svg`,
-      `/logos/${item.slug}.png`,
-      `/logos/${item.slug}.webp`,
-    ] : [
-      `/logos/${item.slug}.png`,
-      `/logos/${item.slug}.svg`,
-      `/logos/${item.slug}.webp`,
-    ];
-    const currentSrc = sources[srcIndex];
+    // Define the best source for each logo based on what actually works
+    const getLogoSource = (slug: string): string => {
+      const logoMap: Record<string, string> = {
+        'railway': '/logos/railway.svg',
+        'cursor': '/logos/cursor.svg', 
+        'openai': '/logos/openai.svg',
+        'xai': '/logos/xai.svg',
+        'perplexity': '/logos/perplexity.png',
+        'vercel': '/logos/vercel.png',
+        'ramp': '/logos/ramp.png',
+        'wordpress': '/logos/wordpress.png',
+        'elementor': '/logos/elementor.png',
+        'wix': '/logos/wix.png',
+        'cloudflare': '/logos/cloudflare.png',
+        'notion': '/logos/notion.png',
+        'n8n': '/logos/n8n.png',
+        'replit': '/logos/replit.png',
+        'github': '/logos/github.webp',
+        'firebase': '/logos/firebase.png',
+        'google-cloud-console': '/logos/google-cloud-console.png',
+        'yahoo-finance': '/logos/yahoo-finance.png'
+      };
+      return logoMap[slug] || `/logos/${slug}.png`;
+    };
+
+    React.useEffect(() => {
+      setCurrentSrc(getLogoSource(item.slug));
+      setImageError(false);
+      setIsLoaded(false);
+    }, [item.slug]);
     
     // Define sizes for content-centered logos - focused on visual center alignment
     const getLogoSize = (slug: string) => {
@@ -130,31 +148,14 @@ const SoftwareSection = () => {
     const logoSpacing = getLogoSpacing(item.slug);
     
     const handleImageError = () => {
-      if (loadTimeout) clearTimeout(loadTimeout);
-      if (srcIndex < sources.length - 1) {
-        // Try next source
-        setSrcIndex(prev => prev + 1);
-      } else {
-        // All sources failed, show text fallback
-        setImageError(true);
-      }
+      setImageError(true);
+      setIsLoaded(false);
     };
 
     const handleImageLoad = () => {
-      if (loadTimeout) clearTimeout(loadTimeout);
+      setIsLoaded(true);
+      setImageError(false);
     };
-
-    // Set timeout for loading
-    React.useEffect(() => {
-      const timeout = setTimeout(() => {
-        handleImageError();
-      }, 5000); // 5 second timeout
-      setLoadTimeout(timeout);
-
-      return () => {
-        if (timeout) clearTimeout(timeout);
-      };
-    }, [currentSrc, item.name]);
     
     return (
       <div 
@@ -166,25 +167,32 @@ const SoftwareSection = () => {
         }}
       >
         {!imageError && currentSrc ? (
-          <img
-            key={`${item.slug}-${srcIndex}`}
-            src={currentSrc}
-            alt={`${item.name} logo`}
-            className="object-contain brightness-0 invert"
-            style={{ 
-              maxWidth: logoSize.maxWidth, 
-              maxHeight: logoSize.maxHeight,
-              width: 'auto',
-              height: 'auto',
-              display: 'block',
-              marginTop: logoSize.marginTop || '0px',
-              marginLeft: logoSize.marginLeft || '0px'
-            }}
-            onError={handleImageError}
-            onLoad={handleImageLoad}
-            loading="eager"
-            draggable={false}
-          />
+          <>
+            <img
+              key={`${item.slug}-${currentSrc}`}
+              src={currentSrc}
+              alt={`${item.name} logo`}
+              className={`object-contain brightness-0 invert transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+              style={{ 
+                maxWidth: logoSize.maxWidth, 
+                maxHeight: logoSize.maxHeight,
+                width: 'auto',
+                height: 'auto',
+                display: 'block',
+                marginTop: logoSize.marginTop || '0px',
+                marginLeft: logoSize.marginLeft || '0px'
+              }}
+              onError={handleImageError}
+              onLoad={handleImageLoad}
+              loading="eager"
+              draggable={false}
+            />
+            {!isLoaded && (
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="w-3 h-3 border border-slate-600 border-t-transparent rounded-full animate-spin"></div>
+              </div>
+            )}
+          </>
         ) : (
           <span className="text-slate-300 text-sm font-medium opacity-80 whitespace-nowrap">
             {item.name}
