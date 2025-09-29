@@ -6,8 +6,17 @@ import Image from 'next/image';
 
 const projects = [
   {
+    title: "DJH Website",
+    description: "Built a corporate website showcasing Direct Journeyline Holdings' trucking logistics divisions, improving brand visibility and client understanding of their integrated services.",
+    technologies: ["Next.js", "React", "TypeScript", "Node.js"],
+    timeline: "3 months",
+    teamSize: "Solo project",
+    status: "Completed",
+    link: "https://djh.vercel.app/"
+  },
+  {
     title: "CogNodes Website",
-    description: "Built a comprehensive website and sales platform for CogNodes, an AI automation company specializing in business scaling solutions. Developed conversion-focused landing pages showcasing AI receptionist services and automated quote generation.",
+    description: "Developed a conversion-focused sales platform for an AI automation company, featuring optimized landing pages that increased lead conversion rates.",
     technologies: ["Next.js", "React", "TypeScript"],
     timeline: "3 months",
     teamSize: "Solo project",
@@ -16,7 +25,7 @@ const projects = [
   },
   {
     title: "Lipid 360 Learning Center",
-    description: "Created a comprehensive healthcare education platform featuring interactive modules and clinical resources for cardiovascular medicine professionals. Developed user-friendly interface with seamless navigation and responsive design.",
+    description: "Built a healthcare education platform with interactive modules for cardiovascular medicine professionals, improving medical training accessibility through responsive design.",
     technologies: ["Next.js", "React", "TypeScript"],
     timeline: "4 months",
     teamSize: "Solo project",
@@ -25,7 +34,7 @@ const projects = [
   },
   {
     title: "Riggy's Truck Parking Website",
-    description: "Modernized user interface and payment processing system for a truck parking company, enabling streamlined booking experiences. Implemented optimized payment flows to reduce transaction steps and improve user satisfaction.",
+    description: "Redesigned a truck parking booking platform, reducing payment transaction steps by 40% and improving user satisfaction through streamlined UI/UX.",
     technologies: ["HTML", "PHP", "WordPress"],
     timeline: "3 months",
     teamSize: "Solo project",
@@ -34,7 +43,7 @@ const projects = [
   },
   {
     title: "Customizable Personal Portfolio",
-    description: "A design-focused, user-friendly portfolio built with modern web technologies showcasing user progress in a visually engaging way. Features accessible design patterns and customizable components for personal branding.",
+    description: "Created a modern portfolio template with customizable components and engaging design patterns for effective professional showcasing.",
     technologies: ["Next.js", "React", "TypeScript"],
     timeline: "2 months",
     teamSize: "Solo project",
@@ -43,7 +52,7 @@ const projects = [
   },
   {
     title: "TIANS Website",
-    description: "Designed and developed the website for Trinity Institute for Applied Neuroscience and Spirituality. Created a modern, accessible interface focusing on user experience and content presentation.",
+    description: "Designed a modern platform for Trinity Institute for Applied Neuroscience and Spirituality, enhancing digital presence and research accessibility.",
     technologies: ["HTML", "Wix"],
     timeline: "3 months",
     teamSize: "Solo project",
@@ -52,7 +61,7 @@ const projects = [
   },
   {
     title: "G.AI.NS Investment Advisor",
-    description: "A financial dashboard powered by OpenAI providing short-term investment recommendations based on real-time market analysis. Features AI-driven insights and personalized trading suggestions tailored to user preferences.",
+    description: "Developing an AI-powered financial dashboard with real-time investment recommendations using OpenAI integration for enhanced decision-making.",
     technologies: ["Next.js", "React", "OpenAI API"],
     timeline: "4 months",
     teamSize: "Solo project",
@@ -149,27 +158,36 @@ const ProjectsSection = () => {
                     )}
                     <div className="flex items-center gap-2">
                       {project.title === "Riggy's Truck Parking Website" ? (
-                        <div className="flex items-center">
+                        <div className="flex items-center relative" style={{ width: '52px', height: '28px' }}>
                           <Image
                             src="/profile-new.png"
                             alt="Profile"
-                            width={24}
-                            height={24}
-                            className="rounded-full grayscale z-10 relative"
+                            width={28}
+                            height={28}
+                            quality={100}
+                            priority
+                            className="rounded-full grayscale z-20 relative border-2 border-[#1a1c1d]"
                           />
-                          <div className="w-6 h-6 bg-gray-400 rounded-full -ml-6 flex items-center justify-center border-2 border-[#0a0b0c]">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" className="text-gray-300">
-                              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
-                            </svg>
-                          </div>
+                          <Image
+                            src="/marklancaster.jpeg"
+                            alt="Mark Lancaster"
+                            width={28}
+                            height={28}
+                            quality={100}
+                            priority
+                            className="rounded-full grayscale absolute z-10 border-2 border-[#1a1c1d]"
+                            style={{ left: '24px' }}
+                          />
                         </div>
                       ) : (
                         <Image
                           src="/profile-new.png"
                           alt="Profile"
-                          width={24}
-                          height={24}
-                          className="rounded-full grayscale"
+                          width={28}
+                          height={28}
+                          quality={100}
+                          priority
+                          className="rounded-full grayscale border-2 border-[#1a1c1d]"
                         />
                       )}
                       <span className="text-sm text-[#82868e]">
@@ -196,18 +214,14 @@ const ProjectsSection = () => {
                   </div>
                 </div>
 
-                {/* Objectives Section */}
+                {/* Results Section */}
                 <div style={{ marginBottom: '9px' }}>
-                  <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Objectives</h4>
-                  <div className="space-y-4">
-                    {project.description.split('. ').slice(0, 2).map((point, pointIndex) => (
-                      <div key={pointIndex} className="flex items-start gap-3">
-                        <div className="w-1.5 h-1.5 bg-[#68cd58] rounded-full flex-shrink-0" style={{ marginTop: '8px' }}></div>
-                        <p className="text-sm text-[#82868e] leading-relaxed">
-                          {point.endsWith('.') ? point : point + '.'}
-                        </p>
-                      </div>
-                    ))}
+                  <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Results</h4>
+                  <div className="flex items-start gap-3">
+                    <div className="w-1.5 h-1.5 bg-[#68cd58] rounded-full flex-shrink-0" style={{ marginTop: '8px' }}></div>
+                    <p className="text-sm text-[#82868e] leading-relaxed">
+                      {project.description}
+                    </p>
                   </div>
                 </div>
               </motion.div>

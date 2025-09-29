@@ -5,17 +5,17 @@ import { Calendar, User } from 'lucide-react';
 
 const certifications = [
   {
-    title: "UBS Mergers And Acquisitions Finance Accelerator",
+    title: "UBS M&A Finance Accelerator",
     issuer: "AmplifyME",
     date: "May 2025",
-    description: "Banking Accelerator Simulation Experience in Partnership with UBS. Completed comprehensive training in mergers and acquisitions finance, including deal structuring, valuation methods, and financial modeling.",
+    description: "Completed intensive banking accelerator simulation in partnership with UBS, mastering M&A finance through deal structuring and advanced financial modeling.",
     technologies: ["Financial Modeling", "M&A", "Valuation"]
   },
   {
     title: "TIPS On-Premise Serving Certification",
     issuer: "360training",
     date: "Jun 2025",
-    description: "Comprehensive training in responsible alcohol service for on-premise establishments, covering legal requirements, identification checking, and intervention techniques for safe alcohol service",
+    description: "Earned comprehensive certification in responsible alcohol service, demonstrating expertise in legal compliance and professional intervention techniques.",
     technologies: ["Compliance", "Customer Safety", "Intervention Techniques"]
   }
 ];
@@ -89,15 +89,11 @@ const CertificationsSection = () => {
                 {/* Objectives Section */}
                 <div style={{ marginBottom: '9px' }}>
                   <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Objectives</h4>
-                  <div className="space-y-4">
-                    {cert.description.split('. ').slice(0, 3).map((point, pointIndex) => (
-                      <div key={pointIndex} className="flex items-start gap-3">
-                        <div className="w-1.5 h-1.5 bg-[#68cd58] rounded-full flex-shrink-0" style={{ marginTop: '8px' }}></div>
-                        <p className="text-sm text-[#82868e] leading-relaxed">
-                          {point.endsWith('.') ? point : point + '.'}
-                        </p>
-                      </div>
-                    ))}
+                  <div className="flex items-start gap-3">
+                    <div className="w-1.5 h-1.5 bg-[#68cd58] rounded-full flex-shrink-0" style={{ marginTop: '8px' }}></div>
+                    <p className="text-sm text-[#82868e] leading-relaxed">
+                      {cert.description}
+                    </p>
                   </div>
                 </div>
 

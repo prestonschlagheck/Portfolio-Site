@@ -72,7 +72,7 @@ const AboutSection = () => {
             viewport={{ once: true, margin: isDesktop ? '0px' : '-50px' }}
             className="text-center w-full flex justify-center"
           >
-            <h1 className={`text-center text-white ${isDesktop ? 'text-4xl lg:text-5xl' : 'text-2xl'}`}>
+            <h1 className="text-4xl lg:text-5xl font-bold text-center text-white">
               {isDesktop ? "Hello, I'm Preston Schlagheck" : "Hi, I'm Preston Schlagheck"}
             </h1>
           </motion.div>
