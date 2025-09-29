@@ -98,7 +98,7 @@ const AboutSection = () => {
             viewport={{ once: true }}
             className="text-4xl lg:text-5xl font-bold text-center text-white"
           >
-            Hello, I'm Preston Schlagheck
+            Hello, I&apos;m Preston Schlagheck
           </motion.h2>
 
           {/* Spacer 2 - Mobile only */}
