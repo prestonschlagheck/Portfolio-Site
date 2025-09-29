@@ -52,17 +52,30 @@ const AboutSection = () => {
               >
               </div>
               
-              {/* Animated Green Border Track */}
+              {/* Animated Green Border Track - Pulse Glow */}
               <div 
                 className="absolute w-[145px] h-[145px] md:w-[162px] md:h-[162px] rounded-full z-10"
                 style={{
-                  background: `conic-gradient(from 0deg, transparent 0deg, transparent 286deg, rgba(104, 205, 88, 0) 295deg, rgba(104, 205, 88, 0.1) 304deg, rgba(104, 205, 88, 0.3) 313deg, rgba(104, 205, 88, 0.4) 318deg, rgba(104, 205, 88, 0.4) 325deg, rgba(104, 205, 88, 0.3) 330deg, rgba(104, 205, 88, 0.1) 335deg, rgba(104, 205, 88, 0) 340deg, transparent 340deg)`,
-                  animation: 'spin 5s linear infinite',
-                  maskImage: 'radial-gradient(circle, transparent 64px, black 67px, black 78px, transparent 81px)',
-                  WebkitMaskImage: 'radial-gradient(circle, transparent 64px, black 67px, black 78px, transparent 81px)'
+                  border: '3px solid rgba(104, 205, 88, 0.4)',
+                  animation: 'pulseGlow 6s ease-in-out infinite',
+                  boxShadow: '0 0 10px rgba(104, 205, 88, 0.3), inset 0 0 10px rgba(104, 205, 88, 0.1)'
                 }}
               >
               </div>
+              
+              {/* CSS Animation Keyframes */}
+              <style jsx>{`
+                @keyframes pulseGlow {
+                  0%, 100% {
+                    border-color: rgba(104, 205, 88, 0.05);
+                    box-shadow: 0 0 2px rgba(104, 205, 88, 0.05), inset 0 0 2px rgba(104, 205, 88, 0.01);
+                  }
+                  50% {
+                    border-color: rgba(104, 205, 88, 0.95);
+                    box-shadow: 0 0 8px rgba(104, 205, 88, 0.8), inset 0 0 6px rgba(104, 205, 88, 0.2);
+                  }
+                }
+              `}</style>
               
               {/* Profile Container */}
               <div 
