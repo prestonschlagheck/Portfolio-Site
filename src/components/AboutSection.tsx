@@ -131,14 +131,22 @@ const AboutSection = () => {
             transition={{ duration: isDesktop ? 0.3 : 0.15, delay: isDesktop ? 0.25 : 0.12 }}
             viewport={{ once: true, margin: isDesktop ? '0px' : '-50px' }}
           >
-            <div className={`flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md ${!isDesktop ? 'px-2 py-1' : ''}`} style={{ padding: isDesktop ? '4px 8px' : '2px 4px' }}>
+            <a 
+              href="mailto:prestonschlagheck@gmail.com"
+              className={`flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md hover:bg-[#1a1c1d] transition-colors cursor-pointer no-underline ${!isDesktop ? 'px-2 py-1' : ''}`} 
+              style={{ padding: isDesktop ? '4px 8px' : '2px 4px' }}
+            >
               <Mail size={isDesktop ? 16 : 14} className="text-[#68cd58]" />
               <span className={`${isDesktop ? 'text-sm' : 'text-xs'} text-[#82868e]`}>prestonschlagheck@gmail.com</span>
-            </div>
-            <div className={`flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md ${!isDesktop ? 'px-2 py-1' : ''}`} style={{ padding: isDesktop ? '4px 8px' : '2px 4px' }}>
+            </a>
+            <a 
+              href="tel:+19593330277"
+              className={`flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md hover:bg-[#1a1c1d] transition-colors cursor-pointer no-underline ${!isDesktop ? 'px-2 py-1' : ''}`} 
+              style={{ padding: isDesktop ? '4px 8px' : '2px 4px' }}
+            >
               <Phone size={isDesktop ? 16 : 14} className="text-[#68cd58]" />
               <span className={`${isDesktop ? 'text-sm' : 'text-xs'} text-[#82868e]`}>959-333-0277</span>
-            </div>
+            </a>
             <div className={`flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md ${!isDesktop ? 'px-2 py-1' : ''}`} style={{ padding: isDesktop ? '4px 8px' : '2px 4px' }}>
               <MapPin size={isDesktop ? 16 : 14} className="text-[#68cd58]" />
               <span className={`${isDesktop ? 'text-sm' : 'text-xs'} text-[#82868e]`}>Guilford, CT & Columbia, SC</span>
