@@ -7,7 +7,7 @@ import Image from 'next/image';
 const projects = [
   {
     title: "DJH Website",
-    description: "Built a corporate website showcasing Direct Journeyline Holdings' trucking logistics divisions, improving brand visibility and client understanding of their integrated services.",
+    description: "Built a corporate website showcasing Direct Journeyline Holdings' trucking logistics divisions, improving brand visibility and client engagement.",
     technologies: ["Next.js", "React", "TypeScript", "Node.js"],
     timeline: "3 months",
     teamSize: "Solo project",
@@ -16,7 +16,7 @@ const projects = [
   },
   {
     title: "CogNodes Website",
-    description: "Developed a conversion-focused sales platform for an AI automation company, featuring optimized landing pages that increased lead conversion rates.",
+    description: "Developed a conversion-focused sales platform for an AI automation company with optimized pages that increased lead conversion rates.",
     technologies: ["Next.js", "React", "TypeScript"],
     timeline: "3 months",
     teamSize: "Solo project",
@@ -25,12 +25,21 @@ const projects = [
   },
   {
     title: "Lipid 360 Learning Center",
-    description: "Built a healthcare education platform with interactive modules for cardiovascular medicine professionals, improving medical training accessibility through responsive design.",
+    description: "Built a healthcare education platform with interactive modules for cardiovascular professionals, improving medical training accessibility.",
     technologies: ["Next.js", "React", "TypeScript"],
     timeline: "4 months",
     teamSize: "Solo project",
     status: "Completed",
     link: "https://lipid360-lc.vercel.app/"
+  },
+  {
+    title: "HCM Learning Center",
+    description: "Built a comprehensive HCM education platform featuring expert interviews, case studies, and interactive learning modules for healthcare professionals.",
+    technologies: ["Next.js", "React", "TypeScript"],
+    timeline: "4 months",
+    teamSize: "Solo project",
+    status: "Completed",
+    link: "https://hcmlc.vercel.app/"
   },
   {
     title: "Riggy's Truck Parking Website",
