@@ -62,7 +62,6 @@ const CertificationsSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                whileHover={{ y: -5 }}
                 className="glass rounded-2xl relative"
                 style={{ padding: '20px' }}
               >
