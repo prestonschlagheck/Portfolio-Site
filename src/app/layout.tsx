@@ -9,12 +9,13 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Preston Schlagheck | Finance & Computer Science Portfolio",
-  description: "Preston Schlagheck - Finance and Computer Science student at USC. Web developer specializing in AI-driven tools, healthcare education platforms, and financial technology solutions. View my projects and experience.",
+  title: "Portfolio | PS",
+  description: "Preston Schlagheck - Finance and Business Analytics student at USC. Web developer specializing in AI-driven tools, healthcare education platforms, and financial technology solutions. View my projects and experience.",
   keywords: [
     "Preston Schlagheck",
     "portfolio",
     "finance student",
+    "business analytics",
     "computer science",
     "USC",
     "University of South Carolina",
@@ -46,25 +47,25 @@ export const metadata: Metadata = {
     apple: '/profile-new.png',
   },
   openGraph: {
-    title: "Preston Schlagheck | Finance & Computer Science Portfolio",
-    description: "Finance and Computer Science student at USC specializing in web development, AI automation, and fintech solutions. Explore my projects including healthcare education platforms and investment technology.",
+    title: "Preston Schlagheck | Finance and Business Analytics Portfolio",
+    description: "Finance and Business Analytics student at USC specializing in web development, AI automation, and fintech solutions. Explore my projects including healthcare education platforms and investment technology.",
     type: "website",
     siteName: "Preston Schlagheck Portfolio",
     url: "https://prestonschlagheck.com",
     images: [
       {
-        url: '/profile-new.png',
-        width: 500,
-        height: 500,
-        alt: 'Preston Schlagheck',
+        url: '/cover.png',
+        width: 1200,
+        height: 630,
+        alt: 'Preston Schlagheck Portfolio',
       },
     ],
   },
   twitter: {
-    card: "summary",
-    title: "Preston Schlagheck | Finance & Computer Science Portfolio",
-    description: "Finance and Computer Science student at USC specializing in web development, AI automation, and fintech solutions.",
-    images: ['/profile-new.png'],
+    card: "summary_large_image",
+    title: "Preston Schlagheck | Finance and Business Analytics Portfolio",
+    description: "Finance and Business Analytics student at USC specializing in web development, AI automation, and fintech solutions.",
+    images: ['/cover.png'],
   },
 };
 
