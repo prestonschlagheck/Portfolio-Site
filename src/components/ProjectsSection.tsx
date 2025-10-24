@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Play, Code, X, Link2 } from 'lucide-react';
+import { ExternalLink, Play, Code, X, Link2, AlertTriangle } from 'lucide-react';
 import Image from 'next/image';
 import { useState, useRef } from 'react';
 
@@ -97,7 +97,7 @@ const projects = [
   {
     title: "G.AI.NS Investment Advisor",
     description: "Developing an AI-powered financial dashboard with real-time investment recommendations using OpenAI integration for enhanced decision-making.",
-    technologies: ["Next.js", "React", "OpenAI API"],
+    technologies: ["Next.js", "React", "OpenAI API", "Anthropic API"],
     timeline: "4 months",
     teamSize: "Solo project",
     status: "In Progress",
@@ -751,12 +751,14 @@ const ProjectsSection = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="glass rounded-2xl relative"
+              className="rounded-2xl relative border border-[#fbbf24]/30"
               onClick={(e) => e.stopPropagation()}
               style={{
                 padding: '32px',
                 maxWidth: '500px',
                 width: '90vw',
+                backgroundColor: 'rgba(251, 191, 36, 0.15)',
+                backdropFilter: 'blur(12px)',
               }}
             >
               {/* Close Button */}
@@ -769,8 +771,13 @@ const ProjectsSection = () => {
 
               {/* Warning Content */}
               <div className="text-center">
-                <h3 className="text-xl font-bold text-white mb-4">Project In Progress</h3>
-                <p className="text-sm text-[#82868e] leading-relaxed mb-6">
+                {/* Caution Icon */}
+                <div className="flex justify-center" style={{ marginBottom: '20px' }}>
+                  <AlertTriangle size={52} className="text-[#fbbf24]" />
+                </div>
+                
+                <h3 className="text-xl font-bold text-white" style={{ marginBottom: '20px' }}>Project In Progress</h3>
+                <p className="text-sm text-[#e5e5e5] leading-relaxed" style={{ marginBottom: '28px' }}>
                   This project is still in development and may not provide full functionality. Are you sure you want to proceed?
                 </p>
                 
@@ -778,18 +785,21 @@ const ProjectsSection = () => {
                 <div className="flex gap-4 justify-center">
                   <button
                     onClick={() => setShowGainsWarning(false)}
-                    className="px-6 py-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md text-sm text-[#82868e] hover:bg-[#1a1c1d] transition-colors"
+                    className="bg-[#1a1a1a]/80 hover:bg-[#1a1a1a] rounded-lg transition-all duration-200 hover:scale-105"
+                    style={{ padding: '10px 20px' }}
                   >
-                    Cancel
+                    <span className="text-sm text-white font-medium">Cancel</span>
                   </button>
                   <button
                     onClick={() => {
                       setShowGainsWarning(false);
                       window.open('https://gainsinvest.com', '_blank', 'noopener,noreferrer');
                     }}
-                    className="px-6 py-2 bg-[#68cd58] hover:bg-[#5ab84a] rounded-md text-sm text-white font-medium transition-colors"
+                    className="bg-[#1a1a1a]/80 hover:bg-[#1a1a1a] rounded-lg transition-all duration-200 hover:scale-105 flex items-center gap-2"
+                    style={{ padding: '10px 20px' }}
                   >
-                    Continue Anyway
+                    <ExternalLink size={14} className="text-white" />
+                    <span className="text-sm text-white font-medium">Continue Anyway</span>
                   </button>
                 </div>
               </div>
