@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Play, Code, X } from 'lucide-react';
+import { ExternalLink, Play, Code, X, Link2 } from 'lucide-react';
 import Image from 'next/image';
 import { useState, useRef } from 'react';
 
@@ -222,15 +222,7 @@ const ProjectsSection = () => {
                                 style={{ padding: '4px 8px' }}
                               >
                                 {tech.toLowerCase() === 'n8n' ? (
-                                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-[#68cd58]">
-                                    <circle cx="6" cy="12" r="3" stroke="currentColor" strokeWidth="2" fill="none"/>
-                                    <circle cx="18" cy="12" r="3" stroke="currentColor" strokeWidth="2" fill="none"/>
-                                    <line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" strokeWidth="2"/>
-                                    <circle cx="12" cy="6" r="2" fill="currentColor"/>
-                                    <circle cx="12" cy="18" r="2" fill="currentColor"/>
-                                    <line x1="12" y1="8" x2="12" y2="10" stroke="currentColor" strokeWidth="1.5"/>
-                                    <line x1="12" y1="14" x2="12" y2="16" stroke="currentColor" strokeWidth="1.5"/>
-                                  </svg>
+                                  <Link2 size={14} className="text-[#68cd58]" />
                                 ) : (
                                   <Code size={14} className="text-[#68cd58]" />
                                 )}
@@ -346,7 +338,9 @@ const ProjectsSection = () => {
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#68cd58" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                               <polyline points="20,6 9,17 4,12"></polyline>
                             </svg>
-                            <span className="text-sm text-[#82868e] font-medium">Completed</span>
+                            <span className="text-sm text-[#82868e] font-medium">
+                              {project.title === "Global Learning Collaborative LCs" ? "4 Completed" : "Completed"}
+                            </span>
                           </div>
                         ) : (
                           <div className="flex items-center gap-2 bg-transparent border border-[#1a1c1d] rounded-md" style={{ padding: '4px 8px' }}>
