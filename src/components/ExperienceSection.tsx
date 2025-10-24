@@ -107,16 +107,6 @@ const experiences: Experience[] = [
     type: "internship",
     category: 'internships'
   },
-  {
-    title: "Annual Chapter Expectations Chair",
-    company: "Sigma Phi Epsilon - SC Alpha",
-    location: "Columbia, South Carolina",
-    period: "Oct 2024 - Present",
-    description: "Designed programming exceeding IFC benchmarks, maintaining #1 GPA ranking among 23 fraternities.",
-    technologies: [],
-    current: true,
-    category: 'leadership'
-  }
 ];
 
 const ExperienceSection = () => {
