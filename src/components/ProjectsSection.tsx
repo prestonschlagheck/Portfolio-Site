@@ -200,9 +200,9 @@ const ProjectsSection = () => {
                 {project.isWideLayout ? (
                   <>
                     {/* Wide Layout: Horizontal sections at top, screenshot below */}
-                    {/* Top Row: Properties & Resources, Results side by side */}
+                    {/* Top Row: Properties & Resources, Results side by side (Desktop) / Stacked (Mobile) */}
                     <div style={{ marginBottom: '9px' }}>
-                      <div className="flex items-center justify-between gap-12">
+                      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 md:gap-12">
                         {/* Properties & Resources */}
                         <div className="flex-shrink-0">
                           <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Properties & Resources</h4>
@@ -629,9 +629,9 @@ const ProjectsSection = () => {
                   </div>
 
                   {/* Information Container Boxes */}
-                  <div className="grid grid-cols-3 gap-6">
-                    {/* What It Does */}
-                    <div className="rounded-lg" style={{ padding: '20px', backgroundColor: '#2c2c2c' }}>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {/* What It Does - Desktop Only */}
+                    <div className="hidden md:block rounded-lg" style={{ padding: '20px', backgroundColor: '#2c2c2c' }}>
                       <h3 className="text-2xl font-bold text-white text-center" style={{ marginBottom: '16px' }}>What It Does</h3>
                       <ul className="space-y-2">
                         <li className="flex items-start gap-2">
@@ -653,7 +653,7 @@ const ProjectsSection = () => {
                       </ul>
                     </div>
 
-                    {/* How It Works */}
+                    {/* How It Works - Always Visible */}
                     <div className="rounded-lg" style={{ padding: '20px', backgroundColor: '#2c2c2c' }}>
                       <h3 className="text-2xl font-bold text-white text-center" style={{ marginBottom: '16px' }}>How It Works</h3>
                       <ul className="space-y-2">
@@ -680,8 +680,8 @@ const ProjectsSection = () => {
                       </ul>
                     </div>
 
-                    {/* Key Features */}
-                    <div className="rounded-lg" style={{ padding: '20px', backgroundColor: '#2c2c2c' }}>
+                    {/* Key Features - Desktop Only */}
+                    <div className="hidden md:block rounded-lg" style={{ padding: '20px', backgroundColor: '#2c2c2c' }}>
                       <h3 className="text-2xl font-bold text-white text-center" style={{ marginBottom: '16px' }}>Key Features</h3>
                       <ul className="space-y-2">
                         <li className="flex items-start gap-2">
