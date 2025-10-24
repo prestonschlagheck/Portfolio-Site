@@ -484,7 +484,15 @@ const ProjectsSection = () => {
                             />
                           </div>
                           <div style={{ padding: '12px' }} className="text-center">
-                            <h4 className="text-base font-semibold text-white">{center.name}</h4>
+                            <h4 className="text-base font-semibold text-white md:whitespace-nowrap">
+                              {center.name === "Lipid 360" ? (
+                                <>
+                                  Lipid<br className="md:hidden" /> 360
+                                </>
+                              ) : (
+                                center.name
+                              )}
+                            </h4>
                           </div>
                         </a>
                       ))}
