@@ -218,7 +218,7 @@ const ProjectsSection = () => {
                   <h3 className="text-2xl font-bold text-white" style={{ marginBottom: '9px' }}>
                     {project.title === "Riggy's Truck Parking Portfolio" ? (
                       <>
-                        Riggy's Truck Parking <span className="md:inline block">Portfolio</span>
+                        Riggy&apos;s Truck Parking <span className="md:inline block">Portfolio</span>
                       </>
                     ) : (
                       project.title
