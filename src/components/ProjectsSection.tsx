@@ -278,7 +278,7 @@ const ProjectsSection = () => {
                         <div>
                           <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Results</h4>
                           <div className="flex items-start md:items-center gap-3">
-                            <div className="w-1.5 h-1.5 bg-[#68cd58] rounded-full flex-shrink-0" style={{ marginTop: '6px' }}></div>
+                            <div className="w-1.5 h-1.5 bg-[#68cd58] rounded-full flex-shrink-0 !mt-[11px] md:!-mt-px"></div>
                             <p className="text-sm text-[#82868e] leading-relaxed">
                               {project.description}
                             </p>
