@@ -42,12 +42,12 @@ const projects = [
         thumbnail: "/myathumb.png"
       },
       {
-        name: "Rhythm & Remodeling",
+        name: "HCM Education",
         link: "https://hcmlc.vercel.app/",
         thumbnail: "/ryththumb.png"
       },
       {
-        name: "Lipid 360",
+        name: "Lipid Management",
         link: "https://lipid360-lc.vercel.app/",
         thumbnail: "/lipidthumb.png"
       },
@@ -59,7 +59,7 @@ const projects = [
     ]
   },
   {
-    title: "Riggy's Truck Parking Portfolio",
+    title: "Riggys.com & Marketing Materials",
     description: "Redesigned truck parking platform and created comprehensive marketing materials for client outreach.",
     technologies: ["HTML", "WordPress", "Canva"],
     timeline: "3 months",
@@ -97,13 +97,13 @@ const projects = [
     ]
   },
   {
-    title: "CogNodes Website",
+    title: "CogNodes.com",
     description: "Developed a conversion-focused sales platform for an AI automation company with optimized pages that increased lead conversion rates.",
     technologies: ["Next.js", "React", "TypeScript"],
     timeline: "3 months",
     teamSize: "Solo project",
     status: "Completed",
-    link: "https://cognodes.vercel.app/"
+    link: "https://cognodes.com"
   },
   {
     title: "TIANS Website",
@@ -115,7 +115,7 @@ const projects = [
     link: "https://www.centerintegrativeresearch.net/"
   },
   {
-    title: "G.AI.NS Investment Advisor",
+    title: "G.AI.NSInvest.com",
     description: "Developing an AI-powered financial dashboard with real-time investment recommendations using OpenAI integration for enhanced decision-making.",
     technologies: ["Next.js", "React", "OpenAI API", "Anthropic API"],
     timeline: "4 months",
@@ -182,27 +182,29 @@ const ProjectsSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className={`glass rounded-2xl relative ${(project.status === "Completed" && project.link) || project.screenshot || project.title === "G.AI.NS Investment Advisor" ? 'cursor-pointer' : ''} ${project.isDoubleHeight ? 'md:row-span-2' : ''} ${project.isWideLayout ? 'md:col-span-2' : ''}`}
+                className={`glass rounded-2xl relative ${(project.status === "Completed" && project.link) || project.screenshot || project.title === "G.AI.NSInvest.com" || project.title === "Riggys.com & Marketing Materials" ? 'cursor-pointer' : ''} ${project.isDoubleHeight ? 'md:row-span-2' : ''} ${project.isWideLayout ? 'md:col-span-2' : ''}`}
                 style={{ padding: '20px' }}
                 onClick={() => {
                   if (project.screenshot) {
                     handleModalOpen(project.screenshot);
-                  } else if (project.title === "G.AI.NS Investment Advisor") {
+                  } else if (project.title === "G.AI.NSInvest.com") {
                     setShowGainsWarning(true);
+                  } else if (project.title === "Riggys.com & Marketing Materials" && project.link) {
+                    window.open(project.link, '_blank', 'noopener,noreferrer');
                   } else if (project.status === "Completed" && project.link && !project.learningCenters && !project.marketingMaterials) {
                     window.open(project.link, '_blank', 'noopener,noreferrer');
                   }
                 }}
               >
                 {/* External Link Arrow or Screenshot Icon for Projects with links/screenshots */}
-                {((project.status === "Completed" && (project.link || project.screenshot)) || project.title === "G.AI.NS Investment Advisor") && !project.learningCenters && (!project.marketingMaterials || project.title === "Riggy's Truck Parking Portfolio") && (
+                {((project.status === "Completed" && (project.link || project.screenshot)) || project.title === "G.AI.NSInvest.com") && !project.learningCenters && (!project.marketingMaterials || project.title === "Riggys.com & Marketing Materials") && (
                   <button
                     className="absolute top-3 right-3 w-7 h-7 bg-[#1a1a1a]/60 hover:bg-[#1a1a1a]/80 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110 group z-10"
                     onClick={(e) => {
                       e.stopPropagation();
                       if (project.screenshot) {
                         handleModalOpen(project.screenshot);
-                      } else if (project.title === "G.AI.NS Investment Advisor") {
+                      } else if (project.title === "G.AI.NSInvest.com") {
                         setShowGainsWarning(true);
                       } else if (project.link) {
                         window.open(project.link, '_blank', 'noopener,noreferrer');
@@ -216,13 +218,7 @@ const ProjectsSection = () => {
                 {/* Project Title */}
                 <div style={{ marginBottom: '9px' }}>
                   <h3 className="text-2xl font-bold text-white" style={{ marginBottom: '9px' }}>
-                    {project.title === "Riggy's Truck Parking Portfolio" ? (
-                      <>
-                        Riggy&apos;s Truck Parking <span className="md:inline block">Portfolio</span>
-                      </>
-                    ) : (
-                      project.title
-                    )}
+                    {project.title}
                   </h3>
                 </div>
 
@@ -370,7 +366,7 @@ const ProjectsSection = () => {
                               <polyline points="20,6 9,17 4,12"></polyline>
                             </svg>
                             <span className="text-sm text-[#82868e] font-medium">
-                              {project.title === "Global Learning Collaborative LCs" ? "4 Completed" : project.title === "Riggy's Truck Parking Portfolio" ? "7 Completed" : "Completed"}
+                              {project.title === "Global Learning Collaborative LCs" ? "4 Completed" : project.title === "Riggys.com & Marketing Materials" ? "7 Completed" : "Completed"}
                             </span>
                           </div>
                         ) : (
@@ -380,7 +376,7 @@ const ProjectsSection = () => {
                           </div>
                         )}
                         <div className="flex items-center gap-2">
-                          {project.title === "Riggy's Truck Parking Portfolio" ? (
+                          {project.title === "Riggys.com & Marketing Materials" ? (
                             <div className="flex items-center relative" style={{ width: '52px', height: '28px' }}>
                               <Image
                                 src="/profile-new.png"
@@ -414,7 +410,7 @@ const ProjectsSection = () => {
                             />
                           )}
                           <span className="text-sm text-[#82868e]">
-                            {project.title === "Riggy's Truck Parking Portfolio" ? "2 Developers" : "1 Developer"}
+                            {project.title === "Riggys.com & Marketing Materials" ? "2 Developers" : "1 Developer"}
                           </span>
                         </div>
                       </div>
@@ -512,13 +508,7 @@ const ProjectsSection = () => {
                           </div>
                           <div style={{ padding: '12px' }} className="text-center">
                             <h4 className="text-base font-semibold text-white md:whitespace-nowrap">
-                              {center.name === "Lipid 360" ? (
-                                <>
-                                  Lipid<br className="md:hidden" /> 360
-                                </>
-                              ) : (
-                                center.name
-                              )}
+                              {center.name}
                             </h4>
                           </div>
                         </a>
