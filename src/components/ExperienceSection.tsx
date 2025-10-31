@@ -25,11 +25,21 @@ interface TagConfig {
 
 const experiences: Experience[] = [
   {
+    title: "Co-Founder & Owner",
+    company: "CogNodes LLC",
+    location: "Freehold, New Jersey",
+    period: "Oct 2025 - Present",
+    description: "Co-founded startup to help businesses implement AI agents and workflows that save time and reduce costs through intelligent automation solutions.",
+    technologies: [],
+    current: true,
+    category: 'web-development'
+  },
+  {
     title: "Generative & Agentic AI Integrations Intern",
     company: "US HealthConnect, Inc.",
     location: "Fort Washington, Pennsylvania",
     period: "Sep 2025 - Present",
-    description: "Engineered AI automation agents and designed UX features, reducing drafting time by 20% and increasing session time by 25%.",
+    description: "Engineer AI automation agents and design UX features, reducing drafting time by 20% and increasing session time by 25%.",
     technologies: [],
     current: true,
     type: "internship",
@@ -40,7 +50,7 @@ const experiences: Experience[] = [
     company: "Direct Journeyline Holdings, LLC",
     location: "Knoxville, Tennessee",
     period: "Jul 2025 - Present",
-    description: "Designed revenue-driving web pages with analytics tracking, reducing click-path length by 50%.",
+    description: "Design revenue-driving web pages with analytics tracking, reducing click-path length by 50%.",
     technologies: [],
     current: true,
     category: 'web-development'
@@ -50,7 +60,7 @@ const experiences: Experience[] = [
     company: "Monster Beverage Corporation",
     location: "Corona, California",
     period: "Aug 2025 - Present",
-    description: "Executed campus marketing campaigns, expanding product trials by 400+ units per event.",
+    description: "Execute campus marketing campaigns, expanding product trials by 400+ units per event.",
     technologies: [],
     current: true,
     category: 'service'
@@ -60,20 +70,10 @@ const experiences: Experience[] = [
     company: "Alpha Kappa Psi - Beta Upsilon",
     location: "Columbia, South Carolina",
     period: "Mar 2025 - Present",
-    description: "Managed $22K student investment portfolio on pace to beat 8% annual return target.",
+    description: "Manage $22K student investment portfolio on pace to beat 8% annual return target.",
     technologies: [],
     current: true,
     category: 'leadership'
-  },
-  {
-    title: "Bar Back",
-    company: "BAR New Haven",
-    location: "New Haven, Connecticut",
-    period: "Jun 2025 - Aug 2025",
-    description: "Supported bartenders and wait staff to maintain high-efficiency service standards.",
-    technologies: [],
-    current: false,
-    category: 'service'
   },
   {
     title: "Member Services & Operations Associate",
@@ -114,7 +114,7 @@ const ExperienceSection = () => {
   const [selectedCategories, setSelectedCategories] = useState<string[]>([]);
 
   const categories = [
-    { id: 'web-development', label: 'Web Development' },
+    { id: 'web-development', label: 'Software & AI' },
     { id: 'internships', label: 'Internships' },
     { id: 'service', label: 'Service' },
     { id: 'leadership', label: 'Leadership' }
@@ -241,7 +241,7 @@ const ExperienceSection = () => {
                       <span className={`text-xs font-medium font-sans whitespace-nowrap ${
                         selectedCategories.includes('web-development') ? 'text-[#68cd58]' : 'text-[#82868e]'
                       }`}>
-                        Web Development
+                        {categories.find(cat => cat.id === 'web-development')?.label}
                       </span>
                     </button>
                   </motion.div>
