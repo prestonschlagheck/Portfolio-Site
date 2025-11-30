@@ -3,7 +3,7 @@
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, Play, Code, X, Link2, AlertTriangle, Edit, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
-import { useState, useRef } from 'react';
+import { useState } from 'react';
 
 const projects = [
   {
@@ -127,16 +127,11 @@ const ProjectsSection = () => {
   const [selectedScreenshot, setSelectedScreenshot] = useState<string | null>(null);
   const [videoEnded, setVideoEnded] = useState<{ [key: number]: boolean }>({});
   const [videoProgress, setVideoProgress] = useState<{ [key: number]: number }>({});
-  const [modalVideoEnded, setModalVideoEnded] = useState(false);
-  const [modalVideoProgress, setModalVideoProgress] = useState(0);
   const [showGainsWarning, setShowGainsWarning] = useState(false);
   const [selectedMarketingMaterial, setSelectedMarketingMaterial] = useState<string | null>(null);
-  const modalVideoRef = useRef<HTMLVideoElement>(null);
 
   const handleModalOpen = (screenshot: string) => {
     setSelectedScreenshot(screenshot);
-    setModalVideoEnded(false);
-    setModalVideoProgress(0);
   };
 
   return (
@@ -613,7 +608,6 @@ const ProjectsSection = () => {
             className="fixed inset-0 z-50 flex items-center justify-center p-4"
             onClick={() => {
               setSelectedScreenshot(null);
-              setModalVideoEnded(false);
             }}
             style={{
               backgroundColor: 'rgba(0, 0, 0, 0.8)',
@@ -637,7 +631,6 @@ const ProjectsSection = () => {
               <button
                 onClick={() => {
                   setSelectedScreenshot(null);
-                  setModalVideoEnded(false);
                 }}
                 className="absolute top-4 right-4 w-10 h-10 bg-[#1a1a1a]/80 hover:bg-[#1a1a1a] rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110 z-10"
               >
