@@ -154,6 +154,16 @@ h3, h4, h5, h6 {
   }
 }
 
+/* Intextive hover effect */
+.intextive-hover-wrapper img {
+  transition: filter 500ms ease-in-out, brightness 500ms ease-in-out;
+}
+
+.group:hover .intextive-hover-wrapper img {
+  filter: blur(1.6px);
+  brightness: 0.675;
+}
+
 /* Responsive utilities */
 @media (max-width: 768px) {
   .section-container {

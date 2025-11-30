@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Play, Code, X, Link2, AlertTriangle, Edit } from 'lucide-react';
+import { ExternalLink, Play, Code, X, Link2, AlertTriangle, Edit, ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { useState, useRef } from 'react';
 
@@ -13,9 +13,7 @@ const projects = [
     timeline: "2 months",
     teamSize: "Solo project",
     status: "Completed",
-    screenshot: "/intextiveworkflow.png",
-    video: "/logos/workflowrecording.mov",
-    videoEndImage: "/logos/workflowimage.png",
+    screenshot: "/intextivev2.png",
     isWideLayout: true
   },
   {
@@ -43,7 +41,7 @@ const projects = [
       },
       {
         name: "HCM Education",
-        link: "https://hcmlc.vercel.app/",
+        link: "https://reachmd.com/CME/HCMcenter/",
         thumbnail: "/ryththumb.png"
       },
       {
@@ -327,14 +325,34 @@ const ProjectsSection = () => {
                           </>
                         )}
                         {!project.video && (
-                          <Image
-                            src={project.screenshot}
-                            alt={project.title}
-                            width={1200}
-                            height={600}
-                            quality={100}
-                            className="w-full h-auto object-contain"
-                          />
+                          <div 
+                            className={`relative group ${project.screenshot ? 'cursor-pointer' : ''}`}
+                            onClick={(e) => {
+                              if (project.screenshot) {
+                                e.stopPropagation();
+                                handleModalOpen(project.screenshot);
+                              }
+                            }}
+                          >
+                            <div className={project.screenshot === '/intextivev2.png' ? 'intextive-hover-wrapper' : ''}>
+                              <Image
+                                src={project.screenshot}
+                                alt={project.title}
+                                width={1200}
+                                height={600}
+                                quality={100}
+                                className="w-full h-auto object-contain"
+                              />
+                            </div>
+                            {project.screenshot === '/intextivev2.png' && (
+                              <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-in-out">
+                                <div className="flex items-center gap-2 text-white text-lg font-semibold">
+                                  <span>Learn More</span>
+                                  <ArrowRight size={20} />
+                                </div>
+                              </div>
+                            )}
+                          </div>
                         )}
                       </div>
                       
@@ -627,91 +645,18 @@ const ProjectsSection = () => {
               </button>
 
               {/* Video/Screenshot Content */}
-              {selectedScreenshot === '/intextiveworkflow.png' ? (
+              {selectedScreenshot === '/intextivev2.png' ? (
                 <>
                   {/* Title */}
                   <h2 className="text-2xl font-bold text-white text-center" style={{ marginBottom: '24px' }}>Intextive Generator</h2>
 
-                  {/* Video with fade to image */}
+                  {/* Screenshot */}
                   <div className="w-full bg-[#1a1c1d] rounded-lg overflow-hidden relative" style={{ marginBottom: '24px' }}>
-                    <div className="relative group/video">
-                      <video
-                        ref={modalVideoRef}
-                        autoPlay
-                        muted
-                        playsInline
-                        className="w-full h-auto object-contain transition-opacity duration-1000"
-                        style={{
-                          opacity: modalVideoEnded ? 0 : 1,
-                          position: modalVideoEnded ? 'absolute' : 'relative',
-                          top: 0,
-                          left: 0,
-                        }}
-                        onEnded={() => setModalVideoEnded(true)}
-                        onTimeUpdate={(e) => {
-                          const video = e.currentTarget;
-                          if (video.duration > 0) {
-                            setModalVideoProgress((video.currentTime / video.duration) * 100);
-                          }
-                        }}
-                      >
-                        <source src="/logos/workflowrecording.mov" type="video/quicktime" />
-                        <source src="/logos/workflowrecording.mov" type="video/mp4" />
-                      </video>
-                      <div
-                        className="relative cursor-pointer"
-                        style={{
-                          opacity: modalVideoEnded ? 1 : 0,
-                          position: modalVideoEnded ? 'relative' : 'absolute',
-                          top: 0,
-                          left: 0,
-                          width: '100%',
-                        }}
-                      >
-                        <img
-                          src="/logos/workflowimage.png"
-                          alt="Workflow"
-                          className="w-full h-auto object-contain transition-all duration-300 group-hover/video:brightness-50"
-                        />
-                        {/* Replay Overlay */}
-                        {modalVideoEnded && (
-                          <div 
-                            className="absolute inset-0 flex items-center justify-center opacity-0 group-hover/video:opacity-100 transition-opacity duration-300"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setModalVideoEnded(false);
-                              setModalVideoProgress(0);
-                              if (modalVideoRef.current) {
-                                modalVideoRef.current.currentTime = 0;
-                                modalVideoRef.current.play();
-                              }
-                            }}
-                          >
-                            <div className="relative flex items-center gap-2 text-white group-hover/video:text-[#68cd58] transition-colors duration-300">
-                              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"></path>
-                                <path d="M21 3v5h-5"></path>
-                                <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"></path>
-                                <path d="M3 21v-5h5"></path>
-                              </svg>
-                              <span className="text-lg font-semibold">Replay</span>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                    
-                    {/* Progress Bar */}
-                    <div className="w-full h-[3px] bg-transparent">
-                      <div 
-                        className="h-full bg-[#68cd58] transition-all duration-200"
-                        style={{
-                          width: `${modalVideoProgress}%`,
-                          opacity: modalVideoEnded ? 0 : 1,
-                          transition: modalVideoEnded ? 'opacity 1s ease-out, width 0.2s linear' : 'width 0.2s linear',
-                        }}
-                      />
-                    </div>
+                    <img
+                      src="/intextivev2.png"
+                      alt="Intextive Generator Workflow"
+                      className="w-full h-auto object-contain"
+                    />
                   </div>
 
                   {/* Information Container Boxes */}
