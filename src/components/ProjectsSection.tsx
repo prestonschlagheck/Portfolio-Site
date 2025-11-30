@@ -5,7 +5,24 @@ import { ExternalLink, Play, Code, X, Link2, AlertTriangle, Edit, ArrowRight } f
 import Image from 'next/image';
 import { useState } from 'react';
 
-const projects = [
+interface Project {
+  title: string;
+  description: string;
+  technologies: string[];
+  timeline: string;
+  teamSize: string;
+  status: string;
+  screenshot?: string;
+  video?: string;
+  videoEndImage?: string;
+  link?: string;
+  isWideLayout?: boolean;
+  isDoubleHeight?: boolean;
+  learningCenters?: { name: string; link: string; thumbnail: string }[];
+  marketingMaterials?: { name: string; thumbnail: string; zoomCrop?: boolean }[];
+}
+
+const projects: Project[] = [
   {
     title: "Intextive Generator",
     description: "Workflow transforming research inputs into peer-reviewed articles with LLM logic.",
@@ -279,7 +296,7 @@ const ProjectsSection = () => {
                     {/* Bottom Row: Video/Screenshot spanning full width */}
                     <div className="w-full bg-[#1a1c1d] rounded-lg overflow-hidden relative">
                       <div className="relative">
-                        {'video' in project && project.video && (
+                        {project.video && (
                           <>
                             <video
                               autoPlay
@@ -300,11 +317,11 @@ const ProjectsSection = () => {
                                 }
                               }}
                             >
-                              <source src={(project as any).video} type="video/mp4" />
-                              <source src={(project as any).video} type="video/quicktime" />
+                              <source src={project.video} type="video/mp4" />
+                              <source src={project.video} type="video/quicktime" />
                             </video>
                             <Image
-                              src={(project as any).videoEndImage || project.screenshot}
+                              src={project.videoEndImage || project.screenshot || ''}
                               alt={project.title}
                               width={1200}
                               height={600}
@@ -319,7 +336,7 @@ const ProjectsSection = () => {
                             />
                           </>
                         )}
-                        {(!('video' in project) || !project.video) && (
+                        {!project.video && (
                           <div 
                             className={`relative group ${project.screenshot ? 'cursor-pointer' : ''}`}
                             onClick={(e) => {
@@ -331,7 +348,7 @@ const ProjectsSection = () => {
                           >
                             <div className={project.screenshot === '/intextivev2.png' ? 'intextive-hover-wrapper' : ''}>
                               <Image
-                                src={project.screenshot}
+                                src={project.screenshot || ''}
                                 alt={project.title}
                                 width={1200}
                                 height={600}
@@ -352,7 +369,7 @@ const ProjectsSection = () => {
                       </div>
                       
                       {/* Progress Bar */}
-                      {'video' in project && project.video && (
+                      {project.video && (
                         <div className="w-full h-[3px] bg-transparent">
                           <div 
                             className="h-full bg-[#68cd58] transition-all duration-200"
