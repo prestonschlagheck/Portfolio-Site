@@ -279,7 +279,7 @@ const ProjectsSection = () => {
                     {/* Bottom Row: Video/Screenshot spanning full width */}
                     <div className="w-full bg-[#1a1c1d] rounded-lg overflow-hidden relative">
                       <div className="relative">
-                        {project.video && (
+                        {'video' in project && project.video && (
                           <>
                             <video
                               autoPlay
@@ -300,11 +300,11 @@ const ProjectsSection = () => {
                                 }
                               }}
                             >
-                              <source src={project.video} type="video/mp4" />
-                              <source src={project.video} type="video/quicktime" />
+                              <source src={(project as any).video} type="video/mp4" />
+                              <source src={(project as any).video} type="video/quicktime" />
                             </video>
                             <Image
-                              src={project.videoEndImage || project.screenshot}
+                              src={(project as any).videoEndImage || project.screenshot}
                               alt={project.title}
                               width={1200}
                               height={600}
@@ -319,7 +319,7 @@ const ProjectsSection = () => {
                             />
                           </>
                         )}
-                        {!project.video && (
+                        {(!('video' in project) || !project.video) && (
                           <div 
                             className={`relative group ${project.screenshot ? 'cursor-pointer' : ''}`}
                             onClick={(e) => {
@@ -352,7 +352,7 @@ const ProjectsSection = () => {
                       </div>
                       
                       {/* Progress Bar */}
-                      {project.video && (
+                      {'video' in project && project.video && (
                         <div className="w-full h-[3px] bg-transparent">
                           <div 
                             className="h-full bg-[#68cd58] transition-all duration-200"
