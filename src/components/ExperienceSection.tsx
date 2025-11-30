@@ -25,16 +25,6 @@ interface TagConfig {
 
 const experiences: Experience[] = [
   {
-    title: "President",
-    company: "Sigma Phi Epsilon (SC-Alpha)",
-    location: "Columbia, South Carolina",
-    period: "Nov 2025 - Present",
-    description: "Lead the executive board of the school's largest fraternity and collaborate with the university and nationals to deliver exceptional programming.",
-    technologies: [],
-    current: true,
-    category: 'leadership'
-  },
-  {
     title: "Co-Founder & Owner",
     company: "CogNodes, LLC",
     location: "Freehold, New Jersey",
@@ -54,6 +44,16 @@ const experiences: Experience[] = [
     current: true,
     type: "internship",
     category: 'web-development'
+  },
+  {
+    title: "President",
+    company: "Sigma Phi Epsilon (SC-Alpha)",
+    location: "Columbia, South Carolina",
+    period: "Nov 2025 - Present",
+    description: "Lead the executive board of the school's largest fraternity and collaborate with the university and nationals to deliver exceptional programming.",
+    technologies: [],
+    current: true,
+    category: 'leadership'
   },
   {
     title: "Web Developer",
