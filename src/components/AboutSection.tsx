@@ -52,30 +52,15 @@ const AboutSection = () => {
               >
               </div>
               
-              {/* Animated Green Border Track - Pulse Glow */}
+              {/* Orange Border Ring */}
               <div 
                 className="absolute w-[145px] h-[145px] md:w-[162px] md:h-[162px] rounded-full z-10"
                 style={{
-                  border: '3px solid rgba(104, 205, 88, 0.4)',
-                  animation: 'pulseGlow 6s ease-in-out infinite',
-                  boxShadow: '0 0 10px rgba(104, 205, 88, 0.3), inset 0 0 10px rgba(104, 205, 88, 0.1)'
+                  border: '3px solid rgba(255, 150, 45, 0.8)',
+                  boxShadow: '0 0 10px rgba(255, 150, 45, 0.3), inset 0 0 10px rgba(255, 150, 45, 0.1)'
                 }}
               >
               </div>
-              
-              {/* CSS Animation Keyframes */}
-              <style jsx>{`
-                @keyframes pulseGlow {
-                  0%, 100% {
-                    border-color: rgba(104, 205, 88, 0.05);
-                    box-shadow: 0 0 2px rgba(104, 205, 88, 0.05), inset 0 0 2px rgba(104, 205, 88, 0.01);
-                  }
-                  50% {
-                    border-color: rgba(104, 205, 88, 0.95);
-                    box-shadow: 0 0 8px rgba(104, 205, 88, 0.8), inset 0 0 6px rgba(104, 205, 88, 0.2);
-                  }
-                }
-              `}</style>
               
               {/* Profile Container */}
               <div 
@@ -137,7 +122,7 @@ const AboutSection = () => {
                   width: '100%'
                 }}
               >
-                I am a finance and business analytics student at the University of South Carolina who helps companies grow their digital presence and revenue through AI-driven tools, custom web solutions, and data-backed strategies. My background includes multiple internships and experience in the service industry, which have strengthened my adaptability and problem-solving skills. I&apos;m passionate about investments and focused on leveraging my expertise in finance, artificial intelligence, and programming to create innovative solutions in financial technology.
+                Co-founder of CogNodes, where I help startups and businesses streamline operations and scale through custom software, workflow automation, and AI integration. As a finance and business analytics student at the University of South Carolina, I bring a unique blend of technical execution and strategic thinking to every environment.
               </p>
             ) : (
               <p 
@@ -149,7 +134,7 @@ const AboutSection = () => {
                   maxWidth: '100%'
                 }}
               >
-                I&apos;m a finance and business analytics student at USC who helps companies grow their digital presence and revenue through AI-driven tools and data-backed strategies. Passionate about investments, I combine finance, AI, and programming to build innovative financial technology solutions.
+                Co-founder of CogNodes, helping businesses streamline operations through custom software and AI. Finance &amp; analytics student at USC with a blend of technical execution and strategic thinking.
               </p>
             )}
           </motion.div>
@@ -173,7 +158,7 @@ const AboutSection = () => {
               className={`flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md hover:bg-[#1a1c1d] transition-colors cursor-pointer no-underline ${!isDesktop ? 'px-2 py-1' : ''}`} 
               style={{ padding: isDesktop ? '4px 8px' : '2px 4px' }}
             >
-              <Mail size={isDesktop ? 16 : 14} className="text-[#68cd58]" />
+              <Mail size={isDesktop ? 16 : 14} className="text-[#ff962d]" />
               <span className={`${isDesktop ? 'text-sm' : 'text-xs'} text-[#82868e]`}>prestonschlagheck@gmail.com</span>
             </a>
             <a 
@@ -181,11 +166,11 @@ const AboutSection = () => {
               className={`flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md hover:bg-[#1a1c1d] transition-colors cursor-pointer no-underline ${!isDesktop ? 'px-2 py-1' : ''}`} 
               style={{ padding: isDesktop ? '4px 8px' : '2px 4px' }}
             >
-              <Phone size={isDesktop ? 16 : 14} className="text-[#68cd58]" />
+              <Phone size={isDesktop ? 16 : 14} className="text-[#ff962d]" />
               <span className={`${isDesktop ? 'text-sm' : 'text-xs'} text-[#82868e]`}>959-333-0277</span>
             </a>
             <div className={`flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md ${!isDesktop ? 'px-2 py-1' : ''}`} style={{ padding: isDesktop ? '4px 8px' : '2px 4px' }}>
-              <MapPin size={isDesktop ? 16 : 14} className="text-[#68cd58]" />
+              <MapPin size={isDesktop ? 16 : 14} className="text-[#ff962d]" />
               <span className={`${isDesktop ? 'text-sm' : 'text-xs'} text-[#82868e]`}>Guilford, CT & Columbia, SC</span>
             </div>
             <a 
@@ -194,7 +179,7 @@ const AboutSection = () => {
               className={`flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md hover:bg-[#1a1c1d] transition-colors cursor-pointer ${!isDesktop ? 'px-2 py-1' : ''}`} 
               style={{ padding: isDesktop ? '4px 8px' : '2px 4px' }}
             >
-              <Download size={isDesktop ? 16 : 14} className="text-[#68cd58]" />
+              <Download size={isDesktop ? 16 : 14} className="text-[#ff962d]" />
               <span className={`${isDesktop ? 'text-sm' : 'text-xs'} text-[#82868e]`}>Download Resume</span>
             </a>
           </motion.div>

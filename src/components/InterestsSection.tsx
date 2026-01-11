@@ -48,7 +48,7 @@ const InterestsSection = () => {
               transition={{ duration: 0.6, delay: 0.1 }}
               viewport={{ once: true }}
               whileHover={{ y: -5, scale: 1.05 }}
-              className="flex items-center gap-3 text-white hover:text-[#68cd58] transition-colors duration-300 cursor-pointer"
+              className="flex items-center gap-3 text-white hover:text-[#ff962d] transition-colors duration-300 cursor-pointer"
             >
               <div className="w-8 h-8 flex items-center justify-center">
                 <span className="text-lg font-bold">in</span>
@@ -66,7 +66,7 @@ const InterestsSection = () => {
               transition={{ duration: 0.6, delay: 0.2 }}
               viewport={{ once: true }}
               whileHover={{ y: -5, scale: 1.05 }}
-              className="flex items-center gap-3 text-white hover:text-[#68cd58] transition-colors duration-300 cursor-pointer"
+              className="flex items-center gap-3 text-white hover:text-[#ff962d] transition-colors duration-300 cursor-pointer"
             >
               <div className="w-8 h-8 flex items-center justify-center">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -86,7 +86,7 @@ const InterestsSection = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               viewport={{ once: true }}
               whileHover={{ y: -5, scale: 1.05 }}
-              className="flex items-center gap-3 text-white hover:text-[#68cd58] transition-colors duration-300 cursor-pointer"
+              className="flex items-center gap-3 text-white hover:text-[#ff962d] transition-colors duration-300 cursor-pointer"
             >
               <div className="w-8 h-8 flex items-center justify-center">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -104,7 +104,7 @@ const InterestsSection = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               viewport={{ once: true }}
               whileHover={{ y: -5, scale: 1.05 }}
-              className="flex items-center gap-3 text-white hover:text-[#68cd58] transition-colors duration-300 cursor-pointer"
+              className="flex items-center gap-3 text-white hover:text-[#ff962d] transition-colors duration-300 cursor-pointer"
             >
               <div className="w-8 h-8 flex items-center justify-center">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -122,7 +122,7 @@ const InterestsSection = () => {
               transition={{ duration: 0.6, delay: 0.5 }}
               viewport={{ once: true }}
               whileHover={{ y: -5, scale: 1.05 }}
-              className="flex items-center gap-3 text-white hover:text-[#68cd58] transition-colors duration-300 cursor-pointer"
+              className="flex items-center gap-3 text-white hover:text-[#ff962d] transition-colors duration-300 cursor-pointer"
             >
               <div className="w-8 h-8 flex items-center justify-center">
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -142,7 +142,7 @@ const InterestsSection = () => {
               transition={{ duration: 0.6, delay: 0.6 }}
               viewport={{ once: true }}
               whileHover={{ y: -5, scale: 1.05 }}
-              className="flex items-center gap-3 text-white hover:text-[#68cd58] transition-colors duration-300 cursor-pointer"
+              className="flex items-center gap-3 text-white hover:text-[#ff962d] transition-colors duration-300 cursor-pointer"
             >
               <div className="w-8 h-8 flex items-center justify-center">
                 <Download className="w-5 h-5" />
@@ -154,7 +154,7 @@ const InterestsSection = () => {
           {/* Copyright */}
           <div className="text-center" style={{ marginTop: '96px' }}>
             <p className="text-slate-400 text-sm">
-              © 2025 Preston Schlagheck. All rights reserved.
+              © 2026 Preston Schlagheck. All rights reserved.
             </p>
           </div>
         </div>

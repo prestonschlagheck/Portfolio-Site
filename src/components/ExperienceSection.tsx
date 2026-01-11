@@ -29,7 +29,7 @@ const experiences: Experience[] = [
     company: "CogNodes, LLC",
     location: "Freehold, New Jersey",
     period: "Oct 2025 - Present",
-    description: "Co-founded startup to help businesses implement AI agents and workflows that save time and reduce costs through intelligent automation solutions.",
+    description: "Co-founded AI startup building web applications, workflow automations, and intelligent solutions for startups and businesses.",
     technologies: [],
     current: true,
     category: 'web-development'
@@ -50,7 +50,7 @@ const experiences: Experience[] = [
     company: "Sigma Phi Epsilon (SC-Alpha)",
     location: "Columbia, South Carolina",
     period: "Nov 2025 - Present",
-    description: "Lead the executive board of the school's largest fraternity and collaborate with the university and nationals to deliver exceptional programming.",
+    description: "Lead the executive board of the school's largest fraternity and collaborate with university and nationals to deliver programming.",
     technologies: [],
     current: true,
     category: 'leadership'
@@ -80,7 +80,7 @@ const experiences: Experience[] = [
     company: "Alpha Kappa Psi - Beta Upsilon",
     location: "Columbia, South Carolina",
     period: "Mar 2025 - Dec 2025",
-    description: "Managed student-led investment portfolio, directing teams to develop pitches and financial models with integrated investment analysis.",
+    description: "Managed student-led investment portfolio, directing teams to develop pitches and financial models with investment analysis.",
     technologies: [],
     current: false,
     category: 'leadership'
@@ -111,7 +111,7 @@ const experiences: Experience[] = [
     company: "Trinity Institute for Applied Neuroscience & Spirituality",
     location: "Branford, Connecticut",
     period: "Jun 2021 - Aug 2021",
-    description: "Conducted analysis of academic studies and produced visual reports for publications, while redesigning the organization website.",
+    description: "Conducted analysis of studies and produced visual reports for publications, while redesigning the organization website.",
     technologies: [],
     current: false,
     type: "internship",
@@ -165,14 +165,14 @@ const ExperienceSection = () => {
     if (exp.type === "previous") {
       return {
         text: "Previous",
-        textColor: "text-[#68cd58]",
+        textColor: "text-[#ff962d]",
         bgColor: "bg-[#0f1011]",
         borderColor: "border-[#1a1c1d]"
       };
     } else if (exp.type === "internship") {
       return {
         text: "Internship",
-        textColor: "text-[#68cd58]",
+        textColor: "text-[#ff962d]",
         bgColor: "bg-[#0f1011]",
         borderColor: "border-[#1a1c1d]"
       };
@@ -180,8 +180,12 @@ const ExperienceSection = () => {
     return null;
   };
 
-  const handleLinkedInClick = () => {
-    window.open('https://www.linkedin.com/in/preston-schlagheck/', '_blank');
+  const handleExperienceClick = (company: string) => {
+    if (company === "CogNodes, LLC") {
+      window.open('https://cognodes.com', '_blank');
+    } else {
+      window.open('https://www.linkedin.com/in/preston-schlagheck/', '_blank');
+    }
   };
 
   return (
@@ -224,11 +228,11 @@ const ExperienceSection = () => {
               <div className="flex items-center gap-3" style={{ marginLeft: '-14px' }}>
                 <button
                   onClick={() => setIsFilterOpen(!isFilterOpen)}
-                  className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md hover:border-[#68cd58] transition-colors"
+                  className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md hover:border-[#ff962d] transition-colors"
                   style={{ padding: '6px 12px' }}
                 >
                   <span className="text-xs text-[#82868e] font-sans">Filter</span>
-                  <Plus size={14} className={`transition-transform text-[#68cd58] ${isFilterOpen ? 'rotate-45' : ''}`} />
+                  <Plus size={14} className={`transition-transform text-[#ff962d] ${isFilterOpen ? 'rotate-45' : ''}`} />
                 </button>
                 
                 {isFilterOpen && (
@@ -242,14 +246,14 @@ const ExperienceSection = () => {
                       onClick={() => toggleCategory('web-development')}
                       className={`flex items-center gap-2 rounded-md border transition-all ${
                         selectedCategories.includes('web-development')
-                          ? 'bg-[#0f1011] border-[#68cd58]'
-                          : 'bg-transparent border-[#1a1c1d] hover:border-[#68cd58]'
+                          ? 'bg-[#0f1011] border-[#ff962d]'
+                          : 'bg-transparent border-[#1a1c1d] hover:border-[#ff962d]'
                       }`}
                       style={{ padding: '6px 12px' }}
                     >
-                      <div className="w-1.5 h-1.5 rounded-full bg-blue-500"></div>
+                      <div className="w-1.5 h-1.5 rounded-full bg-[#ff962d]"></div>
                       <span className={`text-xs font-medium font-sans whitespace-nowrap ${
-                        selectedCategories.includes('web-development') ? 'text-[#68cd58]' : 'text-[#82868e]'
+                        selectedCategories.includes('web-development') ? 'text-[#ff962d]' : 'text-[#82868e]'
                       }`}>
                         {categories.find(cat => cat.id === 'web-development')?.label}
                       </span>
@@ -271,10 +275,10 @@ const ExperienceSection = () => {
                     {categories.filter(cat => cat.id !== 'web-development').map(category => {
                       const getCategoryColor = (id: string) => {
                         switch (id) {
-                          case 'internships': return 'bg-yellow-500';
-                          case 'service': return 'bg-purple-500';
-                          case 'leadership': return 'bg-orange-500';
-                          default: return 'bg-[#68cd58]';
+                          case 'internships': return 'bg-[#ffb978]';
+                          case 'service': return 'bg-[#c087f8]';
+                          case 'leadership': return 'bg-[#a855f7]';
+                          default: return 'bg-[#ff962d]';
                         }
                       };
                       return (
@@ -283,14 +287,14 @@ const ExperienceSection = () => {
                           onClick={() => toggleCategory(category.id)}
                           className={`flex items-center gap-2 rounded-md border transition-all ${
                             selectedCategories.includes(category.id)
-                              ? 'bg-[#0f1011] border-[#68cd58]'
-                              : 'bg-transparent border-[#1a1c1d] hover:border-[#68cd58]'
+                              ? 'bg-[#0f1011] border-[#ff962d]'
+                              : 'bg-transparent border-[#1a1c1d] hover:border-[#ff962d]'
                           }`}
                           style={{ padding: '6px 12px' }}
                         >
                           <div className={`w-1.5 h-1.5 rounded-full ${getCategoryColor(category.id)}`}></div>
                           <span className={`text-xs font-medium font-sans whitespace-nowrap ${
-                            selectedCategories.includes(category.id) ? 'text-[#68cd58]' : 'text-[#82868e]'
+                            selectedCategories.includes(category.id) ? 'text-[#ff962d]' : 'text-[#82868e]'
                           }`}>
                             {category.label}
                           </span>
@@ -310,10 +314,10 @@ const ExperienceSection = () => {
                     {categories.filter(cat => cat.id !== 'web-development').map(category => {
                       const getCategoryColor = (id: string) => {
                         switch (id) {
-                          case 'internships': return 'bg-yellow-500';
-                          case 'service': return 'bg-purple-500';
-                          case 'leadership': return 'bg-orange-500';
-                          default: return 'bg-[#68cd58]';
+                          case 'internships': return 'bg-[#ffb978]';
+                          case 'service': return 'bg-[#c087f8]';
+                          case 'leadership': return 'bg-[#a855f7]';
+                          default: return 'bg-[#ff962d]';
                         }
                       };
                       return (
@@ -322,14 +326,14 @@ const ExperienceSection = () => {
                           onClick={() => toggleCategory(category.id)}
                           className={`flex items-center gap-2 rounded-md border transition-all ${
                             selectedCategories.includes(category.id)
-                              ? 'bg-[#0f1011] border-[#68cd58]'
-                              : 'bg-transparent border-[#1a1c1d] hover:border-[#68cd58]'
+                              ? 'bg-[#0f1011] border-[#ff962d]'
+                              : 'bg-transparent border-[#1a1c1d] hover:border-[#ff962d]'
                           }`}
                           style={{ padding: '8px 16px' }}
                         >
                           <div className={`w-1.5 h-1.5 rounded-full ${getCategoryColor(category.id)}`}></div>
                           <span className={`text-xs font-medium font-sans ${
-                            selectedCategories.includes(category.id) ? 'text-[#68cd58]' : 'text-[#82868e]'
+                            selectedCategories.includes(category.id) ? 'text-[#ff962d]' : 'text-[#82868e]'
                           }`}>
                             {category.label}
                           </span>
@@ -368,7 +372,7 @@ const ExperienceSection = () => {
                 whileHover={{ y: -5 }}
                 className="glass rounded-2xl relative cursor-pointer"
                 style={{ padding: '20px' }}
-                onClick={handleLinkedInClick}
+                onClick={() => handleExperienceClick(exp.company)}
               >
                 {/* Experience Title */}
                 <div style={{ marginBottom: '9px' }}>
@@ -380,11 +384,11 @@ const ExperienceSection = () => {
                   <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>{exp.company}</h4>
                   <div className="flex flex-wrap gap-2 mb-4">
                     <div className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md" style={{ padding: '4px 8px' }}>
-                      <MapPin size={14} className="text-[#68cd58]" />
+                      <MapPin size={14} className="text-[#c087f8]" />
                       <span className="text-sm text-[#82868e]">{exp.location}</span>
                     </div>
                     <div className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md" style={{ padding: '4px 8px' }}>
-                      <Calendar size={14} className="text-[#68cd58]" />
+                      <Calendar size={14} className="text-[#c087f8]" />
                       <span className="text-sm text-[#82868e]">{exp.period}</span>
                     </div>
                     {(() => {
@@ -392,7 +396,7 @@ const ExperienceSection = () => {
                       // Only show Previous tag, not Internship tag
                       return tagConfig && tagConfig.text === 'Previous' && (
                         <div className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md" style={{ padding: '4px 8px' }}>
-                          <User size={14} className="text-[#68cd58]" />
+                          <User size={14} className="text-[#ff962d]" />
                           <span className="text-sm text-[#82868e]">{tagConfig.text}</span>
                         </div>
                       );
@@ -401,15 +405,10 @@ const ExperienceSection = () => {
                 </div>
 
                 {/* Objectives Section */}
-                <div style={{ marginBottom: '9px' }}>
-                  <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Objectives</h4>
-                  <div className="flex items-start gap-3">
-                    <div className="w-1.5 h-1.5 bg-[#68cd58] rounded-full flex-shrink-0" style={{ marginTop: '8px' }}></div>
-                    <p className="text-sm text-[#82868e] leading-relaxed">
-                      {exp.description}
-                    </p>
-                  </div>
-                </div>
+                <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Objectives</h4>
+                <p className="text-[#82868e] text-base leading-relaxed text-left">
+                  {exp.description}
+                </p>
 
                 {/* Resources Section */}
                 {exp.technologies.length > 0 && (

@@ -16,7 +16,7 @@ const Footer = () => {
           Let&apos;s Connect
         </motion.h2>
         <div className="text-center text-slate-400 text-sm">
-          © 2025 Preston Schlagheck. All rights reserved.
+          © 2026 Preston Schlagheck. All rights reserved.
         </div>
       </div>
     </footer>

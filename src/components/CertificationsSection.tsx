@@ -12,11 +12,11 @@ const certifications = [
     technologies: ["Financial Modeling", "M&A", "Valuation"]
   },
   {
-    title: "TIPS On-Premise Serving Certification",
-    issuer: "360training",
-    date: "Jun 2025",
-    description: "Earned comprehensive certification in responsible alcohol service, demonstrating expertise in legal compliance and professional intervention techniques.",
-    technologies: ["Compliance", "Customer Safety", "Intervention Techniques"]
+    title: "Aboveboard for Student Leaders",
+    issuer: "Plaid LLC",
+    date: "Jan 2026",
+    description: "Completed the Aboveboard for Student Leaders course by University of South Carolina, demonstrating commitment to ethical leadership and integrity in student organizations.",
+    technologies: ["Leadership", "Ethics", "Student Organizations"]
   }
 ];
 
@@ -75,30 +75,25 @@ const CertificationsSection = () => {
                   <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Issuance</h4>
                   <div className="flex flex-wrap gap-2 mb-4">
                     <div className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md" style={{ padding: '4px 8px' }}>
-                      <User size={14} className="text-[#68cd58]" />
+                      <User size={14} className="text-[#c087f8]" />
                       <span className="text-sm text-[#82868e]">{cert.issuer}</span>
                     </div>
                     <div className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md" style={{ padding: '4px 8px' }}>
-                      <Calendar size={14} className="text-[#68cd58]" />
+                      <Calendar size={14} className="text-[#c087f8]" />
                       <span className="text-sm text-[#82868e]">{cert.date}</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Objectives Section */}
-                <div style={{ marginBottom: '9px' }}>
-                  <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Objectives</h4>
-                  <div className="flex items-start gap-3">
-                    <div className="w-1.5 h-1.5 bg-[#68cd58] rounded-full flex-shrink-0" style={{ marginTop: '8px' }}></div>
-                    <p className="text-sm text-[#82868e] leading-relaxed">
-                      {cert.description}
-                    </p>
-                  </div>
-                </div>
+                <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Objectives</h4>
+                <p className="text-[#82868e] text-base leading-relaxed text-left">
+                  {cert.description}
+                </p>
 
                 {/* Resources Section */}
-                <div className="mb-6">
-                  <div className="flex flex-wrap gap-2" style={{ marginLeft: '17px' }}>
+                <div className="mb-6" style={{ marginTop: '16px' }}>
+                  <div className="flex flex-wrap gap-2">
                     {cert.technologies.map((tech, techIndex) => (
                       <div
                         key={techIndex}
