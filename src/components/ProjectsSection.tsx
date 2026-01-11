@@ -1442,9 +1442,11 @@ const ProjectsSection = () => {
 
                   {/* Screenshot */}
                   <div className="w-full bg-[#1a1c1d] rounded-lg overflow-hidden relative" style={{ marginBottom: '24px' }}>
-                    <img
+                    <Image
                       src="/itworkflow.png"
                       alt="Intextive Generator Workflow"
+                      width={1920}
+                      height={1080}
                       className="w-full h-auto object-contain"
                     />
                   </div>
@@ -1532,6 +1534,7 @@ const ProjectsSection = () => {
               ) : (
                 /* Regular Screenshot Display */
                 <div className="flex items-center justify-center">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={selectedScreenshot}
                     alt="Project Screenshot"
@@ -1589,6 +1592,7 @@ const ProjectsSection = () => {
 
               {/* Image Content */}
               <div className="flex items-center justify-center" style={{ maxHeight: 'calc(90vh - 64px)' }}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={selectedMarketingMaterial}
                   alt="Marketing Material"
