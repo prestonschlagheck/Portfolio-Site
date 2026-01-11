@@ -21,6 +21,7 @@ interface Project {
   learningCenters?: { name: string; link: string; thumbnail: string }[];
   marketingMaterials?: { name: string; thumbnail: string; zoomCrop?: boolean }[];
   linkedinMaterials?: { name: string; thumbnail: string }[];
+  developers?: string[];
 }
 
 const projects: Project[] = [
