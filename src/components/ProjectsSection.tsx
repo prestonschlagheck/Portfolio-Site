@@ -1025,8 +1025,6 @@ const ProjectsSection = () => {
                       onClick={() => {
                         if (project.screenshot) {
                           handleModalOpen(project.screenshot);
-                        } else if (project.title === "G.AI.NSInvest.com") {
-                          setShowGainsWarning(true);
                         } else if ((project.title === "Riggys.com & Marketing Materials" || project.title === "Truckbays.com") && project.link) {
                           window.open(project.link, '_blank', 'noopener,noreferrer');
                         } else if (project.status === "Completed" && project.link && !project.learningCenters && !project.marketingMaterials && !project.linkedinMaterials) {
@@ -1042,8 +1040,6 @@ const ProjectsSection = () => {
                             e.stopPropagation();
                             if (project.screenshot) {
                               handleModalOpen(project.screenshot);
-                            } else if (project.title === "G.AI.NSInvest.com") {
-                              setShowGainsWarning(true);
                             } else if (project.link) {
                               window.open(project.link, '_blank', 'noopener,noreferrer');
                             }
