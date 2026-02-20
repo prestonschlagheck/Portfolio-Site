@@ -226,51 +226,19 @@ const SoftwareSection = () => {
           {/* Right fade */}
           <div className="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-[#07090a] via-[#07090a]/80 to-transparent z-10 pointer-events-none" />
           
-          {/* Marquee container */}
+          {/* Marquee: single track with duplicated content, CSS animation for cross-platform support */}
           <div className="flex">
-            <motion.div
-              className="flex"
-              animate={prefersReducedMotion ? {} : { x: ['0%', '-100%'] }}
-              transition={
-                prefersReducedMotion
-                  ? {}
-                  : {
-                      x: {
-                        repeat: Infinity,
-                        repeatType: 'loop',
-                        duration: 40,
-                        ease: 'linear',
-                      },
-                    }
-              }
+            <div
+              className={`flex ${prefersReducedMotion ? '' : 'tools-marquee-track'}`}
+              style={{ width: 'max-content' }}
             >
-              {/* First set of logos */}
               {SOFTWARES.map((item) => (
                 <Logo key={`first-${item.slug}`} item={item} />
               ))}
-            </motion.div>
-            
-            {/* Duplicate set for seamless loop */}
-            <motion.div
-              className="flex"
-              animate={prefersReducedMotion ? {} : { x: ['0%', '-100%'] }}
-              transition={
-                prefersReducedMotion
-                  ? {}
-                  : {
-                      x: {
-                        repeat: Infinity,
-                        repeatType: 'loop',
-                        duration: 40,
-                        ease: 'linear',
-                      },
-                    }
-              }
-            >
               {SOFTWARES.map((item) => (
                 <Logo key={`second-${item.slug}`} item={item} />
               ))}
-            </motion.div>
+            </div>
           </div>
         </div>
       </div>

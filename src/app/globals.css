@@ -154,6 +154,28 @@ h3, h4, h5, h6 {
   }
 }
 
+/* Tools & Platforms marquee – CSS-based for cross-platform (Safari, Firefox, Android, etc.) */
+@keyframes toolsMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.tools-marquee-track {
+  animation: toolsMarquee 40s linear infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tools-marquee-track {
+    animation: none;
+    will-change: auto;
+  }
+}
+
 /* Intextive hover effect */
 .intextive-hover-wrapper img {
   transition: filter 500ms ease-in-out, brightness 500ms ease-in-out;

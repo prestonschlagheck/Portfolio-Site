@@ -25,7 +25,7 @@ interface TagConfig {
 
 const experiences: Experience[] = [
   {
-    title: "Co-Founder & Owner",
+    title: "Co-Founder",
     company: "CogNodes, LLC",
     location: "Freehold, New Jersey",
     period: "Oct 2025 - Present",
@@ -129,6 +129,13 @@ const ExperienceSection = () => {
     { id: 'service', label: 'Service' },
     { id: 'leadership', label: 'Leadership' }
   ];
+
+  const categoryDotColors: Record<string, string> = {
+    'web-development': 'bg-[#ff962d]',   // orange (brand)
+    'internships': 'bg-[#06b6d4]',       // cyan
+    'service': 'bg-[#a78bfa]',           // violet
+    'leadership': 'bg-[#34d399]'         // emerald
+  };
 
   const toggleCategory = (categoryId: string) => {
     setSelectedCategories(prev => 
@@ -251,7 +258,7 @@ const ExperienceSection = () => {
                       }`}
                       style={{ padding: '6px 12px' }}
                     >
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#ff962d]"></div>
+                      <div className={`w-1.5 h-1.5 rounded-full ${categoryDotColors['web-development']}`}></div>
                       <span className={`text-xs font-medium font-sans whitespace-nowrap ${
                         selectedCategories.includes('web-development') ? 'text-[#ff962d]' : 'text-[#82868e]'
                       }`}>
@@ -272,16 +279,7 @@ const ExperienceSection = () => {
                     className="flex items-center gap-2 md:hidden flex-wrap"
                     style={{ marginLeft: '-14px', marginTop: '-10px' }}
                   >
-                    {categories.filter(cat => cat.id !== 'web-development').map(category => {
-                      const getCategoryColor = (id: string) => {
-                        switch (id) {
-                          case 'internships': return 'bg-[#ffb978]';
-                          case 'service': return 'bg-[#c087f8]';
-                          case 'leadership': return 'bg-[#a855f7]';
-                          default: return 'bg-[#ff962d]';
-                        }
-                      };
-                      return (
+                    {categories.filter(cat => cat.id !== 'web-development').map(category => (
                         <button
                           key={category.id}
                           onClick={() => toggleCategory(category.id)}
@@ -292,15 +290,14 @@ const ExperienceSection = () => {
                           }`}
                           style={{ padding: '6px 12px' }}
                         >
-                          <div className={`w-1.5 h-1.5 rounded-full ${getCategoryColor(category.id)}`}></div>
+                          <div className={`w-1.5 h-1.5 rounded-full ${categoryDotColors[category.id]}`}></div>
                           <span className={`text-xs font-medium font-sans whitespace-nowrap ${
                             selectedCategories.includes(category.id) ? 'text-[#ff962d]' : 'text-[#82868e]'
                           }`}>
                             {category.label}
                           </span>
                         </button>
-                      );
-                    })}
+                      ))}
                   </motion.div>
                   
                   {/* Desktop version without negative margin */}
@@ -311,16 +308,7 @@ const ExperienceSection = () => {
                     className="hidden md:flex items-center gap-3"
                     style={{ marginLeft: '-14px' }}
                   >
-                    {categories.filter(cat => cat.id !== 'web-development').map(category => {
-                      const getCategoryColor = (id: string) => {
-                        switch (id) {
-                          case 'internships': return 'bg-[#ffb978]';
-                          case 'service': return 'bg-[#c087f8]';
-                          case 'leadership': return 'bg-[#a855f7]';
-                          default: return 'bg-[#ff962d]';
-                        }
-                      };
-                      return (
+                    {categories.filter(cat => cat.id !== 'web-development').map(category => (
                         <button
                           key={category.id}
                           onClick={() => toggleCategory(category.id)}
@@ -329,17 +317,16 @@ const ExperienceSection = () => {
                               ? 'bg-[#0f1011] border-[#ff962d]'
                               : 'bg-transparent border-[#1a1c1d] hover:border-[#ff962d]'
                           }`}
-                          style={{ padding: '8px 16px' }}
+                          style={{ padding: '6px 12px' }}
                         >
-                          <div className={`w-1.5 h-1.5 rounded-full ${getCategoryColor(category.id)}`}></div>
+                          <div className={`w-1.5 h-1.5 rounded-full ${categoryDotColors[category.id]}`}></div>
                           <span className={`text-xs font-medium font-sans ${
                             selectedCategories.includes(category.id) ? 'text-[#ff962d]' : 'text-[#82868e]'
                           }`}>
                             {category.label}
                           </span>
                         </button>
-                      );
-                    })}
+                      ))}
                   </motion.div>
                 </>
               )}

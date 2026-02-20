@@ -67,9 +67,9 @@ const AboutSection = () => {
                 className="relative w-[135px] h-[135px] md:w-[152px] md:h-[152px] rounded-full shadow-2xl flex items-center justify-center bg-[#0f1011] z-20"
                 style={{ border: 'none' }}
               >
-                <div className="w-[126px] h-[126px] md:w-[144px] md:h-[144px] rounded-full overflow-hidden">
+                <div className="w-[126px] h-[126px] md:w-[144px] md:h-[144px] rounded-full overflow-hidden [&_img]:object-[40%_32%]">
                   <Image
-                    src="/profile-new.png"
+                    src="/headshot2.jpeg"
                     alt="Preston Schlagheck"
                     width={147}
                     height={147}

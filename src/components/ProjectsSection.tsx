@@ -1,7 +1,7 @@
 'use client';
 
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, Play, Code, X, Link2, Edit, ArrowRight, Plus, Globe } from 'lucide-react';
+import { ExternalLink, Play, Code, X, Link2, Edit, ArrowRight, Plus, Globe, Music, Camera } from 'lucide-react';
 import Image from 'next/image';
 import { useState } from 'react';
 
@@ -128,7 +128,7 @@ const projects: Project[] = [
   {
     title: "Truckbays.com",
     description: "Developed LinkedIn marketing campaign graphics for truck parking platform to drive engagement and brand awareness.",
-    technologies: ["Canva", "LinkedIn"],
+    technologies: ["Canva", "LinkedIn", "Instagram", "TikTok"],
     timeline: "1 month",
     teamSize: "Solo project",
     status: "Completed",
@@ -178,6 +178,30 @@ const projects: Project[] = [
     ]
   },
 ];
+
+const TRUCKBAYS_INSTAGRAM_URL = 'https://www.instagram.com/truckbays.llc/';
+const TRUCKBAYS_LINKEDIN_URL = 'https://www.linkedin.com/company/truckbays/';
+
+function getResourceIconKey(tech: string): string {
+  const t = tech.toLowerCase();
+  if (t === 'instagram') return 'camera';
+  if (t === 'n8n') return 'link2';
+  if (t === 'canva') return 'edit';
+  if (t === 'linkedin') return 'globe';
+  if (t === 'tiktok') return 'music';
+  return 'code';
+}
+
+const RESOURCE_ICON_ORDER: Record<string, number> = { edit: 0, camera: 1, globe: 2, music: 3, code: 4, link2: 5 };
+
+function sortResourcesForDisplay(techs: string[]): string[] {
+  return [...techs].sort((a, b) => {
+    const keyA = getResourceIconKey(a);
+    const keyB = getResourceIconKey(b);
+    if (keyA !== keyB) return (RESOURCE_ICON_ORDER[keyA] ?? 99) - (RESOURCE_ICON_ORDER[keyB] ?? 99);
+    return a.localeCompare(b, undefined, { sensitivity: 'base' });
+  });
+}
 
 const ProjectsSection = () => {
   const [selectedScreenshot, setSelectedScreenshot] = useState<string | null>(null);
@@ -287,14 +311,22 @@ const ProjectsSection = () => {
                           </svg>
                           <span className="text-sm text-[#82868e] font-medium">Completed</span>
                         </div>
-                        {project.technologies?.map((tech, techIndex) => (
+                        {sortResourcesForDisplay(project.technologies ?? []).map((tech, techIndex) => (
                           <div key={techIndex} className="flex items-center gap-2 bg-transparent border border-[#1a1c1d] rounded-md" style={{ padding: '4px 8px' }}>
                             <span className="text-sm text-[#82868e]">{tech}</span>
                           </div>
                         ))}
                         {/* Developer */}
-                        <div className="flex items-center gap-2 bg-transparent border border-[#1a1c1d] rounded-md" style={{ padding: '4px 8px' }}>
-                          <Image src="/profile-new.png" alt="Developer" width={20} height={20} className="rounded-full" />
+                        <div className="flex items-center gap-2" style={{ padding: '4px 8px' }}>
+                          <Image
+                            src="/profile-new.png"
+                            alt="Developer"
+                            width={28}
+                            height={28}
+                            quality={100}
+                            priority
+                            className="rounded-full grayscale border-2 border-[#1a1c1d]"
+                          />
                           <span className="text-sm text-[#82868e] font-medium">1 Developer</span>
                         </div>
                       </div>
@@ -393,20 +425,67 @@ const ProjectsSection = () => {
                               <span className="text-sm text-[#82868e] font-medium">Completed</span>
                             </div>
                             {/* Technologies */}
-                            {project.technologies.map((tech, techIndex) => (
-                              <div
-                                key={techIndex}
-                                className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md"
-                                style={{ padding: '4px 8px' }}
-                              >
-                                {tech.toLowerCase() === 'n8n' ? (
-                                  <Link2 size={14} className="text-[#c087f8]" />
-                                ) : (
-                                  <Code size={14} className="text-[#c087f8]" />
-                                )}
-                                <span className="text-sm text-[#82868e]">{tech}</span>
-                              </div>
-                            ))}
+                            {sortResourcesForDisplay(project.technologies).map((tech, techIndex) => {
+                              const isTruckbaysInstagram = project.title === 'Truckbays.com' && tech.toLowerCase() === 'instagram';
+                              const isTruckbaysLinkedIn = project.title === 'Truckbays.com' && tech.toLowerCase() === 'linkedin';
+                              const pillContent = (
+                                <>
+                                  {tech.toLowerCase() === 'n8n' ? (
+                                    <Link2 size={14} className="text-[#c087f8]" />
+                                  ) : tech.toLowerCase() === 'canva' ? (
+                                    <Edit size={14} className="text-[#c087f8]" />
+                                  ) : tech.toLowerCase() === 'linkedin' ? (
+                                    <Globe size={14} className="text-[#c087f8]" />
+                                  ) : tech.toLowerCase() === 'instagram' ? (
+                                    <Camera size={14} className="text-[#c087f8]" />
+                                  ) : tech.toLowerCase() === 'tiktok' ? (
+                                    <Music size={14} className="text-[#c087f8]" />
+                                  ) : (
+                                    <Code size={14} className="text-[#c087f8]" />
+                                  )}
+                                  <span className="text-sm text-[#82868e]">{tech}</span>
+                                </>
+                              );
+                              if (isTruckbaysInstagram) {
+                                return (
+                                  <a
+                                    key={techIndex}
+                                    href={TRUCKBAYS_INSTAGRAM_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md hover:border-[#ff962d] transition-colors"
+                                    style={{ padding: '4px 8px' }}
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
+                                    {pillContent}
+                                  </a>
+                                );
+                              }
+                              if (isTruckbaysLinkedIn) {
+                                return (
+                                  <a
+                                    key={techIndex}
+                                    href={TRUCKBAYS_LINKEDIN_URL}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md hover:border-[#2a2c2d] transition-colors"
+                                    style={{ padding: '4px 8px' }}
+                                    onClick={(e) => e.stopPropagation()}
+                                  >
+                                    {pillContent}
+                                  </a>
+                                );
+                              }
+                              return (
+                                <div
+                                  key={techIndex}
+                                  className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md"
+                                  style={{ padding: '4px 8px' }}
+                                >
+                                  {pillContent}
+                                </div>
+                              );
+                            })}
                             {/* Developer - on new line on mobile */}
                             <div className="flex items-center gap-2 w-full md:w-auto">
                               <Image
@@ -607,34 +686,79 @@ const ProjectsSection = () => {
                       </div>
 
                     {/* Resources Section */}
-                    <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Resources</h4>
+                    <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>
+                      {project.title === 'Truckbays.com' ? 'Resources & Platforms' : 'Resources'}
+                    </h4>
                     <div className="flex flex-wrap gap-2" style={{ marginBottom: '16px' }}>
-                        {project.technologies.map((tech, techIndex) => (
-                          <div
-                            key={techIndex}
-                            className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md"
-                            style={{ padding: '4px 8px' }}
-                          >
-                            {tech.toLowerCase() === 'n8n' ? (
-                              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-[#c087f8]">
-                                <circle cx="6" cy="12" r="3" stroke="currentColor" strokeWidth="2" fill="none"/>
-                                <circle cx="18" cy="12" r="3" stroke="currentColor" strokeWidth="2" fill="none"/>
-                                <line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" strokeWidth="2"/>
-                                <circle cx="12" cy="6" r="2" fill="currentColor"/>
-                                <circle cx="12" cy="18" r="2" fill="currentColor"/>
-                                <line x1="12" y1="8" x2="12" y2="10" stroke="currentColor" strokeWidth="1.5"/>
-                                <line x1="12" y1="14" x2="12" y2="16" stroke="currentColor" strokeWidth="1.5"/>
-                              </svg>
-                            ) : tech.toLowerCase() === 'canva' ? (
-                              <Edit size={14} className="text-[#c087f8]" />
-                            ) : tech.toLowerCase() === 'linkedin' ? (
-                              <Globe size={14} className="text-[#c087f8]" />
-                            ) : (
-                              <Code size={14} className="text-[#c087f8]" />
-                            )}
-                            <span className="text-sm text-[#82868e]">{tech}</span>
-                          </div>
-                        ))}
+                        {sortResourcesForDisplay(project.technologies).map((tech, techIndex) => {
+                          const isTruckbaysInstagram = project.title === 'Truckbays.com' && tech.toLowerCase() === 'instagram';
+                          const isTruckbaysLinkedIn = project.title === 'Truckbays.com' && tech.toLowerCase() === 'linkedin';
+                          const pillContent = (
+                            <>
+                              {tech.toLowerCase() === 'n8n' ? (
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="text-[#c087f8]">
+                                  <circle cx="6" cy="12" r="3" stroke="currentColor" strokeWidth="2" fill="none"/>
+                                  <circle cx="18" cy="12" r="3" stroke="currentColor" strokeWidth="2" fill="none"/>
+                                  <line x1="9" y1="12" x2="15" y2="12" stroke="currentColor" strokeWidth="2"/>
+                                  <circle cx="12" cy="6" r="2" fill="currentColor"/>
+                                  <circle cx="12" cy="18" r="2" fill="currentColor"/>
+                                  <line x1="12" y1="8" x2="12" y2="10" stroke="currentColor" strokeWidth="1.5"/>
+                                  <line x1="12" y1="14" x2="12" y2="16" stroke="currentColor" strokeWidth="1.5"/>
+                                </svg>
+                              ) : tech.toLowerCase() === 'canva' ? (
+                                <Edit size={14} className="text-[#c087f8]" />
+                              ) : tech.toLowerCase() === 'linkedin' ? (
+                                <Globe size={14} className="text-[#c087f8]" />
+                              ) : tech.toLowerCase() === 'instagram' ? (
+                                <Camera size={14} className="text-[#c087f8]" />
+                              ) : tech.toLowerCase() === 'tiktok' ? (
+                                <Music size={14} className="text-[#c087f8]" />
+                              ) : (
+                                <Code size={14} className="text-[#c087f8]" />
+                              )}
+                              <span className="text-sm text-[#82868e]">{tech}</span>
+                            </>
+                          );
+                          if (isTruckbaysInstagram) {
+                            return (
+                              <a
+                                key={techIndex}
+                                href={TRUCKBAYS_INSTAGRAM_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md hover:border-[#ff962d] transition-colors"
+                                style={{ padding: '4px 8px' }}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                {pillContent}
+                              </a>
+                            );
+                          }
+                          if (isTruckbaysLinkedIn) {
+                            return (
+                              <a
+                                key={techIndex}
+                                href={TRUCKBAYS_LINKEDIN_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md hover:border-[#2a2c2d] transition-colors"
+                                style={{ padding: '4px 8px' }}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                {pillContent}
+                              </a>
+                            );
+                          }
+                          return (
+                            <div
+                              key={techIndex}
+                              className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md"
+                              style={{ padding: '4px 8px' }}
+                            >
+                              {pillContent}
+                            </div>
+                          );
+                        })}
                     </div>
 
                     {/* Results Section */}
@@ -1076,34 +1200,136 @@ const ProjectsSection = () => {
                           </span>
                         </div>
                         {/* Developer */}
-                        <div className="flex items-center gap-2 bg-transparent border border-[#1a1c1d] rounded-md" style={{ padding: '4px 8px' }}>
-                          <Image src="/profile-new.png" alt="Developer" width={20} height={20} className="rounded-full" />
-                          {project.developers && project.developers.length > 1 ? (
+                        <div className="flex items-center gap-2" style={{ padding: '4px 8px' }}>
+                          {project.title === "Riggys.com & Marketing Materials" ? (
                             <>
-                              {project.developers.slice(1).map((dev, devIndex) => (
-                                <Image key={devIndex} src={dev} alt="Developer" width={20} height={20} className="rounded-full -ml-2 object-cover" style={{ width: '20px', height: '20px' }} />
-                              ))}
+                              <div className="flex items-center relative" style={{ width: '52px', height: '28px' }}>
+                                <Image
+                                  src="/profile-new.png"
+                                  alt="Profile"
+                                  width={28}
+                                  height={28}
+                                  quality={100}
+                                  priority
+                                  className="rounded-full grayscale z-20 relative border-2 border-[#1a1c1d]"
+                                />
+                                <Image
+                                  src="/marklancaster.jpeg"
+                                  alt="Mark Lancaster"
+                                  width={28}
+                                  height={28}
+                                  quality={100}
+                                  priority
+                                  className="rounded-full grayscale absolute z-10 border-2 border-[#1a1c1d]"
+                                  style={{ left: '24px' }}
+                                />
+                              </div>
+                              <span className="text-sm text-[#82868e] font-medium">2 Developers</span>
+                            </>
+                          ) : project.developers && project.developers.length > 1 ? (
+                            <>
+                              <div className="flex items-center relative" style={{ width: '52px', height: '28px' }}>
+                                <Image
+                                  src={project.developers[0]}
+                                  alt="Developer"
+                                  width={28}
+                                  height={28}
+                                  quality={100}
+                                  priority
+                                  className="rounded-full grayscale z-20 relative border-2 border-[#1a1c1d]"
+                                />
+                                <div className="absolute z-10 border-2 border-[#1a1c1d] rounded-full overflow-hidden" style={{ left: '24px', width: '28px', height: '28px' }}>
+                                  <Image
+                                    src={project.developers[1]}
+                                    alt="Developer"
+                                    fill
+                                    quality={100}
+                                    priority
+                                    className="grayscale object-cover"
+                                  />
+                                </div>
+                              </div>
                               <span className="text-sm text-[#82868e] font-medium">{project.developers.length} Developers</span>
                             </>
                           ) : (
-                            <span className="text-sm text-[#82868e] font-medium">1 Developer</span>
+                            <>
+                              <Image
+                                src="/profile-new.png"
+                                alt="Developer"
+                                width={28}
+                                height={28}
+                                quality={100}
+                                priority
+                                className="rounded-full grayscale border-2 border-[#1a1c1d]"
+                              />
+                              <span className="text-sm text-[#82868e] font-medium">1 Developer</span>
+                            </>
                           )}
                         </div>
                       </div>
 
                       {/* Resources */}
-                      <h4 className="text-base font-semibold text-[#c087f8]" style={{ marginBottom: '9px' }}>Resources</h4>
+                      <h4 className="text-base font-semibold text-[#c087f8]" style={{ marginBottom: '9px' }}>
+                        {project.title === 'Truckbays.com' ? 'Resources & Platforms' : 'Resources'}
+                      </h4>
                       <div className="flex flex-wrap items-center gap-2" style={{ marginBottom: '16px' }}>
-                        {project.technologies?.map((tech, techIndex) => (
-                          <div key={techIndex} className="flex items-center gap-2 bg-transparent border border-[#1a1c1d] rounded-md" style={{ padding: '4px 8px' }}>
-                            {tech === "LinkedIn" ? (
-                              <Globe size={14} className="text-[#c087f8]" />
-                            ) : (
-                              <Code size={14} className="text-[#c087f8]" />
-                            )}
-                            <span className="text-sm text-[#82868e]">{tech}</span>
-                          </div>
-                        ))}
+                        {sortResourcesForDisplay(project.technologies ?? []).map((tech, techIndex) => {
+                          const isTruckbaysInstagram = project.title === 'Truckbays.com' && tech.toLowerCase() === 'instagram';
+                          const isTruckbaysLinkedIn = project.title === 'Truckbays.com' && tech.toLowerCase() === 'linkedin';
+                          const pillContent = (
+                            <>
+                              {tech.toLowerCase() === 'n8n' ? (
+                                <Link2 size={14} className="text-[#c087f8]" />
+                              ) : tech.toLowerCase() === 'linkedin' ? (
+                                <Globe size={14} className="text-[#c087f8]" />
+                              ) : tech.toLowerCase() === 'canva' ? (
+                                <Edit size={14} className="text-[#c087f8]" />
+                              ) : tech.toLowerCase() === 'instagram' ? (
+                                <Camera size={14} className="text-[#c087f8]" />
+                              ) : tech.toLowerCase() === 'tiktok' ? (
+                                <Music size={14} className="text-[#c087f8]" />
+                              ) : (
+                                <Code size={14} className="text-[#c087f8]" />
+                              )}
+                              <span className="text-sm text-[#82868e]">{tech}</span>
+                            </>
+                          );
+                          if (isTruckbaysInstagram) {
+                            return (
+                              <a
+                                key={techIndex}
+                                href={TRUCKBAYS_INSTAGRAM_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2 bg-transparent border border-[#1a1c1d] rounded-md hover:border-[#ff962d] transition-colors"
+                                style={{ padding: '4px 8px' }}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                {pillContent}
+                              </a>
+                            );
+                          }
+                          if (isTruckbaysLinkedIn) {
+                            return (
+                              <a
+                                key={techIndex}
+                                href={TRUCKBAYS_LINKEDIN_URL}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="flex items-center gap-2 bg-transparent border border-[#1a1c1d] rounded-md hover:border-[#2a2c2d] transition-colors"
+                                style={{ padding: '4px 8px' }}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                {pillContent}
+                              </a>
+                            );
+                          }
+                          return (
+                            <div key={techIndex} className="flex items-center gap-2 bg-transparent border border-[#1a1c1d] rounded-md" style={{ padding: '4px 8px' }}>
+                              {pillContent}
+                            </div>
+                          );
+                        })}
                       </div>
 
                       {/* Results */}
