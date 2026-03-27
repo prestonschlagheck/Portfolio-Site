@@ -255,6 +255,7 @@ const ProjectsSection = () => {
   const [videoEnded, setVideoEnded] = useState<{ [key: number]: boolean }>({});
   const [videoProgress, setVideoProgress] = useState<{ [key: number]: number }>({});
   const [selectedMarketingMaterial, setSelectedMarketingMaterial] = useState<string | null>(null);
+  const [isBrandCreativeModal, setIsBrandCreativeModal] = useState(false);
   const [showLinkedinLibrary, setShowLinkedinLibrary] = useState(false);
   const [linkedinLibraryData, setLinkedinLibraryData] = useState<{ name: string; thumbnail: string }[]>([]);
   const [showMarketingLibrary, setShowMarketingLibrary] = useState(false);
@@ -1091,11 +1092,9 @@ const ProjectsSection = () => {
                           className="flex min-w-0 flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer"
                           onClick={(e) => {
                             e.stopPropagation();
-                            setMarketingLibraryTitle(
-                              project.title === 'CogNodes.com' || project.title === 'DirectJH.com'
-                                ? 'Brand Creative'
-                                : 'Marketing Materials'
-                            );
+                            const isBrandCreative = project.title === 'CogNodes.com' || project.title === 'DirectJH.com';
+                            setMarketingLibraryTitle(isBrandCreative ? 'Brand Creative' : 'Marketing Materials');
+                            setIsBrandCreativeModal(isBrandCreative);
                             setMarketingLibraryData(project.marketingMaterials || []);
                             setShowMarketingLibrary(true);
                           }}
@@ -1224,6 +1223,7 @@ const ProjectsSection = () => {
                             className={cardClass}
                             onClick={(e) => {
                               e.stopPropagation();
+                              setIsBrandCreativeModal(false);
                               setSelectedMarketingMaterial(material.thumbnail);
                             }}
                           >
@@ -1236,11 +1236,9 @@ const ProjectsSection = () => {
                         className="flex flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer"
                         onClick={(e) => {
                           e.stopPropagation();
-                          setMarketingLibraryTitle(
-                            project.title === 'CogNodes.com' || project.title === 'DirectJH.com'
-                              ? 'Brand Creative'
-                              : 'Marketing Materials'
-                          );
+                          const isBrandCreative = project.title === 'CogNodes.com' || project.title === 'DirectJH.com';
+                          setMarketingLibraryTitle(isBrandCreative ? 'Brand Creative' : 'Marketing Materials');
+                          setIsBrandCreativeModal(isBrandCreative);
                           setMarketingLibraryData(project.marketingMaterials || []);
                           setShowMarketingLibrary(true);
                         }}
@@ -1289,6 +1287,7 @@ const ProjectsSection = () => {
                           className="flex flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer"
                           onClick={(e) => {
                             e.stopPropagation();
+                            setIsBrandCreativeModal(false);
                             setSelectedMarketingMaterial(material.thumbnail);
                           }}
                         >
@@ -1599,11 +1598,11 @@ const ProjectsSection = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="rounded-2xl relative"
+              className={`${isBrandCreativeModal ? '' : 'glass'} rounded-2xl relative`}
               onClick={(e) => e.stopPropagation()}
               style={{
-                backgroundColor: '#4d4d4f',
-                padding: '20px',
+                backgroundColor: isBrandCreativeModal ? '#4d4d4f' : undefined,
+                padding: isBrandCreativeModal ? '20px' : '32px',
                 maxWidth: '90vw',
                 maxHeight: '90vh',
               }}
@@ -1618,8 +1617,8 @@ const ProjectsSection = () => {
 
               {/* Image Content */}
               <div
-                className="flex items-center justify-center bg-[#4d4d4f] rounded-lg"
-                style={{ maxHeight: 'calc(90vh - 64px)', padding: '12px' }}
+                className={`flex items-center justify-center rounded-lg ${isBrandCreativeModal ? 'bg-[#4d4d4f]' : 'bg-[#1a1c1d]'}`}
+                style={{ maxHeight: 'calc(90vh - 64px)', padding: isBrandCreativeModal ? '12px' : '0px' }}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -1690,6 +1689,7 @@ const ProjectsSection = () => {
                     key={materialIndex}
                     className="flex flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer"
                     onClick={() => {
+                      setIsBrandCreativeModal(false);
                       setSelectedMarketingMaterial(material.thumbnail);
                     }}
                   >
@@ -1789,10 +1789,11 @@ const ProjectsSection = () => {
                     key={materialIndex}
                     className="flex min-w-0 flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer"
                     onClick={() => {
+                      setIsBrandCreativeModal(marketingLibraryTitle === 'Brand Creative');
                       setSelectedMarketingMaterial(material.thumbnail);
                     }}
                   >
-                    <div className="w-full bg-[#4d4d4f] flex items-start justify-center p-3">
+                    <div className={`w-full flex items-start justify-center p-3 ${isBrandCreativeModal ? 'bg-[#4d4d4f]' : 'bg-[#1a1c1d]'}`}>
                       <Image
                         src={material.thumbnail}
                         alt={material.name}

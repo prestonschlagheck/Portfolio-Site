@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: '/favicon1.png',
+    icon: '/fav.png',
     apple: '/profile-new.png',
   },
   openGraph: {
