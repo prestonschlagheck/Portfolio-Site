@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     url: "https://prestonschlagheck.com",
     images: [
       {
-        url: '/cover.png',
+        url: '/heroopengraph.png',
         width: 1200,
         height: 630,
         alt: 'Preston Schlagheck Portfolio',
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Preston Schlagheck | Finance and Business Analytics Portfolio",
     description: "Finance and Business Analytics student at USC specializing in web development, AI automation, and fintech solutions.",
-    images: ['/cover.png'],
+    images: ['/heroopengraph.png'],
   },
 };
 
