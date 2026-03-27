@@ -25,97 +25,105 @@ interface TagConfig {
 
 const experiences: Experience[] = [
   {
-    title: "Co-Founder",
+    title: "Incoming AI Strategy & Automations Intern",
+    company: "Direct Journeyline Holdings, LLC",
+    location: "Knoxville, Tennessee",
+    period: "May 2026 - Aug 2026",
+    description:
+      "Building AI automation, KPIs, and budget tools across a multi-company portfolio. Partnering with leadership on reporting and tooling for each operating company.",
+    technologies: [],
+    current: true,
+    type: "internship",
+    category: "web-development",
+  },
+  {
+    title: "Co-Founder & Lead Engineer",
+    company: "DPJ Media, LLC (Diffuse.AI)",
+    location: "Columbia, South Carolina",
+    period: "Oct 2024 - Present",
+    description:
+      "Built Diffuse.AI as generative SaaS from recordings, docs, and web inputs to articles via LLMs and CMS. Reached 25,000+ monthly views and profitability in 4 months.",
+    technologies: [],
+    current: true,
+    category: "web-development",
+  },
+  {
+    title: "Co-Founder & AI Strategy Consultant",
     company: "CogNodes, LLC",
     location: "Freehold, New Jersey",
     period: "Oct 2025 - Present",
-    description: "Co-founded AI startup building web applications, workflow automations, and intelligent solutions for startups and businesses.",
+    description:
+      "Consulting for SaaS, e-commerce, and services on roadmaps, go-to-market strategy, and custom AI builds from discovery through delivery.",
     technologies: [],
     current: true,
-    category: 'web-development'
+    category: "web-development",
   },
   {
     title: "Generative & Agentic AI Integrations Intern",
     company: "US HealthConnect, Inc.",
     location: "Fort Washington, Pennsylvania",
-    period: "Sep 2025 - Present",
-    description: "Engineer AI automation agents and automate financial workflows to streamline operations, while designing engaging UX features.",
+    period: "Sep 2025 - Dec 2025",
+    description:
+      "Deployed LLM agent workflows with n8n and OpenAI for finance, compliance, and operations. Cut task turnaround 35% and document drafting time 20%.",
     technologies: [],
-    current: true,
+    current: false,
     type: "internship",
-    category: 'web-development'
-  },
-  {
-    title: "President",
-    company: "Sigma Phi Epsilon (SC-Alpha)",
-    location: "Columbia, South Carolina",
-    period: "Nov 2025 - Present",
-    description: "Lead the executive board of the school's largest fraternity and collaborate with university and nationals to deliver programming.",
-    technologies: [],
-    current: true,
-    category: 'leadership'
+    category: "web-development",
   },
   {
     title: "Web Developer",
     company: "Direct Journeyline Holdings, LLC",
     location: "Knoxville, Tennessee",
     period: "Jul 2025 - Present",
-    description: "Design and produce revenue-driving web pages with analytics tracking, while creating marketing visuals for brand awareness.",
+    description:
+      "Redesigned sites across portfolio companies with 50% shorter click paths. Added analytics so marketing could use user behavior in campaigns and budgets.",
     technologies: [],
     current: true,
-    category: 'web-development'
+    category: "web-development",
   },
   {
     title: "Monster Energy Collegiate Ambassador",
     company: "Monster Beverage Corporation",
     location: "Corona, California",
     period: "Aug 2025 - Present",
-    description: "Design and execute campus marketing campaigns, partnering with student organizations to run high-visibility events.",
+    description:
+      "Execute campus activations with student organizations and peer networks. Averages 400+ product trial units per event with strong on-campus visibility.",
     technologies: [],
     current: true,
-    category: 'service'
-  },
-  {
-    title: "Alpha Fund Chair",
-    company: "Alpha Kappa Psi - Beta Upsilon",
-    location: "Columbia, South Carolina",
-    period: "Mar 2025 - Dec 2025",
-    description: "Managed student-led investment portfolio, directing teams to develop pitches and financial models with investment analysis.",
-    technologies: [],
-    current: false,
-    category: 'leadership'
+    category: "service",
   },
   {
     title: "Member Services & Operations Associate",
     company: "Madison Country Club",
     location: "Madison, Connecticut",
     period: "Apr 2022 - Jun 2025",
-    description: "Oversaw daily transactions and high-volume scheduling, while assisting with tournament logistics and supervising teams.",
+    description:
+      "Oversaw $10,000+ in daily transactions and coordinated logistics for 12+ annual tournaments. Managed teams of 8 to 12 across shifts and member events.",
     technologies: [],
     current: false,
-    category: 'service'
+    category: "service",
   },
   {
-    title: "Web Development Intern",
-    company: "Guilford Fund For Education",
-    location: "Guilford, Connecticut",
-    period: "Jun 2021 - Dec 2024",
-    description: "Collaborated with sponsors and leadership to develop web pages with integrated analytics, while managing sponsor outreach.",
+    title: "President",
+    company: "Sigma Phi Epsilon, SC Alpha Chapter",
+    location: "Columbia, South Carolina",
+    period: "Nov 2025 - Present",
+    description:
+      "Lead executive board operations and chapter programming for USC's largest fraternity. Maintain the number one GPA out of 23 fraternities in the IFC through programming and accountability.",
     technologies: [],
-    current: false,
-    type: "internship",
-    category: 'web-development'
+    current: true,
+    category: "leadership",
   },
   {
-    title: "Neuroscience Research Intern",
-    company: "Trinity Institute for Applied Neuroscience & Spirituality",
-    location: "Branford, Connecticut",
-    period: "Jun 2021 - Aug 2021",
-    description: "Conducted analysis of studies and produced visual reports for publications, while redesigning the organization website.",
+    title: "Alpha Fund Chair",
+    company: "Alpha Kappa Psi, Beta Upsilon Chapter",
+    location: "Columbia, South Carolina",
+    period: "Mar 2025 - Dec 2025",
+    description:
+      "Managed a $23,000 student portfolio with 18% return over 12 months through DCF modeling and sector research. Led analysts through memos, pitches, and portfolio reviews.",
     technologies: [],
     current: false,
-    type: "internship",
-    category: 'internships'
+    category: "leadership",
   },
 ];
 
@@ -393,7 +401,7 @@ const ExperienceSection = () => {
 
                 {/* Objectives Section */}
                 <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Objectives</h4>
-                <p className="text-[#82868e] text-base leading-relaxed text-left">
+                <p className="text-[#82868e] text-base leading-relaxed text-left [overflow-wrap:anywhere]">
                   {exp.description}
                 </p>
 

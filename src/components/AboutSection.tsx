@@ -113,30 +113,16 @@ const AboutSection = () => {
             viewport={{ once: true, margin: isDesktop ? '0px' : '-50px' }}
             className="text-center w-full font-sans flex justify-center"
           >
-            {isDesktop ? (
-              <p 
-                className="text-[#82868e] leading-relaxed mx-auto font-sans max-w-4xl"
-                style={{
-                  fontSize: '1rem',
-                  padding: '0',
-                  width: '100%'
-                }}
-              >
-                Co-founder of CogNodes, where I help startups and businesses streamline operations and scale through custom software, workflow automation, and AI integration. As a finance and business analytics student at the University of South Carolina, I bring a unique blend of technical execution and strategic thinking to every environment.
-              </p>
-            ) : (
-              <p 
-                className="text-[#82868e] leading-relaxed mx-auto font-sans px-4"
-                style={{
-                  fontSize: '0.875rem',
-                  padding: '0',
-                  width: '100%',
-                  maxWidth: '100%'
-                }}
-              >
-                Co-founder of CogNodes, helping businesses streamline operations through custom software and AI. Finance &amp; analytics student at USC with a blend of technical execution and strategic thinking.
-              </p>
-            )}
+            <p
+              className={`text-[#82868e] leading-relaxed mx-auto font-sans ${isDesktop ? 'max-w-4xl' : 'px-4 max-w-full'}`}
+              style={{
+                fontSize: isDesktop ? '1rem' : '0.875rem',
+                padding: 0,
+                width: '100%',
+              }}
+            >
+              Finance and Business Analytics student at Darla Moore building at the intersection of AI strategy and full-stack software. I design automation systems, deploy LLM workflows, and consult on strategy for businesses looking to scale with AI. My work spans co-founding two revenue-generating AI companies, engineering production systems used by real teams, and delivering paid consulting engagements for clients across multiple industries.
+            </p>
           </motion.div>
 
           {/* Desktop Spacer Below Paragraph */}

@@ -358,11 +358,19 @@ const ProjectsSection = () => {
               );
             })}
             
-            {/* Two column masonry for regular projects */}
-            <div className="flex flex-col md:flex-row gap-6 w-full">
-              {/* Left Column - odd indices (1, 3, 5, 7) */}
-              <div className="flex flex-col gap-6 w-full md:w-1/2">
-                {projects.filter((p, i) => !p.isWideLayout && i % 2 === 1).map((project) => {
+            {/* Two column grid - same row gets equal height (CogNodes + DirectJH align) */}
+            {(() => {
+              const leftCol = projects.filter((p, i) => !p.isWideLayout && i % 2 === 1);
+              const rightCol = projects.filter((p, i) => !p.isWideLayout && i % 2 === 0 && i !== 0);
+              const gridItems: (typeof projects[0] | null)[] = [];
+              for (let i = 0; i < leftCol.length; i++) {
+                gridItems.push(leftCol[i]);
+                gridItems.push(rightCol[i] ?? null);
+              }
+              return (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
+                {gridItems.map((project, idx) => {
+                  if (!project) return <div key={`empty-${idx}`} aria-hidden className="min-h-[200px]" />;
                   const index = projects.indexOf(project);
                   return (
               <motion.div
@@ -371,7 +379,7 @@ const ProjectsSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className={`glass rounded-2xl relative ${(project.status === "Completed" && project.link) || project.screenshot || project.title === "Riggys.com & Marketing Materials" || project.title === "Truckbays.com" ? 'cursor-pointer' : ''}`}
+                className={`glass rounded-2xl relative flex flex-col ${(project.status === "Completed" && project.link) || project.screenshot || project.title === "Riggys.com & Marketing Materials" || project.title === "Truckbays.com" ? 'cursor-pointer' : ''}`}
                 style={{ padding: '20px' }}
                 onClick={() => {
                   if (project.screenshot) {
@@ -604,7 +612,8 @@ const ProjectsSection = () => {
                   </>
                 ) : (
                   <>
-                    {/* Standard Layout */}
+                    {/* Standard Layout - flex-1 so screenshot aligns at bottom when grid row has equal height */}
+                    <div className="flex-1 flex flex-col min-h-0">
                     {/* Properties Section */}
                     <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Properties</h4>
                     <div className="flex items-center gap-4" style={{ marginBottom: '16px' }}>
@@ -679,7 +688,7 @@ const ProjectsSection = () => {
                               className="rounded-full grayscale border-2 border-[#1a1c1d]"
                             />
                           )}
-                          <span className="text-sm text-[#82868e]">
+                          <span className="text-sm text-[#82868e] font-medium">
                             {project.title === "Riggys.com & Marketing Materials" || project.title === "CogNodes.com" ? "2 Developers" : "1 Developer"}
                           </span>
                         </div>
@@ -766,6 +775,7 @@ const ProjectsSection = () => {
                     <p className="text-[#82868e] text-base leading-relaxed text-left" style={{ marginBottom: '16px' }}>
                       {project.description}
                     </p>
+                    </div>
 
                     {/* Screenshot for regular projects */}
                     {project.screenshot && !project.learningCenters && !project.marketingMaterials && !project.linkedinMaterials && (
@@ -776,15 +786,15 @@ const ProjectsSection = () => {
                         className="block relative w-full rounded-lg overflow-hidden bg-[#0f1011] border border-[#1a1c1d] group cursor-pointer"
                         onClick={(e) => e.stopPropagation()}
                       >
-                        {/* Screenshot */}
-                        <div className="relative">
+                        {/* Screenshot - fixed aspect ratio so CogNodes and DirectJH cards match height */}
+                        <div className="relative w-full aspect-video overflow-hidden bg-[#1a1c1d]">
                           <Image
                             src={project.screenshot}
                             alt={project.title}
                             width={800}
                             height={450}
                             quality={100}
-                            className="w-full h-auto object-contain"
+                            className="w-full h-full object-cover"
                           />
                         </div>
                         {/* Animated orange line */}
@@ -1132,489 +1142,8 @@ const ProjectsSection = () => {
                   );
                 })}
               </div>
-              
-              {/* Right Column - even indices (2, 4, 6) */}
-              <div className="flex flex-col gap-6 w-full md:w-1/2">
-                {projects.filter((p, i) => !p.isWideLayout && i % 2 === 0 && i !== 0).map((project) => {
-                  const index = projects.indexOf(project);
-                  return (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, y: 30 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      transition={{ duration: 0.6, delay: index * 0.1 }}
-                      viewport={{ once: true }}
-                      className={`glass rounded-2xl relative ${(project.status === "Completed" && project.link) || project.screenshot || project.title === "Riggys.com & Marketing Materials" || project.title === "Truckbays.com" ? 'cursor-pointer' : ''}`}
-                      style={{ padding: '20px' }}
-                      onClick={() => {
-                        if (project.screenshot) {
-                          handleModalOpen(project.screenshot);
-                        } else if ((project.title === "Riggys.com & Marketing Materials" || project.title === "Truckbays.com") && project.link) {
-                          window.open(project.link, '_blank', 'noopener,noreferrer');
-                        } else if (project.status === "Completed" && project.link && !project.learningCenters && !project.marketingMaterials && !project.linkedinMaterials) {
-                          window.open(project.link, '_blank', 'noopener,noreferrer');
-                        }
-                      }}
-                    >
-                      {/* External Link Arrow or Screenshot Icon */}
-                      {((project.status === "Completed" && (project.link || project.screenshot))) && !project.learningCenters && (!project.marketingMaterials || project.title === "Riggys.com & Marketing Materials") && (!project.linkedinMaterials || project.title === "Truckbays.com") && (
-                        <button
-                          className="absolute top-3 right-3 w-7 h-7 bg-[#1a1a1a]/60 hover:bg-[#1a1a1a]/80 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110 group z-10"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            if (project.screenshot) {
-                              handleModalOpen(project.screenshot);
-                            } else if (project.link) {
-                              window.open(project.link, '_blank', 'noopener,noreferrer');
-                            }
-                          }}
-                        >
-                          <ExternalLink size={14} className="text-[#a1a1aa] group-hover:text-white" />
-                        </button>
-                      )}
-                      
-                      {/* Project Title */}
-                      <div style={{ marginBottom: '9px' }}>
-                        <h3 className="text-2xl font-bold text-white" style={{ marginBottom: '9px' }}>
-                          {project.title}
-                        </h3>
-                      </div>
-
-                      {/* Properties */}
-                      <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Properties</h4>
-                      <div className="flex flex-wrap items-center gap-2" style={{ marginBottom: '16px' }}>
-                        {/* Status Badge */}
-                        <div className="flex items-center gap-2 bg-transparent border border-[#1a1c1d] rounded-md" style={{ padding: '4px 8px' }}>
-                          {project.status === "Completed" ? (
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ff962d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                              <polyline points="20,6 9,17 4,12"></polyline>
-                            </svg>
-                          ) : (
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ff962d" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                              <circle cx="12" cy="12" r="10"></circle>
-                              <polyline points="12,6 12,12 16,14"></polyline>
-                            </svg>
-                          )}
-                          <span className="text-sm text-[#82868e] font-medium">
-                            {project.title === "Global Learning Collaborative LCs" ? "4 Completed" : project.title === "Riggys.com & Marketing Materials" ? "7 Completed" : project.title === "Truckbays.com" ? "10 Completed" : project.status}
-                          </span>
-                        </div>
-                        {/* Developer */}
-                        <div className="flex items-center gap-2" style={{ padding: '4px 8px' }}>
-                          {project.title === "Riggys.com & Marketing Materials" ? (
-                            <>
-                              <div className="flex items-center relative" style={{ width: '52px', height: '28px' }}>
-                                <Image
-                                  src="/profile-new.png"
-                                  alt="Profile"
-                                  width={28}
-                                  height={28}
-                                  quality={100}
-                                  priority
-                                  className="rounded-full grayscale z-20 relative border-2 border-[#1a1c1d]"
-                                />
-                                <Image
-                                  src="/marklancaster.jpeg"
-                                  alt="Mark Lancaster"
-                                  width={28}
-                                  height={28}
-                                  quality={100}
-                                  priority
-                                  className="rounded-full grayscale absolute z-10 border-2 border-[#1a1c1d]"
-                                  style={{ left: '24px' }}
-                                />
-                              </div>
-                              <span className="text-sm text-[#82868e] font-medium">2 Developers</span>
-                            </>
-                          ) : project.developers && project.developers.length > 1 ? (
-                            <>
-                              <div className="flex items-center relative" style={{ width: '52px', height: '28px' }}>
-                                <Image
-                                  src={project.developers[0]}
-                                  alt="Developer"
-                                  width={28}
-                                  height={28}
-                                  quality={100}
-                                  priority
-                                  className="rounded-full grayscale z-20 relative border-2 border-[#1a1c1d]"
-                                />
-                                <div className="absolute z-10 border-2 border-[#1a1c1d] rounded-full overflow-hidden" style={{ left: '24px', width: '28px', height: '28px' }}>
-                                  <Image
-                                    src={project.developers[1]}
-                                    alt="Developer"
-                                    fill
-                                    quality={100}
-                                    priority
-                                    className="grayscale object-cover"
-                                  />
-                                </div>
-                              </div>
-                              <span className="text-sm text-[#82868e] font-medium">{project.developers.length} Developers</span>
-                            </>
-                          ) : (
-                            <>
-                              <Image
-                                src="/profile-new.png"
-                                alt="Developer"
-                                width={28}
-                                height={28}
-                                quality={100}
-                                priority
-                                className="rounded-full grayscale border-2 border-[#1a1c1d]"
-                              />
-                              <span className="text-sm text-[#82868e] font-medium">1 Developer</span>
-                            </>
-                          )}
-                        </div>
-                      </div>
-
-                      {/* Resources */}
-                      <h4 className="text-base font-semibold text-[#c087f8]" style={{ marginBottom: '9px' }}>
-                        {project.title === 'Truckbays.com' ? 'Resources & Platforms' : 'Resources'}
-                      </h4>
-                      <div className="flex flex-wrap items-center gap-2" style={{ marginBottom: '16px' }}>
-                        {sortResourcesForDisplay(project.technologies ?? []).map((tech, techIndex) => {
-                          const isTruckbaysInstagram = project.title === 'Truckbays.com' && tech.toLowerCase() === 'instagram';
-                          const isTruckbaysLinkedIn = project.title === 'Truckbays.com' && tech.toLowerCase() === 'linkedin';
-                          const pillContent = (
-                            <>
-                              {tech.toLowerCase() === 'n8n' ? (
-                                <Link2 size={14} className="text-[#c087f8]" />
-                              ) : tech.toLowerCase() === 'linkedin' ? (
-                                <Globe size={14} className="text-[#c087f8]" />
-                              ) : tech.toLowerCase() === 'canva' ? (
-                                <Edit size={14} className="text-[#c087f8]" />
-                              ) : tech.toLowerCase() === 'instagram' ? (
-                                <Camera size={14} className="text-[#c087f8]" />
-                              ) : tech.toLowerCase() === 'tiktok' ? (
-                                <Music size={14} className="text-[#c087f8]" />
-                              ) : (
-                                <Code size={14} className="text-[#c087f8]" />
-                              )}
-                              <span className="text-sm text-[#82868e]">{tech}</span>
-                            </>
-                          );
-                          if (isTruckbaysInstagram) {
-                            return (
-                              <a
-                                key={techIndex}
-                                href={TRUCKBAYS_INSTAGRAM_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-2 bg-transparent border border-[#1a1c1d] rounded-md hover:border-[#ff962d] transition-colors"
-                                style={{ padding: '4px 8px' }}
-                                onClick={(e) => e.stopPropagation()}
-                              >
-                                {pillContent}
-                              </a>
-                            );
-                          }
-                          if (isTruckbaysLinkedIn) {
-                            return (
-                              <a
-                                key={techIndex}
-                                href={TRUCKBAYS_LINKEDIN_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex items-center gap-2 bg-transparent border border-[#1a1c1d] rounded-md hover:border-[#2a2c2d] transition-colors"
-                                style={{ padding: '4px 8px' }}
-                                onClick={(e) => e.stopPropagation()}
-                              >
-                                {pillContent}
-                              </a>
-                            );
-                          }
-                          return (
-                            <div key={techIndex} className="flex items-center gap-2 bg-transparent border border-[#1a1c1d] rounded-md" style={{ padding: '4px 8px' }}>
-                              {pillContent}
-                            </div>
-                          );
-                        })}
-                      </div>
-
-                      {/* Results */}
-                      <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Results</h4>
-                      <p className="text-[#82868e] text-base leading-relaxed text-left" style={{ marginBottom: '16px' }}>
-                        {project.description}
-                      </p>
-
-                      {/* Screenshot for regular projects */}
-                      {project.screenshot && !project.learningCenters && !project.linkedinMaterials && (
-                        <a
-                          href={project.link}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="block relative w-full rounded-lg overflow-hidden bg-[#0f1011] border border-[#1a1c1d] group cursor-pointer"
-                          onClick={(e) => e.stopPropagation()}
-                        >
-                          {/* Screenshot */}
-                          <div className="relative">
-                            <Image
-                              src={project.screenshot}
-                              alt={project.title}
-                              width={800}
-                              height={450}
-                              quality={100}
-                              className="w-full h-auto object-contain"
-                            />
-                          </div>
-                          {/* Animated orange line */}
-                          <div className="w-full h-[2px] bg-transparent overflow-hidden">
-                            <div 
-                              className="h-full bg-[#ff962d] transition-all duration-[2000ms] ease-in-out"
-                              style={{ width: '0%' }}
-                              ref={(el) => {
-                                if (el) {
-                                  const parent = el.closest('a');
-                                  if (parent) {
-                                    parent.addEventListener('mouseenter', () => { el.style.width = '100%'; });
-                                    parent.addEventListener('mouseleave', () => { el.style.width = '0%'; });
-                                  }
-                                }
-                              }}
-                            />
-                          </div>
-                          {/* Title bar */}
-                          <div style={{ padding: '8px' }} className="text-center">
-                            <h4 className="text-sm font-semibold text-white">
-                              {project.title === "DirectJH.com" ? "DJH - Direct Journeyline Holdings" : project.title === "CogNodes.com" ? "CogNodes - Build With Us" : project.title}
-                            </h4>
-                          </div>
-                        </a>
-                      )}
-
-                      {/* Learning Centers for GLC */}
-                      {project.learningCenters && (
-                        <div style={{ marginTop: '20px' }}>
-                          <div className="grid grid-cols-2 gap-4">
-                            {/* First learning center */}
-                            {project.learningCenters.slice(0, 1).map((center, centerIndex) => (
-                              <a
-                                key={centerIndex}
-                                href={center.link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="flex flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative"
-                                onClick={(e) => e.stopPropagation()}
-                              >
-                                <div className="w-full aspect-video bg-[#1a1c1d] flex items-center justify-center overflow-hidden">
-                                  <Image
-                                    src={center.thumbnail}
-                                    alt={center.name}
-                                    width={400}
-                                    height={225}
-                                    quality={100}
-                                    className="w-full h-full object-cover"
-                                  />
-                                </div>
-                                <div className="w-full h-[2px] bg-transparent overflow-hidden">
-                                  <div 
-                                    className="h-full bg-[#ff962d] transition-all duration-[2000ms] ease-in-out"
-                                    style={{ width: '0%' }}
-                                    ref={(el) => {
-                                      if (el) {
-                                        const parent = el.closest('a');
-                                        if (parent) {
-                                          parent.addEventListener('mouseenter', () => { el.style.width = '100%'; });
-                                          parent.addEventListener('mouseleave', () => { el.style.width = '0%'; });
-                                        }
-                                      }
-                                    }}
-                                  />
-                                </div>
-                                <div style={{ padding: '8px' }} className="text-center">
-                                  <h4 className="text-sm font-semibold text-white md:whitespace-nowrap">{center.name}</h4>
-                                </div>
-                              </a>
-                            ))}
-                            {/* View All button */}
-                            <div
-                              className="flex flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setLearningCentersLibraryData(project.learningCenters || []);
-                                setShowLearningCentersLibrary(true);
-                              }}
-                            >
-                              <div className="w-full aspect-video bg-[#1a1c1d] flex items-center justify-center overflow-hidden relative">
-                                <div className="grid grid-cols-2 grid-rows-2 gap-0.5 w-full h-full p-0.5">
-                                  {project.learningCenters.slice(0, 4).map((center, idx) => (
-                                    <div key={idx} className="w-full h-full overflow-hidden">
-                                      <Image src={center.thumbnail} alt={center.name} width={200} height={113} quality={80} className="w-full h-full object-cover" />
-                                    </div>
-                                  ))}
-                                </div>
-                                <div className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                  <div className="w-12 h-12 rounded-full bg-[#ff962d]/30 flex items-center justify-center">
-                                    <Plus size={24} className="text-[#ff962d]" />
-                                  </div>
-                                </div>
-                              </div>
-                              <div style={{ padding: '8px' }} className="text-center">
-                                <h4 className="text-sm font-semibold text-white">View All ({project.learningCenters.length})</h4>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-                      {/* Marketing Materials Thumbnails Section (for Riggy's) */}
-                      {project.marketingMaterials && (
-                        <div style={{ marginTop: '20px' }}>
-                          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                            {/* First 2 images */}
-                            {project.marketingMaterials.slice(0, 2).map((material, materialIndex) => (
-                              <div
-                                key={materialIndex}
-                                className="flex flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setSelectedMarketingMaterial(material.thumbnail);
-                                }}
-                              >
-                                <div className="w-full bg-[#1a1c1d] flex items-start justify-center overflow-hidden" style={{ height: '220px' }}>
-                                  <Image
-                                    src={material.thumbnail}
-                                    alt={material.name}
-                                    width={400}
-                                    height={600}
-                                    quality={100}
-                                    className={`w-full h-auto ${material.zoomCrop ? 'object-cover scale-[2] object-top' : 'object-cover'}`}
-                                  />
-                                </div>
-                                <div className="w-full h-[2px] bg-transparent overflow-hidden">
-                                  <div 
-                                    className="h-full bg-[#ff962d] transition-all duration-[2000ms] ease-in-out"
-                                    style={{ width: '0%' }}
-                                    ref={(el) => {
-                                      if (el) {
-                                        const parent = el.closest('div.group');
-                                        if (parent) {
-                                          parent.addEventListener('mouseenter', () => { el.style.width = '100%'; });
-                                          parent.addEventListener('mouseleave', () => { el.style.width = '0%'; });
-                                        }
-                                      }
-                                    }}
-                                  />
-                                </div>
-                                <div style={{ padding: '8px' }} className="text-center">
-                                  <h4 className="text-sm font-semibold text-white whitespace-nowrap">
-                                    {material.name}
-                                  </h4>
-                                </div>
-                              </div>
-                            ))}
-                            {/* 3rd slot: "View All" button with thumbnail previews */}
-                            <div
-                              className="flex flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setMarketingLibraryData(project.marketingMaterials || []);
-                                setShowMarketingLibrary(true);
-                              }}
-                            >
-                              <div className="w-full bg-[#1a1c1d] flex items-center justify-center overflow-hidden relative" style={{ height: '220px' }}>
-                                <div className="grid grid-cols-3 grid-rows-2 gap-0.5 w-full h-full p-0.5">
-                                  {project.marketingMaterials.slice(0, 6).map((material, idx) => (
-                                    <div key={idx} className="w-full h-full overflow-hidden">
-                                      <Image
-                                        src={material.thumbnail}
-                                        alt={material.name}
-                                        width={100}
-                                        height={150}
-                                        quality={80}
-                                        className={`w-full h-full ${material.zoomCrop ? 'object-cover scale-[2] object-top' : 'object-cover'}`}
-                                      />
-                                    </div>
-                                  ))}
-                                </div>
-                                <div className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                  <div className="w-12 h-12 rounded-full bg-[#ff962d]/30 flex items-center justify-center">
-                                    <Plus size={24} className="text-[#ff962d]" />
-                                  </div>
-                                </div>
-                              </div>
-                              <div style={{ padding: '8px' }} className="text-center">
-                                <h4 className="text-sm font-semibold text-white whitespace-nowrap">
-                                  View All ({project.marketingMaterials.length})
-                                </h4>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-
-                      {/* LinkedIn Materials for Truckbays */}
-                      {project.linkedinMaterials && (
-                        <div style={{ marginTop: '20px' }}>
-                          <div className="grid grid-cols-2 gap-4">
-                            {project.linkedinMaterials.slice(0, 3).map((material, materialIndex) => (
-                              <div
-                                key={materialIndex}
-                                className="flex flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  setSelectedMarketingMaterial(material.thumbnail);
-                                }}
-                              >
-                                <div className="w-full aspect-video bg-[#1a1c1d] flex items-center justify-center overflow-hidden">
-                                  <Image src={material.thumbnail} alt={material.name} width={400} height={225} quality={100} className="w-full h-full object-cover" />
-                                </div>
-                                <div className="w-full h-[2px] bg-transparent overflow-hidden">
-                                  <div 
-                                    className="h-full bg-[#ff962d] transition-all duration-[2000ms] ease-in-out"
-                                    style={{ width: '0%' }}
-                                    ref={(el) => {
-                                      if (el) {
-                                        const parent = el.closest('div.group');
-                                        if (parent) {
-                                          parent.addEventListener('mouseenter', () => { el.style.width = '100%'; });
-                                          parent.addEventListener('mouseleave', () => { el.style.width = '0%'; });
-                                        }
-                                      }
-                                    }}
-                                  />
-                                </div>
-                                <div style={{ padding: '8px' }} className="text-center">
-                                  <h4 className="text-sm font-semibold text-white md:whitespace-nowrap">{material.name}</h4>
-                                </div>
-                              </div>
-                            ))}
-                            {/* View All button */}
-                            <div
-                              className="flex flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer"
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                setLinkedinLibraryData(project.linkedinMaterials || []);
-                                setShowLinkedinLibrary(true);
-                              }}
-                            >
-                              <div className="w-full aspect-video bg-[#1a1c1d] flex items-center justify-center overflow-hidden relative">
-                                <div className="grid grid-cols-5 grid-rows-2 gap-0.5 w-full h-full p-0.5">
-                                  {project.linkedinMaterials.slice(0, 10).map((material, idx) => (
-                                    <div key={idx} className="w-full h-full overflow-hidden">
-                                      <Image src={material.thumbnail} alt={material.name} width={100} height={56} quality={80} className="w-full h-full object-cover" />
-                                    </div>
-                                  ))}
-                                </div>
-                                <div className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                                  <div className="w-12 h-12 rounded-full bg-[#ff962d]/30 flex items-center justify-center">
-                                    <Plus size={24} className="text-[#ff962d]" />
-                                  </div>
-                                </div>
-                              </div>
-                              <div style={{ padding: '8px' }} className="text-center">
-                                <h4 className="text-sm font-semibold text-white">View All ({project.linkedinMaterials.length})</h4>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      )}
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </div>
+            );
+            })()}
           </div>
 
         </div>
