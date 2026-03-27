@@ -160,7 +160,7 @@ const AboutSection = () => {
               <span className={`${isDesktop ? 'text-sm' : 'text-xs'} text-[#82868e]`}>Guilford, CT & Columbia, SC</span>
             </div>
             <a 
-              href="/preston_schlagheck_resume.pdf"
+              href="/Preston%20Schlagheck%20-%20%20Resume.pdf"
               download="Preston_Schlagheck_Resume.pdf"
               className={`flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md hover:bg-[#1a1c1d] transition-colors cursor-pointer ${!isDesktop ? 'px-2 py-1' : ''}`} 
               style={{ padding: isDesktop ? '4px 8px' : '2px 4px' }}

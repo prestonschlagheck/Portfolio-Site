@@ -37,6 +37,18 @@ const experiences: Experience[] = [
     category: "web-development",
   },
   {
+    title: "Generative & Agentic AI Integrations Intern",
+    company: "US HealthConnect, Inc.",
+    location: "Fort Washington, Pennsylvania",
+    period: "Sep 2025 - Dec 2025",
+    description:
+      "Deployed LLM agent workflows with n8n and OpenAI for finance, compliance, and operations. Cut task turnaround 35% and document drafting time 20%.",
+    technologies: [],
+    current: false,
+    type: "internship",
+    category: "web-development",
+  },
+  {
     title: "Co-Founder & Lead Engineer",
     company: "DPJ Media, LLC (Diffuse.AI)",
     location: "Columbia, South Carolina",
@@ -59,18 +71,6 @@ const experiences: Experience[] = [
     category: "web-development",
   },
   {
-    title: "Generative & Agentic AI Integrations Intern",
-    company: "US HealthConnect, Inc.",
-    location: "Fort Washington, Pennsylvania",
-    period: "Sep 2025 - Dec 2025",
-    description:
-      "Deployed LLM agent workflows with n8n and OpenAI for finance, compliance, and operations. Cut task turnaround 35% and document drafting time 20%.",
-    technologies: [],
-    current: false,
-    type: "internship",
-    category: "web-development",
-  },
-  {
     title: "Web Developer",
     company: "Direct Journeyline Holdings, LLC",
     location: "Knoxville, Tennessee",
@@ -90,17 +90,6 @@ const experiences: Experience[] = [
       "Execute campus activations with student organizations and peer networks. Averages 400+ product trial units per event with strong on-campus visibility.",
     technologies: [],
     current: true,
-    category: "service",
-  },
-  {
-    title: "Member Services & Operations Associate",
-    company: "Madison Country Club",
-    location: "Madison, Connecticut",
-    period: "Apr 2022 - Jun 2025",
-    description:
-      "Oversaw $10,000+ in daily transactions and coordinated logistics for 12+ annual tournaments. Managed teams of 8 to 12 across shifts and member events.",
-    technologies: [],
-    current: false,
     category: "service",
   },
   {
@@ -173,7 +162,7 @@ const ExperienceSection = () => {
 
   const getTagConfig = (exp: Experience): TagConfig | null => {
     // Remove tags for specific positions and all current positions
-    if (exp.title === "Member Services & Operations Associate" || exp.title === "Bar Back" || exp.current) {
+    if (exp.title === "Bar Back" || exp.current) {
       return null;
     }
     

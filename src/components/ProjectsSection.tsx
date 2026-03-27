@@ -19,46 +19,168 @@ interface Project {
   isWideLayout?: boolean;
   isDoubleHeight?: boolean;
   learningCenters?: { name: string; link: string; thumbnail: string }[];
-  marketingMaterials?: { name: string; thumbnail: string; zoomCrop?: boolean }[];
+  marketingMaterials?: { name: string; thumbnail: string; zoomCrop?: boolean; link?: string }[];
   linkedinMaterials?: { name: string; thumbnail: string }[];
   developers?: string[];
 }
 
+const DIFFUSE_PROJECT_TITLE = 'Diffuse.Press and SpringFord.Press';
+
+/** Site thumbnail + View All row (same layout as Riggy's) */
+const SITE_MARKETING_ROW_PROJECTS = new Set<string>(['Riggys.com', 'CogNodes.com', 'DirectJH.com']);
+
 const projects: Project[] = [
   {
-    title: "Intextive Generator",
+    title: DIFFUSE_PROJECT_TITLE,
+    description:
+      "Built Diffuse.AI as generative SaaS from recordings, docs, and web inputs to articles via LLMs and CMS. Reached 25,000+ monthly views and profitability in 4 months.",
+    technologies: ["Next.js", "React", "TypeScript", "Supabase"],
+    timeline: "Ongoing",
+    teamSize: "Co-founder & lead engineer",
+    status: "Completed",
+    isDoubleHeight: true,
+    marketingMaterials: [
+      { name: "Diffuse.AI", thumbnail: "/Diffuse.AI%20Thumb.png", link: "https://www.diffuse.press/" },
+      { name: "Spring-Ford Press", thumbnail: "/SFP%20Thumb.png", link: "https://www.springford.press/" },
+    ],
+  },
+  {
+    title: "CogNodes.com",
+    description:
+      "Developed a conversion-focused sales platform for an AI company to improve lead capture and clarify service value.",
+    technologies: ["Next.js", "React", "TypeScript"],
+    timeline: "3 months",
+    teamSize: "Solo project",
+    status: "Completed",
+    link: "https://cognodes.com",
+    screenshot: "/CogNodes%20Thumb.png",
+    isDoubleHeight: true,
+    developers: ["/profile-new.png", "/headshot.jpeg"],
+    marketingMaterials: [
+      { name: "Logo (I)", thumbnail: "/14.png" },
+      { name: "Logo (II)", thumbnail: "/15.png" },
+      { name: "Logo (III)", thumbnail: "/7.png" },
+      { name: "Logo (IV)", thumbnail: "/8.png" },
+      { name: "Logo (V)", thumbnail: "/12.png" },
+      { name: "Logo (VI)", thumbnail: "/13.png" },
+    ],
+  },
+  {
+    title: "DirectJH.com",
+    description:
+      "Built a corporate website for Direct Journeyline Holdings to showcase its logistics portfolio and strengthen brand visibility.",
+    technologies: ["TypeScript", "CSS", "JavaScript"],
+    timeline: "3 months",
+    teamSize: "Solo project",
+    status: "Completed",
+    link: "https://www.directjh.com/",
+    screenshot: "/DJH%20Thumb.png",
+    isDoubleHeight: true,
+    marketingMaterials: [
+      { name: "Logo (I)", thumbnail: "/2.png" },
+      { name: "Logo (II)", thumbnail: "/4.png" },
+      { name: "Logo (III)", thumbnail: "/3.png" },
+      { name: "Logo (IV)", thumbnail: "/5.png" },
+    ],
+  },
+  {
+    title: "Riggys.com",
+    description:
+      "Redesigned the truck parking platform for Riggys and built marketing materials for driver, partner, and landowner outreach.",
+    technologies: ["HTML", "WordPress", "Canva"],
+    timeline: "3 months",
+    teamSize: "Solo project",
+    status: "Completed",
+    link: "https://riggys.com/",
+    screenshot: "/Riggys%20Thumb.png",
+    isDoubleHeight: true,
+    marketingMaterials: [
+      {
+        name: "Flyer (III)",
+        thumbnail: "/RiggysMats/Flyer3.png"
+      },
+      {
+        name: "One-Pager (I)",
+        thumbnail: "/RiggysMats/Drivers.png",
+        zoomCrop: true
+      },
+      {
+        name: "One-Pager (II)",
+        thumbnail: "/RiggysMats/LO1P.png",
+        zoomCrop: true
+      },
+      {
+        name: "Back of Flyer",
+        thumbnail: "/RiggysMats/rearflyer.png"
+      }
+    ]
+  },
+  {
+    title: "Truckbays.com",
+    description:
+      "Developed LinkedIn graphics for Truckbays to drive engagement and brand awareness across fleet and parking audiences.",
+    technologies: ["Canva", "LinkedIn", "Instagram", "TikTok"],
+    timeline: "1 month",
+    teamSize: "Solo project",
+    status: "Completed",
+    link: "https://truckbays.com",
+    isDoubleHeight: true,
+    linkedinMaterials: [
+      {
+        name: "Landowners & Developers (I)",
+        thumbnail: "/Truckbays Graphics/Landowners, Lot Operators, & Developers.png"
+      },
+      {
+        name: "Landowners & Developers (II)",
+        thumbnail: "/Truckbays Graphics/Landowners, Lot Operators, & Developers 2.png"
+      },
+      {
+        name: "Driver Respect",
+        thumbnail: "/Truckbays Graphics/Driver Respect.png"
+      },
+      {
+        name: "Drivers",
+        thumbnail: "/Truckbays Graphics/Drivers.png"
+      },
+      {
+        name: "Efficiency",
+        thumbnail: "/Truckbays Graphics/Efficiency.png"
+      },
+      {
+        name: "Fleet Managers & Brokers",
+        thumbnail: "/Truckbays Graphics/Fleet Managers & Brokers.png"
+      },
+      {
+        name: "Partnership",
+        thumbnail: "/Truckbays Graphics/Partnership.png"
+      },
+      {
+        name: "Safety",
+        thumbnail: "/Truckbays Graphics/Safety.png"
+      },
+      {
+        name: "Scalability",
+        thumbnail: "/Truckbays Graphics/Scalability.png"
+      },
+      {
+        name: "Smart Access",
+        thumbnail: "/Truckbays Graphics/Smart Access Smarter Options.png"
+      }
+    ]
+  },
+  {
+    title: "Biomedical Literature Review Generator",
     description: "Workflow transforming research inputs into peer-reviewed articles with LLM logic.",
     technologies: ["n8n", "JavaScript"],
     timeline: "2 months",
     teamSize: "Solo project",
     status: "Completed",
     screenshot: "/itworkflow.png",
-    isWideLayout: true
-  },
-  {
-    title: "CogNodes.com",
-    description: "Developed a conversion-focused sales platform for an AI automation company with optimized pages that increased lead conversion rates.",
-    technologies: ["Next.js", "React", "TypeScript"],
-    timeline: "3 months",
-    teamSize: "Solo project",
-    status: "Completed",
-    link: "https://cognodes.com",
-    screenshot: "/CogNodesThumb.png",
-    developers: ["/profile-new.png", "/headshot.jpeg"]
-  },
-  {
-    title: "DirectJH.com",
-    description: "Built a corporate website showcasing Direct Journeyline Holdings' trucking logistics divisions, improving brand visibility and client engagement.",
-    technologies: ["TypeScript", "CSS", "JavaScript"],
-    timeline: "3 months",
-    teamSize: "Solo project",
-    status: "Completed",
-    link: "https://www.directjh.com/",
-    screenshot: "/DJHThumb.png"
   },
   {
     title: "Global Learning Collaborative LCs",
-    description: "Developed comprehensive healthcare education platforms featuring expert interviews, interactive case studies, and medical training modules for cardiovascular professionals.",
+    description:
+      "Developed four healthcare education platforms for cardiovascular professionals with interviews, case studies, and modules.",
     technologies: ["Next.js", "React", "TypeScript"],
     timeline: "12 months",
     teamSize: "Solo project",
@@ -88,99 +210,24 @@ const projects: Project[] = [
     ]
   },
   {
-    title: "Riggys.com & Marketing Materials",
-    description: "Redesigned truck parking platform and created comprehensive marketing materials for client outreach.",
-    technologies: ["HTML", "WordPress", "Canva"],
-    timeline: "3 months",
-    teamSize: "Solo project",
-    status: "Completed",
-    link: "https://riggys.com/",
-    isDoubleHeight: true,
-    marketingMaterials: [
-      {
-        name: "Flyer (I)",
-        thumbnail: "/RiggysMats/Flyer1.png"
-      },
-      {
-        name: "Flyer (II)",
-        thumbnail: "/RiggysMats/Flyer2.png"
-      },
-      {
-        name: "Flyer (III)",
-        thumbnail: "/RiggysMats/Flyer3.png"
-      },
-      {
-        name: "One-Pager (I)",
-        thumbnail: "/RiggysMats/Drivers.png",
-        zoomCrop: true
-      },
-      {
-        name: "One-Pager (II)",
-        thumbnail: "/RiggysMats/LO1P.png",
-        zoomCrop: true
-      },
-      {
-        name: "Back of Flyer",
-        thumbnail: "/RiggysMats/rearflyer.png"
-      }
-    ]
-  },
-  {
-    title: "Truckbays.com",
-    description: "Developed LinkedIn marketing campaign graphics for truck parking platform to drive engagement and brand awareness.",
-    technologies: ["Canva", "LinkedIn", "Instagram", "TikTok"],
+    title: "Acraze Campaign Creative",
+    description:
+      "Developed social media creative for Acraze to support campaign rollouts and strengthen brand awareness across digital channels.",
+    technologies: ["Canva"],
     timeline: "1 month",
     teamSize: "Solo project",
     status: "Completed",
-    link: "https://truckbays.com",
     isDoubleHeight: true,
-    linkedinMaterials: [
-      {
-        name: "Driver Respect",
-        thumbnail: "/Truckbays Graphics/Driver Respect.png"
-      },
-      {
-        name: "Drivers",
-        thumbnail: "/Truckbays Graphics/Drivers.png"
-      },
-      {
-        name: "Efficiency",
-        thumbnail: "/Truckbays Graphics/Efficiency.png"
-      },
-      {
-        name: "Fleet Managers & Brokers",
-        thumbnail: "/Truckbays Graphics/Fleet Managers & Brokers.png"
-      },
-      {
-        name: "Landowners & Developers (I)",
-        thumbnail: "/Truckbays Graphics/Landowners, Lot Operators, & Developers.png"
-      },
-      {
-        name: "Landowners & Developers (II)",
-        thumbnail: "/Truckbays Graphics/Landowners, Lot Operators, & Developers 2.png"
-      },
-      {
-        name: "Partnership",
-        thumbnail: "/Truckbays Graphics/Partnership.png"
-      },
-      {
-        name: "Safety",
-        thumbnail: "/Truckbays Graphics/Safety.png"
-      },
-      {
-        name: "Scalability",
-        thumbnail: "/Truckbays Graphics/Scalability.png"
-      },
-      {
-        name: "Smart Access",
-        thumbnail: "/Truckbays Graphics/Smart Access Smarter Options.png"
-      }
-    ]
+    marketingMaterials: [
+      { name: "Artist Creative", thumbnail: "/acraze1.png" },
+      { name: "Venue Creative", thumbnail: "/acraze2.png" },
+    ],
   },
 ];
 
 const TRUCKBAYS_INSTAGRAM_URL = 'https://www.instagram.com/truckbays.llc/';
 const TRUCKBAYS_LINKEDIN_URL = 'https://www.linkedin.com/company/truckbays/';
+const ACRAZE_CREATIVE_TITLE = 'Acraze Campaign Creative';
 
 function getResourceIconKey(tech: string): string {
   const t = tech.toLowerCase();
@@ -211,6 +258,7 @@ const ProjectsSection = () => {
   const [showLinkedinLibrary, setShowLinkedinLibrary] = useState(false);
   const [linkedinLibraryData, setLinkedinLibraryData] = useState<{ name: string; thumbnail: string }[]>([]);
   const [showMarketingLibrary, setShowMarketingLibrary] = useState(false);
+  const [marketingLibraryTitle, setMarketingLibraryTitle] = useState('Marketing Materials');
   const [marketingLibraryData, setMarketingLibraryData] = useState<{ name: string; thumbnail: string; zoomCrop?: boolean }[]>([]);
   const [showLearningCentersLibrary, setShowLearningCentersLibrary] = useState(false);
   const [learningCentersLibraryData, setLearningCentersLibraryData] = useState<{ name: string; link: string; thumbnail: string }[]>([]);
@@ -358,19 +406,13 @@ const ProjectsSection = () => {
               );
             })}
             
-            {/* Two column grid - same row gets equal height (CogNodes + DirectJH align) */}
+            {/* Two flex columns on md+ (even index left, odd index right) */}
             {(() => {
-              const leftCol = projects.filter((p, i) => !p.isWideLayout && i % 2 === 1);
-              const rightCol = projects.filter((p, i) => !p.isWideLayout && i % 2 === 0 && i !== 0);
-              const gridItems: (typeof projects[0] | null)[] = [];
-              for (let i = 0; i < leftCol.length; i++) {
-                gridItems.push(leftCol[i]);
-                gridItems.push(rightCol[i] ?? null);
-              }
-              return (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
-                {gridItems.map((project, idx) => {
-                  if (!project) return <div key={`empty-${idx}`} aria-hidden className="min-h-[200px]" />;
+              const leftCol = projects.filter((p, i) => !p.isWideLayout && i % 2 === 0);
+              const rightCol = projects.filter((p, i) => !p.isWideLayout && i % 2 === 1);
+              const nonWideProjects = projects.filter((p) => !p.isWideLayout);
+
+              const renderCard = (project: Project) => {
                   const index = projects.indexOf(project);
                   return (
               <motion.div
@@ -379,12 +421,12 @@ const ProjectsSection = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className={`glass rounded-2xl relative flex flex-col ${(project.status === "Completed" && project.link) || project.screenshot || project.title === "Riggys.com & Marketing Materials" || project.title === "Truckbays.com" ? 'cursor-pointer' : ''}`}
+                className={`glass rounded-2xl relative flex flex-col ${(project.status === "Completed" && project.link) || project.screenshot || SITE_MARKETING_ROW_PROJECTS.has(project.title) || project.title === "Truckbays.com" ? 'cursor-pointer' : ''}`}
                 style={{ padding: '20px' }}
                 onClick={() => {
-                  if (project.screenshot) {
+                  if (project.screenshot && !SITE_MARKETING_ROW_PROJECTS.has(project.title)) {
                     handleModalOpen(project.screenshot);
-                  } else if ((project.title === "Riggys.com & Marketing Materials" || project.title === "Truckbays.com") && project.link) {
+                  } else if ((SITE_MARKETING_ROW_PROJECTS.has(project.title) || project.title === "Truckbays.com") && project.link) {
                     window.open(project.link, '_blank', 'noopener,noreferrer');
                   } else if (project.status === "Completed" && project.link && !project.learningCenters && !project.marketingMaterials && !project.linkedinMaterials) {
                     window.open(project.link, '_blank', 'noopener,noreferrer');
@@ -392,12 +434,12 @@ const ProjectsSection = () => {
                 }}
               >
                 {/* External Link Arrow or Screenshot Icon for Projects with links/screenshots */}
-                {((project.status === "Completed" && (project.link || project.screenshot))) && !project.learningCenters && (!project.marketingMaterials || project.title === "Riggys.com & Marketing Materials") && (!project.linkedinMaterials || project.title === "Truckbays.com") && (
+                {((project.status === "Completed" && (project.link || project.screenshot))) && !project.learningCenters && (!project.marketingMaterials || SITE_MARKETING_ROW_PROJECTS.has(project.title)) && (!project.linkedinMaterials || project.title === "Truckbays.com") && project.title !== DIFFUSE_PROJECT_TITLE && (
                   <button
                     className="absolute top-3 right-3 w-7 h-7 bg-[#1a1a1a]/60 hover:bg-[#1a1a1a]/80 rounded-lg flex items-center justify-center transition-all duration-200 hover:scale-110 group z-10"
                     onClick={(e) => {
                       e.stopPropagation();
-                      if (project.screenshot) {
+                      if (project.screenshot && !SITE_MARKETING_ROW_PROJECTS.has(project.title)) {
                         handleModalOpen(project.screenshot);
                       } else if (project.link) {
                         window.open(project.link, '_blank', 'noopener,noreferrer');
@@ -612,8 +654,8 @@ const ProjectsSection = () => {
                   </>
                 ) : (
                   <>
-                    {/* Standard Layout - flex-1 so screenshot aligns at bottom when grid row has equal height */}
-                    <div className="flex-1 flex flex-col min-h-0">
+                    {/* Standard Layout - content height only, thumbnails stack directly under Results */}
+                    <div className="flex flex-col">
                     {/* Properties Section */}
                     <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Properties</h4>
                     <div className="flex items-center gap-4" style={{ marginBottom: '16px' }}>
@@ -623,7 +665,7 @@ const ProjectsSection = () => {
                               <polyline points="20,6 9,17 4,12"></polyline>
                             </svg>
                             <span className="text-sm text-[#82868e] font-medium">
-                              {project.title === "Global Learning Collaborative LCs" ? "4 Completed" : project.title === "Riggys.com & Marketing Materials" ? "7 Completed" : project.title === "Truckbays.com" ? "10 Completed" : "Completed"}
+                              {project.title === "Global Learning Collaborative LCs" ? "4 Completed" : SITE_MARKETING_ROW_PROJECTS.has(project.title) ? `${project.marketingMaterials?.length ?? 0} Completed` : project.title === ACRAZE_CREATIVE_TITLE ? "2 Completed" : project.title === "Truckbays.com" ? "10 Completed" : "Completed"}
                             </span>
                           </div>
                         ) : (
@@ -633,7 +675,7 @@ const ProjectsSection = () => {
                           </div>
                         )}
                         <div className="flex items-center gap-2">
-                          {project.title === "Riggys.com & Marketing Materials" ? (
+                          {project.title === "Riggys.com" ? (
                             <div className="flex items-center relative" style={{ width: '52px', height: '28px' }}>
                               <Image
                                 src="/profile-new.png"
@@ -689,7 +731,7 @@ const ProjectsSection = () => {
                             />
                           )}
                           <span className="text-sm text-[#82868e] font-medium">
-                            {project.title === "Riggys.com & Marketing Materials" || project.title === "CogNodes.com" ? "2 Developers" : "1 Developer"}
+                            {project.title === "Riggys.com" || project.title === "CogNodes.com" ? "2 Developers" : "1 Developer"}
                           </span>
                         </div>
                       </div>
@@ -777,56 +819,132 @@ const ProjectsSection = () => {
                     </p>
                     </div>
 
-                    {/* Screenshot for regular projects */}
-                    {project.screenshot && !project.learningCenters && !project.marketingMaterials && !project.linkedinMaterials && (
-                      <a
-                        href={project.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="block relative w-full rounded-lg overflow-hidden bg-[#0f1011] border border-[#1a1c1d] group cursor-pointer"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        {/* Screenshot - fixed aspect ratio so CogNodes and DirectJH cards match height */}
-                        <div className="relative w-full aspect-video overflow-hidden bg-[#1a1c1d]">
-                          <Image
-                            src={project.screenshot}
-                            alt={project.title}
-                            width={800}
-                            height={450}
-                            quality={100}
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
-                        {/* Animated orange line */}
-                        <div className="w-full h-[2px] bg-transparent overflow-hidden">
-                          <div 
-                            className="h-full bg-[#ff962d] transition-all duration-[2000ms] ease-in-out"
-                            style={{ width: '0%' }}
-                            ref={(el) => {
-                              if (el) {
-                                const parent = el.closest('a');
-                                if (parent) {
-                                  parent.addEventListener('mouseenter', () => { el.style.width = '100%'; });
-                                  parent.addEventListener('mouseleave', () => { el.style.width = '0%'; });
+                    {/* Screenshot for regular projects (same aspect-thumb treatment; modal if no external link) */}
+                    {project.screenshot && !project.learningCenters && !project.linkedinMaterials && !project.marketingMaterials && (
+                      project.link ? (
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="block relative w-full rounded-lg overflow-hidden bg-[#0f1011] border border-[#1a1c1d] group cursor-pointer"
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <div className="relative w-full aspect-video overflow-hidden bg-[#1a1c1d]">
+                            <Image
+                              src={project.screenshot}
+                              alt={project.title}
+                              width={800}
+                              height={450}
+                              quality={100}
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+                          <div className="w-full h-[2px] bg-transparent overflow-hidden">
+                            <div 
+                              className="h-full bg-[#ff962d] transition-all duration-[2000ms] ease-in-out"
+                              style={{ width: '0%' }}
+                              ref={(el) => {
+                                if (el) {
+                                  const parent = el.closest('a');
+                                  if (parent) {
+                                    parent.addEventListener('mouseenter', () => { el.style.width = '100%'; });
+                                    parent.addEventListener('mouseleave', () => { el.style.width = '0%'; });
+                                  }
                                 }
-                              }
-                            }}
-                          />
+                              }}
+                            />
+                          </div>
+                          <div style={{ padding: '8px' }} className="text-center">
+                            <h4 className="text-sm font-semibold text-white">
+                              {project.title === "DirectJH.com" ? (
+                                "DJH - Direct Journeyline Holdings"
+                              ) : project.title === "CogNodes.com" ? (
+                                "CogNodes - Build With Us"
+                              ) : project.title === "Riggys.com" ? (
+                                "Riggy's - Lots for Truckers"
+                              ) : (
+                                project.title
+                              )}
+                            </h4>
+                          </div>
+                        </a>
+                      ) : (
+                        <div
+                          role="button"
+                          tabIndex={0}
+                          className="block relative w-full rounded-lg overflow-hidden bg-[#0f1011] border border-[#1a1c1d] group cursor-pointer"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleModalOpen(project.screenshot!);
+                          }}
+                          onKeyDown={(e) => {
+                            if (e.key === 'Enter' || e.key === ' ') {
+                              e.preventDefault();
+                              e.stopPropagation();
+                              handleModalOpen(project.screenshot!);
+                            }
+                          }}
+                        >
+                          {project.title === "Biomedical Literature Review Generator" ? (
+                            <div className="relative w-full bg-[#1a1c1d] flex items-center justify-center px-1 py-2">
+                              <Image
+                                src={project.screenshot}
+                                alt={project.title}
+                                width={1200}
+                                height={600}
+                                quality={100}
+                                className="w-full h-auto max-h-[min(320px,70vw)] object-contain"
+                              />
+                            </div>
+                          ) : (
+                            <div className="relative w-full aspect-video overflow-hidden bg-[#1a1c1d]">
+                              <Image
+                                src={project.screenshot}
+                                alt={project.title}
+                                width={800}
+                                height={450}
+                                quality={100}
+                                className="w-full h-full object-cover"
+                              />
+                            </div>
+                          )}
+                          <div className="w-full h-[2px] bg-transparent overflow-hidden">
+                            <div 
+                              className="h-full bg-[#ff962d] transition-all duration-[2000ms] ease-in-out"
+                              style={{ width: '0%' }}
+                              ref={(el) => {
+                                if (el) {
+                                  const parent = el.closest('.group');
+                                  if (parent) {
+                                    parent.addEventListener('mouseenter', () => { el.style.width = '100%'; });
+                                    parent.addEventListener('mouseleave', () => { el.style.width = '0%'; });
+                                  }
+                                }
+                              }}
+                            />
+                          </div>
+                          <div style={{ padding: '8px' }} className="text-center">
+                            <h4 className="text-sm font-semibold text-white">
+                              {project.title === "DirectJH.com" ? (
+                                "DJH - Direct Journeyline Holdings"
+                              ) : project.title === "CogNodes.com" ? (
+                                "CogNodes - Build With Us"
+                              ) : project.title === "Riggys.com" ? (
+                                "Riggy's - Lots for Truckers"
+                              ) : (
+                                project.title
+                              )}
+                            </h4>
+                          </div>
                         </div>
-                        {/* Title bar */}
-                        <div style={{ padding: '8px' }} className="text-center">
-                          <h4 className="text-sm font-semibold text-white">
-                            {project.title === "DirectJH.com" ? "DJH - Direct Journeyline Holdings" : project.title === "CogNodes.com" ? "CogNodes - Build With Us" : project.title}
-                          </h4>
-                        </div>
-                      </a>
+                      )
                     )}
                   </>
                 )}
 
                 {/* Learning Centers Thumbnails Section (for GLC Learning Centers) */}
                 {project.learningCenters && (
-                  <div style={{ marginTop: '20px' }}>
+                  <div>
                     <div className="grid grid-cols-2 gap-4">
                       {/* First learning center */}
                       {project.learningCenters.slice(0, 1).map((center, centerIndex) => (
@@ -920,52 +1038,103 @@ const ProjectsSection = () => {
                   </div>
                 )}
 
-                {/* Marketing Materials Thumbnails Section (for Riggy's) */}
+                {/* Marketing Materials Thumbnails Section (Riggys, Acraze, etc.) */}
                 {project.marketingMaterials && (
-                  <div style={{ marginTop: '20px' }}>
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                      {/* First 2 images */}
-                      {project.marketingMaterials.slice(0, 2).map((material, materialIndex) => (
-                        <div
-                          key={materialIndex}
-                          className="flex flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setSelectedMarketingMaterial(material.thumbnail);
-                          }}
+                  <div>
+                    {SITE_MARKETING_ROW_PROJECTS.has(project.title) && project.screenshot && project.link ? (
+                      <div className="grid grid-cols-2 gap-4 mt-6 items-start">
+                        <a
+                          href={project.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex min-w-0 flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer no-underline text-inherit"
+                          onClick={(e) => e.stopPropagation()}
                         >
-                          <div className="w-full bg-[#1a1c1d] flex items-start justify-center overflow-hidden" style={{ height: '220px' }}>
+                          <div className="relative w-full aspect-video overflow-hidden bg-[#1a1c1d]">
                             <Image
-                              src={material.thumbnail}
-                              alt={material.name}
-                              width={400}
-                              height={600}
+                              src={project.screenshot}
+                              alt={project.title}
+                              width={800}
+                              height={450}
                               quality={100}
-                              className="w-full h-auto object-contain"
-                              style={material.zoomCrop ? {
-                                transform: 'scale(1.08)',
-                                transformOrigin: 'top center'
-                              } : {}}
+                              className="w-full h-full object-cover"
                             />
                           </div>
-                          {/* Animated orange line */}
                           <div className="w-full h-[2px] bg-transparent overflow-hidden">
-                            <div 
+                            <div
                               className="h-full bg-[#ff962d] transition-all duration-[2000ms] ease-in-out"
-                              style={{
-                                width: '0%',
-                                transform: 'translateX(0)',
-                              }}
+                              style={{ width: '0%' }}
                               ref={(el) => {
                                 if (el) {
-                                  const parent = el.closest('div.group');
+                                  const parent = el.closest('a');
                                   if (parent) {
-                                    parent.addEventListener('mouseenter', () => {
-                                      el.style.width = '100%';
-                                    });
-                                    parent.addEventListener('mouseleave', () => {
-                                      el.style.width = '0%';
-                                    });
+                                    parent.addEventListener('mouseenter', () => { el.style.width = '100%'; });
+                                    parent.addEventListener('mouseleave', () => { el.style.width = '0%'; });
+                                  }
+                                }
+                              }}
+                            />
+                          </div>
+                          <div style={{ padding: '8px' }} className="text-center">
+                            <h4 className="text-sm font-semibold text-white">
+                              {project.title === "Riggys.com"
+                                ? "Riggy's - Lots for Truckers"
+                                : project.title === "CogNodes.com"
+                                  ? "CogNodes - Build With Us"
+                                  : project.title === "DirectJH.com"
+                                    ? "DJH - Direct Journeyline Holdings"
+                                    : project.title}
+                            </h4>
+                          </div>
+                        </a>
+                        <div
+                          className="flex min-w-0 flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setMarketingLibraryTitle(
+                              project.title === 'CogNodes.com' || project.title === 'DirectJH.com'
+                                ? 'Brand Creative'
+                                : 'Marketing Materials'
+                            );
+                            setMarketingLibraryData(project.marketingMaterials || []);
+                            setShowMarketingLibrary(true);
+                          }}
+                        >
+                          <div className="relative w-full aspect-video overflow-hidden bg-[#1a1c1d]">
+                            <div className="absolute inset-0 grid grid-cols-2 gap-px p-px">
+                              {project.marketingMaterials.slice(0, 2).map((material, idx) => (
+                                <div key={idx} className="relative min-h-0 min-w-0 overflow-hidden bg-[#4d4d4f]">
+                                  <Image
+                                    src={material.thumbnail}
+                                    alt={material.name}
+                                    width={400}
+                                    height={225}
+                                    quality={90}
+                                    className="h-full w-full object-cover object-top"
+                                    style={material.zoomCrop ? {
+                                      transform: 'scale(1.06)',
+                                      transformOrigin: 'top center'
+                                    } : undefined}
+                                  />
+                                </div>
+                              ))}
+                            </div>
+                            <div className="absolute inset-0 bg-black/50 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                              <div className="w-12 h-12 rounded-full bg-[#ff962d]/30 flex items-center justify-center">
+                                <Plus size={24} className="text-[#ff962d]" />
+                              </div>
+                            </div>
+                          </div>
+                          <div className="w-full h-[2px] bg-transparent overflow-hidden">
+                            <div
+                              className="h-full bg-[#ff962d] transition-all duration-[2000ms] ease-in-out"
+                              style={{ width: '0%' }}
+                              ref={(el) => {
+                                if (el) {
+                                  const parent = el.closest('.group');
+                                  if (parent) {
+                                    parent.addEventListener('mouseenter', () => { el.style.width = '100%'; });
+                                    parent.addEventListener('mouseleave', () => { el.style.width = '0%'; });
                                   }
                                 }
                               }}
@@ -973,22 +1142,110 @@ const ProjectsSection = () => {
                           </div>
                           <div style={{ padding: '8px' }} className="text-center">
                             <h4 className="text-sm font-semibold text-white whitespace-nowrap">
-                              {material.name}
+                              View All ({project.marketingMaterials.length})
                             </h4>
                           </div>
                         </div>
-                      ))}
-                      {/* 3rd slot: "View All" button with thumbnail previews */}
+                      </div>
+                    ) : (
+                    <div
+                      className={`grid gap-4 ${
+                        project.marketingMaterials.length <= 2
+                          ? 'grid-cols-2'
+                          : 'grid-cols-2 md:grid-cols-3'
+                      }`}
+                    >
+                      {project.marketingMaterials.slice(0, 2).map((material, materialIndex) => {
+                        const thumbFullHeight = project.title === ACRAZE_CREATIVE_TITLE || project.title === DIFFUSE_PROJECT_TITLE;
+                        const cardClass =
+                          "flex flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer";
+                        const imageShell = (
+                          <>
+                            <div
+                              className={`w-full bg-[#1a1c1d] flex items-start justify-center ${thumbFullHeight ? '' : 'overflow-hidden'}`}
+                              style={thumbFullHeight ? undefined : { height: '220px' }}
+                            >
+                              <Image
+                                src={material.thumbnail}
+                                alt={material.name}
+                                width={400}
+                                height={600}
+                                quality={100}
+                                className="w-full h-auto object-contain"
+                                style={material.zoomCrop ? {
+                                  transform: 'scale(1.08)',
+                                  transformOrigin: 'top center'
+                                } : {}}
+                              />
+                            </div>
+                            <div className="w-full h-[2px] bg-transparent overflow-hidden">
+                              <div 
+                                className="h-full bg-[#ff962d] transition-all duration-[2000ms] ease-in-out"
+                                style={{
+                                  width: '0%',
+                                  transform: 'translateX(0)',
+                                }}
+                                ref={(el) => {
+                                  if (el) {
+                                    const parent = el.closest('.group');
+                                    if (parent) {
+                                      parent.addEventListener('mouseenter', () => {
+                                        el.style.width = '100%';
+                                      });
+                                      parent.addEventListener('mouseleave', () => {
+                                        el.style.width = '0%';
+                                      });
+                                    }
+                                  }
+                                }}
+                              />
+                            </div>
+                            <div style={{ padding: '8px' }} className="text-center">
+                              <h4 className="text-sm font-semibold text-white whitespace-nowrap">
+                                {material.name}
+                              </h4>
+                            </div>
+                          </>
+                        );
+                        return material.link ? (
+                          <a
+                            key={materialIndex}
+                            href={material.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className={`${cardClass} no-underline text-inherit`}
+                          >
+                            {imageShell}
+                          </a>
+                        ) : (
+                          <div
+                            key={materialIndex}
+                            className={cardClass}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedMarketingMaterial(material.thumbnail);
+                            }}
+                          >
+                            {imageShell}
+                          </div>
+                        );
+                      })}
+                      {project.marketingMaterials.length > 2 && (
                       <div
                         className="flex flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer"
                         onClick={(e) => {
                           e.stopPropagation();
+                          setMarketingLibraryTitle(
+                            project.title === 'CogNodes.com' || project.title === 'DirectJH.com'
+                              ? 'Brand Creative'
+                              : 'Marketing Materials'
+                          );
                           setMarketingLibraryData(project.marketingMaterials || []);
                           setShowMarketingLibrary(true);
                         }}
                       >
                         <div className="w-full bg-[#1a1c1d] flex items-center justify-center overflow-hidden relative" style={{ height: '220px' }}>
-                          {/* 3x2 grid of all 6 thumbnail previews */}
                           <div className="grid grid-cols-3 grid-rows-2 gap-0.5 w-full h-full p-0.5">
                             {project.marketingMaterials.slice(0, 6).map((material, idx) => (
                               <div key={idx} className="w-full h-full overflow-hidden">
@@ -1003,7 +1260,6 @@ const ProjectsSection = () => {
                               </div>
                             ))}
                           </div>
-                          {/* Plus overlay on hover */}
                           <div className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                             <div className="w-12 h-12 rounded-full bg-[#ff962d]/30 flex items-center justify-center">
                               <Plus size={24} className="text-[#ff962d]" />
@@ -1016,16 +1272,18 @@ const ProjectsSection = () => {
                           </h4>
                         </div>
                       </div>
+                      )}
                     </div>
+                    )}
                   </div>
                 )}
 
                 {/* LinkedIn Materials Thumbnails Section (for Truckbays) */}
                 {project.linkedinMaterials && (
-                  <div style={{ marginTop: '20px' }}>
+                  <div>
                     <div className="grid grid-cols-2 gap-4">
-                      {/* First 3 images */}
-                      {project.linkedinMaterials.slice(0, 3).map((material, materialIndex) => (
+                      {/* Landowners & Developers (I) only; second column is View All (10) */}
+                      {project.linkedinMaterials.slice(0, 1).map((material, materialIndex) => (
                         <div
                           key={materialIndex}
                           className="flex flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer"
@@ -1074,7 +1332,6 @@ const ProjectsSection = () => {
                           </div>
                         </div>
                       ))}
-                      {/* 4th slot: "View All" button with 6 thumbnail previews */}
                       <div
                         className="flex flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer"
                         onClick={(e) => {
@@ -1084,7 +1341,6 @@ const ProjectsSection = () => {
                         }}
                       >
                         <div className="w-full aspect-video bg-[#1a1c1d] flex items-center justify-center overflow-hidden relative">
-                          {/* 5x2 grid of all 10 thumbnail previews */}
                           <div className="grid grid-cols-5 grid-rows-2 gap-0.5 w-full h-full p-0.5">
                             {project.linkedinMaterials.slice(0, 10).map((material, idx) => (
                               <div key={idx} className="w-full h-full overflow-hidden">
@@ -1140,9 +1396,23 @@ const ProjectsSection = () => {
                 )}
               </motion.div>
                   );
-                })}
-              </div>
-            );
+              };
+
+              return (
+                <>
+                  <div className="flex flex-col gap-6 w-full md:hidden">
+                    {nonWideProjects.map(renderCard)}
+                  </div>
+                  <div className="hidden md:flex flex-row gap-6 w-full items-start">
+                    <div className="flex flex-col gap-6 flex-1 min-w-0">
+                      {leftCol.map(renderCard)}
+                    </div>
+                    <div className="flex flex-col gap-6 flex-1 min-w-0">
+                      {rightCol.map(renderCard)}
+                    </div>
+                  </div>
+                </>
+              );
             })()}
           </div>
 
@@ -1193,13 +1463,13 @@ const ProjectsSection = () => {
               {selectedScreenshot === '/itworkflow.png' ? (
                 <>
                   {/* Title */}
-                  <h2 className="text-2xl font-bold text-white text-center" style={{ marginBottom: '24px' }}>Intextive Generator</h2>
+                  <h2 className="text-2xl font-bold text-white text-center" style={{ marginBottom: '24px' }}>Biomedical Literature Review Generator</h2>
 
                   {/* Screenshot */}
                   <div className="w-full bg-[#1a1c1d] rounded-lg overflow-hidden relative" style={{ marginBottom: '24px' }}>
                     <Image
                       src="/itworkflow.png"
-                      alt="Intextive Generator Workflow"
+                      alt="Biomedical Literature Review Generator Workflow"
                       width={1920}
                       height={1080}
                       className="w-full h-auto object-contain"
@@ -1329,10 +1599,11 @@ const ProjectsSection = () => {
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="glass rounded-2xl relative"
+              className="rounded-2xl relative"
               onClick={(e) => e.stopPropagation()}
               style={{
-                padding: '32px',
+                backgroundColor: '#4d4d4f',
+                padding: '20px',
                 maxWidth: '90vw',
                 maxHeight: '90vh',
               }}
@@ -1346,7 +1617,10 @@ const ProjectsSection = () => {
               </button>
 
               {/* Image Content */}
-              <div className="flex items-center justify-center" style={{ maxHeight: 'calc(90vh - 64px)' }}>
+              <div
+                className="flex items-center justify-center bg-[#4d4d4f] rounded-lg"
+                style={{ maxHeight: 'calc(90vh - 64px)', padding: '12px' }}
+              >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src={selectedMarketingMaterial}
@@ -1505,27 +1779,28 @@ const ProjectsSection = () => {
 
               {/* Title */}
               <h2 className="text-2xl font-bold text-white text-center" style={{ marginBottom: '24px' }}>
-                Marketing Materials
+                {marketingLibraryTitle}
               </h2>
 
-              {/* Grid of all materials - 3 and 3 centered */}
-              <div className="flex flex-wrap justify-center gap-4">
+              {/* Grid: four columns; images use natural full height */}
+              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
                 {marketingLibraryData.map((material, materialIndex) => (
                   <div
                     key={materialIndex}
-                    className="flex flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer w-[calc(50%-8px)] md:w-[calc(33.333%-11px)]"
+                    className="flex min-w-0 flex-col bg-[#0f1011] border border-[#1a1c1d] rounded-md overflow-hidden transition-all duration-300 group relative cursor-pointer"
                     onClick={() => {
                       setSelectedMarketingMaterial(material.thumbnail);
                     }}
                   >
-                    <div className="w-full bg-[#1a1c1d] flex items-start justify-center overflow-hidden" style={{ height: '220px' }}>
+                    <div className="w-full bg-[#4d4d4f] flex items-start justify-center p-3">
                       <Image
                         src={material.thumbnail}
                         alt={material.name}
                         width={400}
                         height={600}
                         quality={100}
-                        className="w-full h-auto object-contain"
+                        className="h-auto w-full object-contain"
+                        sizes="(max-width: 1024px) 45vw, 22vw"
                         style={material.zoomCrop ? {
                           transform: 'scale(1.08)',
                           transformOrigin: 'top center'

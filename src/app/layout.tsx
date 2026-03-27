@@ -8,7 +8,10 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://prestonschlagheck.com";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: "Portfolio | PS",
   description: "Preston Schlagheck - Finance and Business Analytics student at USC. Web developer specializing in AI-driven tools, healthcare education platforms, and financial technology solutions. View my projects and experience.",
   keywords: [
@@ -43,7 +46,7 @@ export const metadata: Metadata = {
     },
   },
   icons: {
-    icon: '/favicon.png',
+    icon: '/favicon1.png',
     apple: '/profile-new.png',
   },
   openGraph: {

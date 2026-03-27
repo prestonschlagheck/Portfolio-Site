@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
+import path from "path";
 
 const nextConfig: NextConfig = {
+  // Use this app folder as the tracing root when multiple lockfiles exist (e.g. parent directory)
+  outputFileTracingRoot: path.join(process.cwd()),
+
   // Production optimizations
   output: 'standalone',
   
