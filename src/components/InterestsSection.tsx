@@ -116,7 +116,7 @@ const InterestsSection = () => {
 
             {/* Phone */}
             <motion.a
-              href="tel:+12034567890"
+              href="tel:+19593330277"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.5 }}
@@ -134,7 +134,7 @@ const InterestsSection = () => {
 
             {/* Resume */}
             <motion.a
-              href="/Preston%20Schlagheck%20-%20%20Resume.pdf"
+              href="/Preston-Schlagheck-Resume.pdf"
               target="_blank"
               rel="noopener noreferrer"
               initial={{ opacity: 0, y: 30 }}

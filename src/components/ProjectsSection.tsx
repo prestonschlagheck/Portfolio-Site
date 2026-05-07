@@ -27,14 +27,14 @@ interface Project {
 const DIFFUSE_PROJECT_TITLE = 'Diffuse.Press and SpringFord.Press';
 
 /** Site thumbnail + View All row (same layout as Riggy's) */
-const SITE_MARKETING_ROW_PROJECTS = new Set<string>(['Riggys.com', 'CogNodes.com', 'DirectJH.com']);
+const SITE_MARKETING_ROW_PROJECTS = new Set<string>(['CogNodes.com', 'DirectJH.com']);
 
 const projects: Project[] = [
   {
     title: DIFFUSE_PROJECT_TITLE,
     description:
-      "Built Diffuse.AI as generative SaaS from recordings, docs, and web inputs to articles via LLMs and CMS. Reached 25,000+ monthly views and profitability in 4 months.",
-    technologies: ["Next.js", "React", "TypeScript", "Supabase"],
+      "Multi-model LLM pipeline converting audio, documents, and public records into publication-ready journalism in under 5 minutes. 25,000+ monthly readers. Profitable within 4 months.",
+    technologies: ["Next.js", "React", "TypeScript", "Supabase", "AssemblyAI", "Claude", "GPT-4o-mini", "DALL-E 3", "n8n"],
     timeline: "Ongoing",
     teamSize: "Co-founder & lead engineer",
     status: "Completed",
@@ -84,98 +84,23 @@ const projects: Project[] = [
     ],
   },
   {
-    title: "Riggys.com",
-    description:
-      "Redesigned the truck parking platform for Riggys and built marketing materials for driver, partner, and landowner outreach.",
-    technologies: ["HTML", "WordPress", "Canva"],
-    timeline: "3 months",
-    teamSize: "Solo project",
-    status: "Completed",
-    link: "https://riggys.com/",
-    screenshot: "/Riggys%20Thumb.png",
-    isDoubleHeight: true,
-    marketingMaterials: [
-      {
-        name: "Flyer (III)",
-        thumbnail: "/RiggysMats/Flyer3.png"
-      },
-      {
-        name: "One-Pager (I)",
-        thumbnail: "/RiggysMats/Drivers.png",
-        zoomCrop: true
-      },
-      {
-        name: "One-Pager (II)",
-        thumbnail: "/RiggysMats/LO1P.png",
-        zoomCrop: true
-      },
-      {
-        name: "Back of Flyer",
-        thumbnail: "/RiggysMats/rearflyer.png"
-      }
-    ]
-  },
-  {
-    title: "Truckbays.com",
-    description:
-      "Developed LinkedIn graphics for Truckbays to drive engagement and brand awareness across fleet and parking audiences.",
-    technologies: ["Canva", "LinkedIn", "Instagram", "TikTok"],
-    timeline: "1 month",
-    teamSize: "Solo project",
-    status: "Completed",
-    link: "https://truckbays.com",
-    isDoubleHeight: true,
-    linkedinMaterials: [
-      {
-        name: "Landowners & Developers (I)",
-        thumbnail: "/Truckbays Graphics/Landowners, Lot Operators, & Developers.png"
-      },
-      {
-        name: "Landowners & Developers (II)",
-        thumbnail: "/Truckbays Graphics/Landowners, Lot Operators, & Developers 2.png"
-      },
-      {
-        name: "Driver Respect",
-        thumbnail: "/Truckbays Graphics/Driver Respect.png"
-      },
-      {
-        name: "Drivers",
-        thumbnail: "/Truckbays Graphics/Drivers.png"
-      },
-      {
-        name: "Efficiency",
-        thumbnail: "/Truckbays Graphics/Efficiency.png"
-      },
-      {
-        name: "Fleet Managers & Brokers",
-        thumbnail: "/Truckbays Graphics/Fleet Managers & Brokers.png"
-      },
-      {
-        name: "Partnership",
-        thumbnail: "/Truckbays Graphics/Partnership.png"
-      },
-      {
-        name: "Safety",
-        thumbnail: "/Truckbays Graphics/Safety.png"
-      },
-      {
-        name: "Scalability",
-        thumbnail: "/Truckbays Graphics/Scalability.png"
-      },
-      {
-        name: "Smart Access",
-        thumbnail: "/Truckbays Graphics/Smart Access Smarter Options.png"
-      }
-    ]
-  },
-  {
     title: "Biomedical Literature Review Generator",
-    description: "Workflow transforming research inputs into peer-reviewed articles with LLM logic.",
-    technologies: ["n8n", "JavaScript"],
+    description: "n8n workflow ingesting biomedical research inputs, retrieving relevant peer-reviewed literature via PubMed API, structuring citation graphs, and generating review articles via LLM logic with format-conformant output.",
+    technologies: ["n8n", "JavaScript", "OpenAI API", "PubMed API"],
     timeline: "2 months",
     teamSize: "Solo project",
     status: "Completed",
     screenshot: "/itworkflow.png",
+  },
+  {
+    title: "LangGraph Agent System",
+    description:
+      "Building a true multi-agent system with dynamic routing, conditional edges, and decision-making logic. Targeting deployment August 2026.",
+    technologies: ["Python", "LangGraph", "OpenAI API", "Claude API"],
+    timeline: "Ongoing",
+    teamSize: "1 Developer",
+    status: "In Progress",
+    isDoubleHeight: true,
   },
   {
     title: "Global Learning Collaborative LCs",
@@ -208,20 +133,6 @@ const projects: Project[] = [
         thumbnail: "/alzthumb.png"
       }
     ]
-  },
-  {
-    title: "Acraze Campaign Creative",
-    description:
-      "Developed social media creative for Acraze to support campaign rollouts and strengthen brand awareness across digital channels.",
-    technologies: ["Canva"],
-    timeline: "1 month",
-    teamSize: "Solo project",
-    status: "Completed",
-    isDoubleHeight: true,
-    marketingMaterials: [
-      { name: "Artist Creative", thumbnail: "/acraze1.png" },
-      { name: "Venue Creative", thumbnail: "/acraze2.png" },
-    ],
   },
 ];
 
@@ -815,7 +726,15 @@ const ProjectsSection = () => {
 
                     {/* Results Section */}
                     <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Results</h4>
-                    <p className="text-[#82868e] text-base leading-relaxed text-left" style={{ marginBottom: '16px' }}>
+                    <p
+                      className="text-[#82868e] text-base leading-relaxed text-left"
+                      style={{
+                        marginBottom:
+                          project.screenshot || project.learningCenters || project.marketingMaterials || project.linkedinMaterials
+                            ? '16px'
+                            : '0px',
+                      }}
+                    >
                       {project.description}
                     </p>
                     </div>

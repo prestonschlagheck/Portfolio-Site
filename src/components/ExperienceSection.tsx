@@ -25,36 +25,24 @@ interface TagConfig {
 
 const experiences: Experience[] = [
   {
-    title: "Incoming AI Strategy & Automations Intern",
+    title: "AI Strategy & Automations Intern",
     company: "Direct Journeyline Holdings, LLC",
     location: "Knoxville, Tennessee",
     period: "May 2026 - Aug 2026",
     description:
-      "Building AI automation, KPIs, and budget tools across a multi-company portfolio. Partnering with leadership on reporting and tooling for each operating company.",
+      "Building LLM agent architectures and automation pipelines for KPI reporting, construction budget management, and executive workflow tooling across a multi-company holding portfolio. Reporting to the CFO.",
     technologies: [],
     current: true,
     type: "internship",
     category: "web-development",
   },
   {
-    title: "Generative & Agentic AI Integrations Intern",
-    company: "US HealthConnect, Inc.",
-    location: "Fort Washington, Pennsylvania",
-    period: "Sep 2025 - Dec 2025",
-    description:
-      "Deployed LLM agent workflows with n8n and OpenAI for finance, compliance, and operations. Cut task turnaround 35% and document drafting time 20%.",
-    technologies: [],
-    current: false,
-    type: "internship",
-    category: "web-development",
-  },
-  {
     title: "Co-Founder & Lead Engineer",
-    company: "DPJ Media, LLC (Diffuse.AI)",
+    company: "DPJ Media, LLC (Diffuse)",
     location: "Columbia, South Carolina",
-    period: "Oct 2024 - Present",
+    period: "Dec 2025 - Present",
     description:
-      "Built Diffuse.AI as generative SaaS from recordings, docs, and web inputs to articles via LLMs and CMS. Reached 25,000+ monthly views and profitability in 4 months.",
+      "Built Diffuse, a multi-model LLM pipeline converting audio, documents, and public records into publication-ready journalism in under 5 minutes. Architected the system across transcription, structured generation with three-tier JSON fallback, an editor pass, and image generation, with intentional cost-quality tradeoffs at each stage. 25,000+ monthly readers. Operationally profitable within 4 months.",
     technologies: [],
     current: true,
     category: "web-development",
@@ -65,32 +53,33 @@ const experiences: Experience[] = [
     location: "Freehold, New Jersey",
     period: "Oct 2025 - Present",
     description:
-      "Consulting for SaaS, e-commerce, and services on roadmaps, go-to-market strategy, and custom AI builds from discovery through delivery.",
+      "Boutique AI consultancy delivering production builds and strategy engagements for paying clients. Engagements span discovery, technical roadmap, custom LLM and automation systems, and go-to-market.",
     technologies: [],
     current: true,
+    category: "web-development",
+  },
+  {
+    title: "Generative & Agentic AI Integrations Intern",
+    company: "US HealthConnect, Inc.",
+    location: "Fort Washington, Pennsylvania",
+    period: "Sep 2025 - Apr 2026",
+    description:
+      "Designed and shipped LLM agent workflows in n8n and OpenAI APIs across finance, compliance, and operations. Cut document drafting time 20% and operational turnaround 35%.",
+    technologies: [],
+    current: false,
+    type: "internship",
     category: "web-development",
   },
   {
     title: "Web Developer",
     company: "Direct Journeyline Holdings, LLC",
     location: "Knoxville, Tennessee",
-    period: "Jul 2025 - Present",
+    period: "Jul 2025 - May 2026",
     description:
-      "Redesigned sites across portfolio companies with 50% shorter click paths. Added analytics so marketing could use user behavior in campaigns and budgets.",
+      "Built and redesigned production websites across DJH portfolio companies. Cut average click-path length 50% and shipped analytics tracking that informed marketing campaign budgets.",
     technologies: [],
-    current: true,
+    current: false,
     category: "web-development",
-  },
-  {
-    title: "Monster Energy Collegiate Ambassador",
-    company: "Monster Beverage Corporation",
-    location: "Corona, California",
-    period: "Aug 2025 - Present",
-    description:
-      "Execute campus activations with student organizations and peer networks. Averages 400+ product trial units per event with strong on-campus visibility.",
-    technologies: [],
-    current: true,
-    category: "service",
   },
   {
     title: "President",
@@ -98,18 +87,18 @@ const experiences: Experience[] = [
     location: "Columbia, South Carolina",
     period: "Nov 2025 - Present",
     description:
-      "Lead executive board operations and chapter programming for USC's largest fraternity. Maintain the number one GPA out of 23 fraternities in the IFC through programming and accountability.",
+      "Lead executive board operations and chapter programming for USC's largest fraternity. #1 GPA ranking out of 23 IFC fraternities.",
     technologies: [],
     current: true,
     category: "leadership",
   },
   {
-    title: "Alpha Fund Chair",
+    title: "Alpha Fund Manager",
     company: "Alpha Kappa Psi, Beta Upsilon Chapter",
     location: "Columbia, South Carolina",
     period: "Mar 2025 - Dec 2025",
     description:
-      "Managed a $23,000 student portfolio with 18% return over 12 months through DCF modeling and sector research. Led analysts through memos, pitches, and portfolio reviews.",
+      "Managed a $23K student investment portfolio returning 18% over 12 months through DCF modeling, sector research, and analyst-led pitch reviews.",
     technologies: [],
     current: false,
     category: "leadership",
@@ -388,8 +377,10 @@ const ExperienceSection = () => {
                   </div>
                 </div>
 
-                {/* Objectives Section */}
-                <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Objectives</h4>
+                {/* Focus / Outcomes */}
+                <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>
+                  {exp.current ? 'Focus' : 'Outcomes'}
+                </h4>
                 <p className="text-[#82868e] text-base leading-relaxed text-left [overflow-wrap:anywhere]">
                   {exp.description}
                 </p>

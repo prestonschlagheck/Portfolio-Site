@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Wrench } from 'lucide-react';
+import { Github, Linkedin, Wrench } from 'lucide-react';
 
 const Navigation = () => {
   const [activeSection, setActiveSection] = useState('about');
@@ -130,6 +130,31 @@ const Navigation = () => {
                 </span>
               </button>
             ))}
+
+            <div className="hidden md:flex items-center gap-2">
+              <a
+                href="https://www.linkedin.com/in/preston-schlagheck/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center rounded-full border border-[#1a1c1d] hover:border-[#ff962d] transition-colors"
+                style={{ width: '34px', height: '34px' }}
+                aria-label="LinkedIn"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Linkedin size={16} className="text-[#82868e]" />
+              </a>
+              <a
+                href="https://github.com/prestonschlagheck"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center rounded-full border border-[#1a1c1d] hover:border-[#ff962d] transition-colors"
+                style={{ width: '34px', height: '34px' }}
+                aria-label="GitHub"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <Github size={16} className="text-[#82868e]" />
+              </a>
+            </div>
           </div>
         </div>
         

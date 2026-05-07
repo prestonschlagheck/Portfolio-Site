@@ -96,7 +96,7 @@ const AboutSection = () => {
             viewport={{ once: true }}
             className="text-4xl lg:text-5xl font-bold text-center text-white"
           >
-            Hello, I&apos;m Preston Schlagheck
+            Hello, I&apos;m Preston Schlagheck.
           </motion.h2>
 
           {/* Spacer 2 - Mobile only */}
@@ -121,7 +121,11 @@ const AboutSection = () => {
                 width: '100%',
               }}
             >
-              Finance and Business Analytics student at Darla Moore building at the intersection of AI strategy and full-stack software. I design automation systems, deploy LLM workflows, and consult on strategy for businesses looking to scale with AI. My work spans co-founding two revenue-generating AI companies, engineering production systems used by real teams, and delivering paid consulting engagements for clients across multiple industries.
+              I build production AI systems. Co-founder at DPJ Media, where I built Diffuse, a multi-model LLM pipeline shipping publication-ready journalism in under five minutes. Currently building AI strategy and automation tooling at Direct Journeyline Holdings, focused on high-stakes technical environments where AI is doing real work on hard problems.
+              <br />
+              Finance and Business Analytics at Darla Moore School of Business, USC &apos;28. US Person.
+              <br />
+              Recruiting for Summer 2027: AI engineering, deployment strategy, defense-tech, and AI consulting.
             </p>
           </motion.div>
 
@@ -157,10 +161,10 @@ const AboutSection = () => {
             </a>
             <div className={`flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md ${!isDesktop ? 'px-2 py-1' : ''}`} style={{ padding: isDesktop ? '4px 8px' : '2px 4px' }}>
               <MapPin size={isDesktop ? 16 : 14} className="text-[#ff962d]" />
-              <span className={`${isDesktop ? 'text-sm' : 'text-xs'} text-[#82868e]`}>Guilford, CT & Columbia, SC</span>
+              <span className={`${isDesktop ? 'text-sm' : 'text-xs'} text-[#82868e]`}>Guilford, CT · Columbia, SC · Knoxville, TN (Summer 2026)</span>
             </div>
             <a 
-              href="/Preston%20Schlagheck%20-%20%20Resume.pdf"
+              href="/Preston-Schlagheck-Resume.pdf"
               download="Preston_Schlagheck_Resume.pdf"
               className={`flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md hover:bg-[#1a1c1d] transition-colors cursor-pointer ${!isDesktop ? 'px-2 py-1' : ''}`} 
               style={{ padding: isDesktop ? '4px 8px' : '2px 4px' }}

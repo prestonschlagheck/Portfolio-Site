@@ -8,16 +8,9 @@ const certifications = [
     title: "UBS M&A Finance Accelerator",
     issuer: "AmplifyME",
     date: "May 2025",
-    description: "Completed intensive banking accelerator simulation in partnership with UBS, mastering M&A finance through deal structuring and advanced financial modeling.",
+    description: "Completed UBS-partnered M&A simulation through AmplifyME covering deal structuring, financial modeling, and valuation.",
     technologies: ["Financial Modeling", "M&A", "Valuation"]
   },
-  {
-    title: "Aboveboard for Student Leaders",
-    issuer: "Plaid LLC",
-    date: "Jan 2026",
-    description: "Completed the Aboveboard for Student Leaders course by University of South Carolina, demonstrating commitment to ethical leadership and integrity in student organizations.",
-    technologies: ["Leadership", "Ethics", "Student Organizations"]
-  }
 ];
 
 const CertificationsSection = () => {
@@ -85,8 +78,8 @@ const CertificationsSection = () => {
                   </div>
                 </div>
 
-                {/* Objectives Section */}
-                <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Objectives</h4>
+                {/* Outcomes Section */}
+                <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Outcomes</h4>
                 <p className="text-[#82868e] text-base leading-relaxed text-left">
                   {cert.description}
                 </p>
