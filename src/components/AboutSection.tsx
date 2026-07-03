@@ -1,186 +1,175 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Download } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import Image from 'next/image';
-import { useState, useEffect } from 'react';
+import Link from 'next/link';
+
+const works = [
+  { label: 'Diffuse', href: '/projects/diffuse' },
+  { label: 'CogNodes', href: '/projects/cognodes' },
+  { label: 'Direct Journeyline Holdings', href: '/projects/directjh' },
+];
+
+const capabilities = [
+  { label: 'LLM Pipelines', href: '/projects/diffuse' },
+  { label: 'Agent Architecture', href: '/projects/diffuse' },
+  { label: 'Automation', href: '/projects/biomed-lit-review' },
+  { label: 'Deployment Strategy', href: '/projects/directjh' },
+];
 
 const AboutSection = () => {
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const checkScreenSize = () => {
-      setIsDesktop(window.innerWidth >= 768);
-    };
-
-    // Check on mount
-    checkScreenSize();
-
-    // Add event listener
-    window.addEventListener('resize', checkScreenSize);
-
-    // Cleanup
-    return () => window.removeEventListener('resize', checkScreenSize);
-  }, []);
-
   return (
-    <section id="about" className={`${isDesktop ? 'min-h-screen flex items-center justify-center' : 'py-20'}`} style={!isDesktop ? { paddingTop: '62px' } : {}}>
-      <div className="w-full max-w-6xl mx-auto px-6">
-        
-        {/* Simplified layout for better mobile centering */}
-        <div className="w-full flex flex-col items-center justify-center">
-          
-          {/* Mobile Top Spacer */}
-          {!isDesktop && <div style={{ height: '80px' }}></div>}
-          
-          {/* Profile Image */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            transition={{ duration: isDesktop ? 0.3 : 0.15, delay: isDesktop ? 0.1 : 0.05 }}
-            viewport={{ once: true, margin: isDesktop ? '0px' : '-50px' }}
-            className="text-center w-full flex justify-center"
+    <section id="about" className="relative">
+      <div
+        className="mx-auto px-6 md:px-8 pt-24 md:pt-36 pb-14 md:pb-20"
+        style={{ maxWidth: 'var(--maxw)' }}
+      >
+        {/* ---- Mobile: name + portrait (portrait height == the stacked name's height) ---- */}
+        <div className="md:hidden reveal-up flex items-stretch justify-between gap-4">
+          <h1 className="display text-ink flex-1 min-w-0" style={{ fontSize: 'clamp(2.75rem, 11vw, 3.5rem)' }}>
+            Preston Schlagheck
+          </h1>
+          <div
+            className="relative shrink-0 self-stretch overflow-hidden"
+            style={{ width: 'clamp(58px, 17vw, 80px)', border: '1px solid var(--line)', background: 'var(--surface)' }}
           >
-            <div className="relative w-[147px] h-[147px] md:w-[164px] md:h-[164px] flex items-center justify-center">
-              {/* Static Gray Border (Track) */}
-              <div 
-                className="absolute w-[145px] h-[145px] md:w-[162px] md:h-[162px] rounded-full"
-                style={{
-                  border: '4px solid #1a1c1d',
-                  background: 'transparent'
-                }}
-              >
-              </div>
-              
-              {/* Orange Border Ring */}
-              <div 
-                className="absolute w-[145px] h-[145px] md:w-[162px] md:h-[162px] rounded-full z-10"
-                style={{
-                  border: '3px solid rgba(255, 150, 45, 0.8)',
-                  boxShadow: '0 0 10px rgba(255, 150, 45, 0.3), inset 0 0 10px rgba(255, 150, 45, 0.1)'
-                }}
-              >
-              </div>
-              
-              {/* Profile Container */}
-              <div 
-                className="relative w-[135px] h-[135px] md:w-[152px] md:h-[152px] rounded-full shadow-2xl flex items-center justify-center bg-[#0f1011] z-20"
-                style={{ border: 'none' }}
-              >
-                <div className="w-[126px] h-[126px] md:w-[144px] md:h-[144px] rounded-full overflow-hidden [&_img]:object-[40%_32%]">
-                  <Image
-                    src="/headshot2.jpeg"
-                    alt="Preston Schlagheck"
-                    width={147}
-                    height={147}
-                    className="w-full h-full object-cover"
-                    style={{ transform: 'scale(1.32)' }}
-                    priority
-                  />
-                </div>
-              </div>
-            </div>
-          </motion.div>
+            <Image
+              src="/headshot2.jpeg"
+              alt="Preston Schlagheck"
+              fill
+              priority
+              quality={95}
+              className="object-cover"
+              style={{ objectPosition: '50% 22%' }}
+              sizes="96px"
+            />
+          </div>
+        </div>
 
-          {/* Spacer 1 - Mobile only */}
-          {!isDesktop && <div style={{ height: '20px' }}></div>}
-
-          {/* Desktop Spacer Below Profile Picture */}
-          {isDesktop && <div style={{ height: '32px' }}></div>}
-
-          {/* Main Heading */}
-          <motion.h2 
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-4xl lg:text-5xl font-bold text-center text-white"
+        <div className="md:hidden">
+          <p
+            className="reveal-up text-ink"
+            style={{ fontSize: 'clamp(1.2rem, 2vw, 1.6rem)', lineHeight: 1.32, letterSpacing: '-0.02em', marginTop: '1.5rem', maxWidth: '38ch', animationDelay: '0.06s' }}
           >
-            Hello, I&apos;m Preston Schlagheck.
-          </motion.h2>
-
-          {/* Spacer 2 - Mobile only */}
-          {!isDesktop && <div style={{ height: '12px' }}></div>}
-
-          {/* Desktop Spacer Above Paragraph */}
-          {isDesktop && <div style={{ height: '24px' }}></div>}
-
-          {/* Description */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: isDesktop ? 0.3 : 0.15, delay: isDesktop ? 0.2 : 0.1 }}
-            viewport={{ once: true, margin: isDesktop ? '0px' : '-50px' }}
-            className="text-center w-full font-sans flex justify-center"
-          >
-            <p
-              className={`text-[#82868e] leading-relaxed mx-auto font-sans ${isDesktop ? 'max-w-4xl' : 'px-4 max-w-full'}`}
-              style={{
-                fontSize: isDesktop ? '1rem' : '0.875rem',
-                padding: 0,
-                width: '100%',
-              }}
-            >
-              I build production AI systems. Co-founder at DPJ Media, where I built Diffuse, a multi-model LLM pipeline shipping publication-ready journalism in under five minutes. Currently building AI strategy and automation tooling at Direct Journeyline Holdings, focused on high-stakes technical environments where AI is doing real work on hard problems.
-              <br />
-              Finance and Business Analytics at Darla Moore School of Business, USC &apos;28. US Person.
-              <br />
-              Recruiting for Summer 2027: AI engineering, deployment strategy, defense-tech, and AI consulting.
-            </p>
-          </motion.div>
-
-          {/* Desktop Spacer Below Paragraph */}
-          {isDesktop && <div style={{ height: '24px' }}></div>}
-
-          {/* Spacer 3 - Mobile only */}
-          {!isDesktop && <div style={{ height: '12px' }}></div>}
-
-          {/* Contact Info */}
-          <motion.div 
-            className="flex flex-wrap justify-center gap-3 md:gap-6 text-center font-sans w-full px-4"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: isDesktop ? 0.3 : 0.15, delay: isDesktop ? 0.25 : 0.12 }}
-            viewport={{ once: true, margin: isDesktop ? '0px' : '-50px' }}
-          >
-            <a 
+            I build AI systems that ship to production and pay for themselves.
+          </p>
+          <div className="reveal-up flex items-stretch gap-3" style={{ marginTop: '1.75rem', animationDelay: '0.12s' }}>
+            <a
               href="mailto:prestonschlagheck@gmail.com"
-              className={`flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md hover:bg-[#1a1c1d] transition-colors cursor-pointer no-underline ${!isDesktop ? 'px-2 py-1' : ''}`} 
-              style={{ padding: isDesktop ? '4px 8px' : '2px 4px' }}
+              className="btn btn-solid btn-compact flex-1 justify-center whitespace-nowrap"
             >
-              <Mail size={isDesktop ? 16 : 14} className="text-[#ff962d]" />
-              <span className={`${isDesktop ? 'text-sm' : 'text-xs'} text-[#82868e]`}>prestonschlagheck@gmail.com</span>
+              Get in touch <ArrowUpRight size={15} />
             </a>
-            <a 
-              href="tel:+19593330277"
-              className={`flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md hover:bg-[#1a1c1d] transition-colors cursor-pointer no-underline ${!isDesktop ? 'px-2 py-1' : ''}`} 
-              style={{ padding: isDesktop ? '4px 8px' : '2px 4px' }}
-            >
-              <Phone size={isDesktop ? 16 : 14} className="text-[#ff962d]" />
-              <span className={`${isDesktop ? 'text-sm' : 'text-xs'} text-[#82868e]`}>959-333-0277</span>
-            </a>
-            <div className={`flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md ${!isDesktop ? 'px-2 py-1' : ''}`} style={{ padding: isDesktop ? '4px 8px' : '2px 4px' }}>
-              <MapPin size={isDesktop ? 16 : 14} className="text-[#ff962d]" />
-              <span className={`${isDesktop ? 'text-sm' : 'text-xs'} text-[#82868e]`}>Guilford, CT · Columbia, SC · Knoxville, TN (Summer 2026)</span>
-            </div>
-            <a 
+            <a
               href="/Preston-Schlagheck-Resume.pdf"
               download="Preston_Schlagheck_Resume.pdf"
-              className={`flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md hover:bg-[#1a1c1d] transition-colors cursor-pointer ${!isDesktop ? 'px-2 py-1' : ''}`} 
-              style={{ padding: isDesktop ? '4px 8px' : '2px 4px' }}
+              className="btn btn-compact flex-1 justify-center whitespace-nowrap"
             >
-              <Download size={isDesktop ? 16 : 14} className="text-[#ff962d]" />
-              <span className={`${isDesktop ? 'text-sm' : 'text-xs'} text-[#82868e]`}>Download Resume</span>
+              Download résumé
             </a>
-          </motion.div>
+          </div>
+        </div>
 
-          {/* Mobile Bottom Spacer */}
-          {!isDesktop && <div style={{ height: '80px' }}></div>}
+        {/* ---- Desktop: portrait spans the full header block (name → bottom of buttons) ---- */}
+        <div className="hidden md:block relative">
+          <div className="flex flex-col" style={{ maxWidth: 'calc(100% - 190px)' }}>
+            <div>
+              <h1 className="reveal-up display text-ink whitespace-nowrap" style={{ fontSize: 'clamp(2.5rem, 5vw, 4.75rem)' }}>
+                Preston Schlagheck
+              </h1>
+              <p
+                className="reveal-up text-ink whitespace-nowrap"
+                style={{ fontSize: 'clamp(0.95rem, 1.5vw, 1.45rem)', lineHeight: 1.32, letterSpacing: '-0.02em', marginTop: '1.4rem', animationDelay: '0.06s' }}
+              >
+                I build AI systems that ship to production and pay for themselves.
+              </p>
+            </div>
+            <div className="reveal-up flex items-center gap-3" style={{ marginTop: '1.75rem', animationDelay: '0.12s' }}>
+              <a href="mailto:prestonschlagheck@gmail.com" className="btn btn-solid justify-center whitespace-nowrap">
+                Get in touch <ArrowUpRight size={15} />
+              </a>
+              <a
+                href="/Preston-Schlagheck-Resume.pdf"
+                download="Preston_Schlagheck_Resume.pdf"
+                className="btn justify-center whitespace-nowrap"
+              >
+                Download résumé
+              </a>
+            </div>
+          </div>
 
+          {/* Portrait: bound to the text block's height (top of name → bottom of buttons) */}
+          <div
+            className="reveal-scale absolute top-0 bottom-0 right-0 overflow-hidden"
+            style={{ width: 'clamp(130px, 11vw, 160px)', border: '1px solid var(--line)', background: 'var(--surface)', animationDelay: '0.1s' }}
+          >
+            <Image
+              src="/headshot2.jpeg"
+              alt="Preston Schlagheck"
+              fill
+              priority
+              quality={95}
+              className="object-cover"
+              style={{ objectPosition: '50% 22%' }}
+              sizes="200px"
+            />
+          </div>
+        </div>
+
+        {/* Bottom: organized, labeled columns */}
+        <div
+          className="reveal-up grid grid-cols-2 md:grid-cols-12 gap-y-8 gap-x-8 md:items-start"
+          style={{ marginTop: 'clamp(2.5rem, 5vh, 4rem)', paddingTop: '1.75rem', borderTop: '1px solid var(--line)', animationDelay: '0.2s' }}
+        >
+          {/* Capabilities — desktop only */}
+          <div className="hidden md:block md:col-span-3">
+            <div className="label" style={{ marginBottom: '1.1rem' }}>Capabilities</div>
+            <div className="flex flex-col items-start gap-2">
+              {capabilities.map((c) => (
+                <Link key={c.label} href={c.href} className="text-link" style={{ fontSize: 14.5 }}>{c.label}</Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Background */}
+          <div className="col-span-2 md:col-span-4">
+            <div className="label" style={{ marginBottom: '1.1rem' }}>Background</div>
+            <p className="text-ink-2" style={{ fontSize: 15, lineHeight: 1.65 }}>
+              Co-founder &amp; lead engineer at DPJ Media, where I built{' '}
+              <Link href="/projects/diffuse" className="text-link-accent">Diffuse</Link>. Co-founder
+              &amp; AI strategy consultant at{' '}
+              <Link href="/projects/cognodes" className="text-link-accent">CogNodes</Link>. Joining{' '}
+              <Link href="/projects/directjh" className="text-link-accent">Direct Journeyline Holdings</Link>{' '}
+              as an AI Strategy &amp; Automations Intern. Finance &amp; Business Analytics at the
+              Darla Moore School of Business, USC, class of 2028.
+            </p>
+          </div>
+
+          {/* Selected work */}
+          <div className="flex col-span-1 md:col-span-3 flex-col">
+            <div className="label" style={{ marginBottom: '1.1rem' }}>Selected Work</div>
+            <div className="flex flex-col items-start gap-2.5">
+              {works.map((w) => (
+                <Link key={w.href} href={w.href} className="linkcaps">{w.label}</Link>
+              ))}
+            </div>
+          </div>
+
+          {/* Availability + Focus */}
+          <div className="flex col-span-1 md:col-span-2 flex-col gap-6">
+            <div>
+              <div className="label" style={{ marginBottom: 6 }}>Availability</div>
+              <div className="text-ink" style={{ fontSize: 14 }}>Summer 2027</div>
+            </div>
+            <div>
+              <div className="label" style={{ marginBottom: 6 }}>Focus</div>
+              <div className="text-ink" style={{ fontSize: 14, lineHeight: 1.5 }}>AI Engineering · Defense-Tech · Consulting</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   );
 };
 
-export default AboutSection; 
+export default AboutSection;

@@ -1,29 +1,28 @@
 'use client';
 
 import React, { useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { useReducedMotion } from 'framer-motion';
 import NextImage from 'next/image';
 
 type SoftwareItem = { name: string; slug: string };
 const SOFTWARES: SoftwareItem[] = [
-  { name: 'Railway', slug: 'railway' },
-  { name: 'Cursor', slug: 'cursor' },
+  { name: 'TypeScript', slug: 'typescript' },
   { name: 'OpenAI', slug: 'openai' },
   { name: 'XAI', slug: 'xai' },
   { name: 'Perplexity', slug: 'perplexity' },
-  { name: 'Vercel', slug: 'vercel' },
-  { name: 'Ramp', slug: 'ramp' },
-  { name: 'WordPress', slug: 'wordpress' },
-  { name: 'Elementor', slug: 'elementor' },
-  { name: 'Wix', slug: 'wix' },
-  { name: 'Cloudflare', slug: 'cloudflare' },
-  { name: 'Notion', slug: 'notion' },
+  { name: 'OpenRouter', slug: 'openrouter' },
+  { name: 'AssemblyAI', slug: 'assemblyai' },
   { name: 'n8n', slug: 'n8n' },
-  { name: 'Replit', slug: 'replit' },
-  { name: 'GitHub', slug: 'github' },
+  { name: 'Supabase', slug: 'supabase' },
   { name: 'Firebase', slug: 'firebase' },
+  { name: 'Vercel', slug: 'vercel' },
+  { name: 'Cloudflare', slug: 'cloudflare' },
+  { name: 'Railway', slug: 'railway' },
+  { name: 'GitHub', slug: 'github' },
+  { name: 'Cursor', slug: 'cursor' },
+  { name: 'Replit', slug: 'replit' },
   { name: 'Google Cloud Console', slug: 'google-cloud-console' },
-  { name: 'Yahoo Finance', slug: 'yahoo-finance' }
+  { name: 'Notion', slug: 'notion' }
 ];
 
 const SoftwareSection = () => {
@@ -175,7 +174,7 @@ const SoftwareSection = () => {
               alt={`${item.name} logo`}
               width={100}
               height={60}
-              className={`object-contain brightness-0 invert transition-opacity duration-300 ${isLoaded ? 'opacity-100' : 'opacity-0'}`}
+              className={`object-contain brightness-0 transition-opacity duration-300 ${isLoaded ? 'opacity-70 hover:opacity-100' : 'opacity-0'}`}
               style={{ 
                 maxWidth: logoSize.maxWidth, 
                 maxHeight: logoSize.maxHeight,
@@ -197,7 +196,7 @@ const SoftwareSection = () => {
             )}
           </>
         ) : (
-          <span className="text-slate-300 text-sm font-medium opacity-80 whitespace-nowrap">
+          <span className="text-ink-2 text-sm font-medium whitespace-nowrap">
             {item.name}
           </span>
         )}
@@ -206,25 +205,23 @@ const SoftwareSection = () => {
   };
 
   return (
-    <section id="software" className="py-12 lg:py-16">
-      <div className="section-container">
-        <motion.h2 
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-          className="text-4xl lg:text-5xl font-bold text-center text-white"
-          style={{ marginBottom: '40px' }}
-        >
-          Tools & Platforms
-        </motion.h2>
-        
-        <div className="relative overflow-hidden py-12">
+    <section id="software" className="hidden md:block scroll-mt-24" style={{ background: 'var(--paper-2)' }}>
+      <div className="mx-auto px-6 md:px-8 py-12 md:py-16" style={{ maxWidth: 'var(--maxw)' }}>
+        <div data-reveal className="text-center">
+          <div className="flex items-center justify-center gap-3" style={{ marginBottom: '0.9rem' }}>
+            <span className="label">01 - Tools &amp; Platforms</span>
+          </div>
+          <h2 className="display text-ink" style={{ fontSize: 'clamp(1.6rem, 3vw, 2.4rem)' }}>
+            The Stack I Build With
+          </h2>
+        </div>
+
+        <div className="relative overflow-hidden" style={{ marginTop: '2.5rem', paddingTop: '1.5rem', paddingBottom: '1.5rem' }}>
           {/* Left fade */}
-          <div className="absolute left-0 top-0 w-32 h-full bg-gradient-to-r from-[#07090a] via-[#07090a]/80 to-transparent z-10 pointer-events-none" />
-          
+          <div className="absolute left-0 top-0 w-32 h-full z-10 pointer-events-none" style={{ background: 'linear-gradient(to right, var(--paper-2), transparent)' }} />
+
           {/* Right fade */}
-          <div className="absolute right-0 top-0 w-32 h-full bg-gradient-to-l from-[#07090a] via-[#07090a]/80 to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 w-32 h-full z-10 pointer-events-none" style={{ background: 'linear-gradient(to left, var(--paper-2), transparent)' }} />
           
           {/* Marquee: single track with duplicated content, CSS animation for cross-platform support */}
           <div className="flex">

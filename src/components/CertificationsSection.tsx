@@ -1,111 +1,84 @@
 'use client';
 
-import { motion } from 'framer-motion';
-import { Calendar, User } from 'lucide-react';
+interface Credential {
+  kind: 'Education' | 'Certification';
+  title: string;
+  org: string;
+  meta: string;
+  description: string;
+  tags: string[];
+}
 
-const certifications = [
+const credentials: Credential[] = [
   {
-    title: "UBS M&A Finance Accelerator",
-    issuer: "AmplifyME",
-    date: "May 2025",
-    description: "Completed UBS-partnered M&A simulation through AmplifyME covering deal structuring, financial modeling, and valuation.",
-    technologies: ["Financial Modeling", "M&A", "Valuation"]
+    kind: 'Education',
+    title: 'B.S. Business Administration',
+    org: 'Darla Moore School of Business - University of South Carolina',
+    meta: 'Expected May 2028',
+    description:
+      'Finance & Business Analytics. GPA 3.79 / 4.00. President’s List, Dean’s List.',
+    tags: ['Finance', 'Business Analytics'],
+  },
+  {
+    kind: 'Certification',
+    title: 'UBS M&A Finance Accelerator',
+    org: 'AmplifyME',
+    meta: '2025',
+    description:
+      'UBS-partnered M&A simulation covering deal structuring, financial modeling, and valuation.',
+    tags: ['Financial Modeling', 'M&A', 'Valuation'],
   },
 ];
 
 const CertificationsSection = () => {
   return (
-    <section id="certifications" className="py-12 lg:py-8">
-      <div className="section-container">
-        
-        {/* Using CSS Grid with explicit gaps for guaranteed spacing */}
-        <div 
-          style={{
-            display: 'grid',
-            gridTemplateRows: '12px auto 12px auto',
-            gap: '8px',
-            justifyItems: 'center',
-            alignItems: 'center'
-          }}
-        >
-          
-          {/* Top Spacer */}
-          <div style={{ height: '12px' }}></div>
-
-          {/* Header */}
-          <motion.h2 
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true }}
-            className="text-4xl lg:text-5xl font-bold text-center mb-12 text-white"
-          >
-            Certifications
-          </motion.h2>
-
-          {/* Spacer */}
-          <div style={{ height: '12px' }}></div>
-
-          {/* Content */}
-          <div className="grid gap-6 md:grid-cols-2 w-full">
-            {certifications.map((cert, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className="glass rounded-2xl relative"
-                style={{ padding: '20px' }}
-              >
-                {/* Certification Title */}
-                <div style={{ marginBottom: '9px' }}>
-                  <h3 className="text-2xl font-bold text-white" style={{ marginBottom: '9px' }}>{cert.title}</h3>
-                </div>
-
-                {/* Issuance Section */}
-                <div style={{ marginBottom: '9px' }}>
-                  <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Issuance</h4>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    <div className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md" style={{ padding: '4px 8px' }}>
-                      <User size={14} className="text-[#c087f8]" />
-                      <span className="text-sm text-[#82868e]">{cert.issuer}</span>
-                    </div>
-                    <div className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md" style={{ padding: '4px 8px' }}>
-                      <Calendar size={14} className="text-[#c087f8]" />
-                      <span className="text-sm text-[#82868e]">{cert.date}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Outcomes Section */}
-                <h4 className="text-base font-semibold text-white" style={{ marginBottom: '9px' }}>Outcomes</h4>
-                <p className="text-[#82868e] text-base leading-relaxed text-left">
-                  {cert.description}
-                </p>
-
-                {/* Resources Section */}
-                <div className="mb-6" style={{ marginTop: '16px' }}>
-                  <div className="flex flex-wrap gap-2">
-                    {cert.technologies.map((tech, techIndex) => (
-                      <div
-                        key={techIndex}
-                        className="flex items-center gap-2 bg-[#0f1011] border border-[#1a1c1d] rounded-md"
-                        style={{ padding: '4px 8px' }}
-                      >
-                        <span className="text-sm text-[#82868e]">{tech}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </motion.div>
-            ))}
+    <section id="certifications" className="scroll-mt-24" style={{ background: 'var(--paper-2)' }}>
+      <div className="mx-auto px-6 md:px-8 py-12 md:py-16" style={{ maxWidth: 'var(--maxw)' }}>
+        <div data-reveal style={{ marginBottom: '2.5rem' }}>
+          <div className="flex items-center gap-3" style={{ marginBottom: '1rem' }}>
+            <span className="label">04 - Education &amp; Certifications</span>
+            <span className="label">[ {String(credentials.length).padStart(2, '0')} ]</span>
           </div>
+          <h2 className="display text-ink" style={{ fontSize: 'clamp(2.25rem, 5vw, 3.75rem)' }}>
+            Education &amp; Certifications
+          </h2>
+        </div>
 
+        <div style={{ borderTop: '1px solid var(--line)' }}>
+          {credentials.map((c, i) => (
+            <div
+              key={c.title}
+              data-reveal
+              className="grid items-start"
+              style={{ gridTemplateColumns: 'auto 1fr', gap: '1.75rem', padding: '1.9rem 0', borderBottom: '1px solid var(--line)', transitionDelay: `${i * 60}ms` }}
+            >
+              <span className="mono-index" style={{ fontSize: 15, paddingTop: 8 }}>
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <div>
+                <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-1 md:gap-6">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <h3 className="text-ink" style={{ fontSize: 'clamp(1.25rem, 2.2vw, 1.6rem)', fontWeight: 600, letterSpacing: '-0.02em' }}>
+                      {c.title}
+                    </h3>
+                  </div>
+                  <span className="label">{c.meta}</span>
+                </div>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1" style={{ marginTop: 8 }}>
+                  <span className="text-ink-2" style={{ fontSize: 15 }}>{c.org}</span>
+                  <span className="text-ink-3">·</span>
+                  <span className="text-ink-3" style={{ fontSize: 14 }}>{c.kind}</span>
+                </div>
+                <p className="hidden md:block text-ink-2" style={{ fontSize: 15, lineHeight: 1.6, marginTop: 12, maxWidth: '70ch' }}>
+                  {c.description}
+                </p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
   );
 };
 
-export default CertificationsSection; 
+export default CertificationsSection;

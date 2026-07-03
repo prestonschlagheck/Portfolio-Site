@@ -1,142 +1,221 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
-import { Wrench } from 'lucide-react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { ArrowUpRight } from 'lucide-react';
+import { projects } from '@/lib/projects';
+
+type NavItem = { id: string; label: string; menu?: 'projects' | 'experience' };
+
+const items: NavItem[] = [
+  { id: 'about', label: 'About' },
+  { id: 'software', label: 'Tools' },
+  { id: 'experience', label: 'Experience', menu: 'experience' },
+  { id: 'projects', label: 'Projects', menu: 'projects' },
+  { id: 'certifications', label: 'Education' },
+];
+
+const experienceMenu = [
+  { label: 'Software & AI', href: '/#experience' },
+  { label: 'Internships', href: '/#experience' },
+  { label: 'Leadership', href: '/#experience' },
+];
 
 const Navigation = () => {
+  const pathname = usePathname();
+  const onHome = pathname === '/';
   const [activeSection, setActiveSection] = useState('about');
-  const [isManualClick, setIsManualClick] = useState(false);
-  
-  const sections = [
-    { id: 'about', label: 'About' },
-    { id: 'software', label: 'Tools', icon: true },
-    { id: 'experience', label: 'Experience' },
-    { id: 'projects', label: 'Projects' },
-    { id: 'certifications', label: 'Certifications' },
-    { id: 'interests', label: 'Contact', hideOnMobile: true },
-  ];
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState<'projects' | 'experience' | null>(null);
 
   useEffect(() => {
+    if (!onHome) return;
+    const ids = items.map((s) => s.id);
     const handleScroll = () => {
-      // Don't override manual clicks for 1 second
-      if (isManualClick) return;
-      
-      const sections = ['about', 'software', 'experience', 'projects', 'certifications', 'interests'];
-      const scrollPosition = window.scrollY + (window.innerHeight / 2); // Use center of viewport
-      const windowHeight = window.innerHeight;
-      const documentHeight = document.documentElement.scrollHeight;
-      
-      // Always show interests if we're at the bottom of the page
-      if (window.scrollY + windowHeight >= documentHeight - 100) {
-        setActiveSection('interests');
-        return;
-      }
-
-      // Check if we're 75% through the projects section - if so, switch to interests
-      const projectsElement = document.getElementById('projects');
-      if (projectsElement) {
-        const projectsTop = projectsElement.offsetTop;
-        const projectsHeight = projectsElement.offsetHeight;
-        
-        // If we're in the last 25% of the projects section, show interests
-        if (scrollPosition >= projectsTop + (projectsHeight * 0.75) && scrollPosition < projectsTop + projectsHeight) {
-          setActiveSection('interests');
-          return;
-        }
-      }
-
-      // Standard section detection for all other cases
-      for (const section of sections) {
-        const element = document.getElementById(section);
-        if (element) {
-          const offsetTop = element.offsetTop;
-          const offsetHeight = element.offsetHeight;
-          
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            console.log('Setting active section to:', section, 'at scroll position:', scrollPosition, 'element offset:', offsetTop);
-            setActiveSection(section);
-            break;
-          }
+      setScrolled(window.scrollY > 12);
+      const mid = window.scrollY + window.innerHeight / 2.4;
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (mid >= el.offsetTop && mid < el.offsetTop + el.offsetHeight) {
+          setActiveSection(id);
+          break;
         }
       }
     };
-
-    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, [isManualClick]);
+  }, [onHome]);
 
-  const scrollToSection = (sectionId: string) => {
-    // Set active section immediately when clicking
-    setActiveSection(sectionId);
-    
-    // Set manual click flag to prevent scroll detection from overriding
-    setIsManualClick(true);
-    
-    // Clear the flag after 1 second
-    setTimeout(() => setIsManualClick(false), 1000);
-    
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const offsetTop = element.offsetTop - 100;
-      window.scrollTo({ 
-        top: offsetTop, 
-        behavior: 'smooth' 
-      });
-    }
+  const go = (id: string) => (e: React.MouseEvent) => {
+    setMenuOpen(false);
+    setOpenMenu(null);
+    if (!onHome) return; // let the Link navigate to /#id
+    e.preventDefault();
+    const el = document.getElementById(id);
+    if (el) window.scrollTo({ top: el.offsetTop - 90, behavior: 'smooth' });
   };
 
+  const showSolid = scrolled || !!openMenu;
+
   return (
-    <motion.nav
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.8, ease: "easeOut" }}
-      className="fixed top-6 left-1/2 transform -translate-x-1/2 z-[9999]"
+    <header
+      className="hidden md:block fixed top-0 left-0 w-full z-[9999]"
+      onMouseLeave={() => setOpenMenu(null)}
     >
-      <div className="relative">
-        {/* Main navigation background with soft fade edges */}
-        <div className="glass-nav rounded-full shadow-2xl border border-[#1a1c1d]/40 backdrop-blur-xl" style={{ paddingLeft: '7px', paddingRight: '7px', paddingTop: '4px', paddingBottom: '4px', backgroundColor: 'rgba(15, 16, 17, 0.95)' }}>
-          <div className="flex items-center relative gap-6 md:gap-10" style={{ paddingLeft: '12px', paddingRight: '12px', paddingTop: '4px', paddingBottom: '4px' }}>
-            {sections.map((section) => (
-              <button
-                key={section.id}
-                onClick={() => scrollToSection(section.id)}
-                className={`relative px-1 py-1.5 md:py-2.5 text-[11px] md:text-sm font-medium transition-all duration-300 rounded-full whitespace-nowrap ${
-                  activeSection === section.id
-                    ? 'text-white scale-105'
-                    : 'text-[#82868e] hover:text-white hover:scale-105'
-                } ${section.hideOnMobile ? 'hidden md:block' : ''}`}
-              >
-                {activeSection === section.id && (
-                  <motion.div
-                    layoutId="activeSection"
-                    className="absolute inset-0 rounded-full border border-[#1a1c1d]/60 shadow-lg backdrop-blur-sm"
-                    style={{ 
-                      background: 'radial-gradient(ellipse at 30% 20%, rgba(26, 28, 29, 0.7) 0%, rgba(15, 16, 17, 0.5) 35%, rgba(26, 28, 29, 0.6) 70%, rgba(15, 16, 17, 0.4) 100%)',
-                      left: '-8px', 
-                      right: '-8px',
-                      top: '-2px',
-                      bottom: '-2px'
-                    }}
-                    transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-20 drop-shadow-lg px-1.5 md:px-4">
-                  {section.icon ? (
-                    <Wrench size={16} className="mx-auto" />
-                  ) : (
-                    section.label
-                  )}
-                </span>
-              </button>
-            ))}
+      {/* Bar */}
+      <div
+        className="relative transition-colors duration-300"
+        style={{
+          background: showSolid ? 'rgba(242,241,234,0.80)' : 'transparent',
+          backdropFilter: showSolid ? 'saturate(180%) blur(16px)' : 'none',
+          WebkitBackdropFilter: showSolid ? 'saturate(180%) blur(16px)' : 'none',
+        }}
+      >
+        <nav className="relative mx-auto flex items-center justify-center" style={{ maxWidth: 'var(--maxw)', padding: '1.15rem 2rem' }}>
+          {/* Desktop links — centered */}
+          <div className="hidden md:flex items-center justify-center" style={{ gap: '3.25rem' }}>
+            {items.map((s) => {
+              const active = onHome && activeSection === s.id;
+              return (
+                <div key={s.id} onMouseEnter={() => setOpenMenu(s.menu ?? null)} className="relative">
+                  <Link
+                    href={onHome ? `#${s.id}` : `/#${s.id}`}
+                    onClick={go(s.id)}
+                    className="relative no-underline transition-colors duration-200 inline-block"
+                    style={{ fontSize: 12, fontWeight: 500, letterSpacing: '0.06em', textTransform: 'uppercase', color: active || openMenu === s.menu ? 'var(--ink)' : 'var(--ink-2)', paddingBottom: 2 }}
+                  >
+                    {s.label}
+                    <span
+                      className="absolute left-0 -bottom-1 h-[1.5px] transition-transform duration-300"
+                      style={{ width: '100%', background: 'var(--accent)', transformOrigin: 'left center', transform: active ? 'scaleX(1)' : 'scaleX(0)' }}
+                    />
+                  </Link>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Mobile toggle */}
+          <button
+            className="md:hidden flex flex-col justify-center items-end gap-[5px] absolute"
+            style={{ width: 26, height: 26, right: '2rem', top: '50%', transform: 'translateY(-50%)' }}
+            aria-label="Menu"
+            onClick={() => setMenuOpen((o) => !o)}
+          >
+            <span className="block h-[1.5px] bg-ink transition-all duration-300" style={{ width: 22, transform: menuOpen ? 'translateY(6.5px) rotate(45deg)' : 'none' }} />
+            <span className="block h-[1.5px] bg-ink transition-all duration-300" style={{ width: 16, opacity: menuOpen ? 0 : 1 }} />
+            <span className="block h-[1.5px] bg-ink transition-all duration-300" style={{ width: menuOpen ? 22 : 12, transform: menuOpen ? 'translateY(-6.5px) rotate(-45deg)' : 'none' }} />
+          </button>
+        </nav>
+
+        {/* Mega dropdown panel */}
+        <div
+          className="hidden md:block absolute left-0 w-full overflow-hidden"
+          style={{
+            top: '100%',
+            background: 'rgba(242,241,234,0.97)',
+            backdropFilter: 'saturate(180%) blur(16px)',
+            WebkitBackdropFilter: 'saturate(180%) blur(16px)',
+            borderTop: openMenu ? '1px solid var(--line)' : '1px solid transparent',
+            opacity: openMenu ? 1 : 0,
+            transform: openMenu ? 'translateY(0)' : 'translateY(-8px)',
+            pointerEvents: openMenu ? 'auto' : 'none',
+            transition: 'opacity 0.3s cubic-bezier(0.22,1,0.36,1), transform 0.3s cubic-bezier(0.22,1,0.36,1)',
+          }}
+        >
+          <div className="mx-auto" style={{ maxWidth: 'var(--maxw)', padding: '2rem 2rem 2.25rem' }}>
+            {openMenu === 'projects' && (
+              <div>
+                <div className="label" style={{ marginBottom: '1.25rem' }}>Selected Work</div>
+                <div className="grid grid-cols-2 lg:grid-cols-3" style={{ gap: '0.25rem 2.5rem' }}>
+                  {projects.map((p) => (
+                    <Link
+                      key={p.slug}
+                      href={`/projects/${p.slug}`}
+                      onClick={() => setOpenMenu(null)}
+                      className="group no-underline flex items-start justify-between gap-3"
+                      style={{ padding: '0.7rem 0', borderBottom: '1px solid var(--line)' }}
+                    >
+                      <span>
+                        <span className="block text-ink" style={{ fontSize: 15, fontWeight: 600, letterSpacing: '-0.01em' }}>{p.tileTitle ?? p.title}</span>
+                        <span className="block text-ink-3" style={{ fontSize: 12, marginTop: 2 }}>{p.category}</span>
+                      </span>
+                      <ArrowUpRight size={15} className="text-ink-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300 shrink-0 mt-0.5" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+            {openMenu === 'experience' && (
+              <div>
+                <div className="label" style={{ marginBottom: '1.25rem' }}>By focus</div>
+                <div className="flex flex-col" style={{ maxWidth: 360 }}>
+                  {experienceMenu.map((m) => (
+                    <Link
+                      key={m.label}
+                      href={m.href}
+                      onClick={go('experience')}
+                      className="group no-underline flex items-center justify-between"
+                      style={{ padding: '0.7rem 0', borderBottom: '1px solid var(--line)', fontSize: 15, fontWeight: 500, color: 'var(--ink)' }}
+                    >
+                      {m.label}
+                      <ArrowUpRight size={15} className="text-ink-3 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </div>
-        
 
       </div>
-    </motion.nav>
+
+      {/* Page blur overlay while a menu is open */}
+      <div
+        className="hidden md:block fixed inset-0 -z-10 transition-opacity duration-300"
+        style={{
+          background: 'rgba(23,24,26,0.08)',
+          backdropFilter: openMenu ? 'blur(3px)' : 'none',
+          WebkitBackdropFilter: openMenu ? 'blur(3px)' : 'none',
+          opacity: openMenu ? 1 : 0,
+          pointerEvents: openMenu ? 'auto' : 'none',
+        }}
+        onMouseEnter={() => setOpenMenu(null)}
+      />
+
+      {/* Mobile menu */}
+      <div
+        className="md:hidden overflow-hidden transition-all duration-300"
+        style={{
+          maxHeight: menuOpen ? 420 : 0,
+          background: 'rgba(242,241,234,0.97)',
+          backdropFilter: 'blur(14px)',
+          WebkitBackdropFilter: 'blur(14px)',
+        }}
+      >
+        <div className="flex flex-col" style={{ padding: '0.5rem 2rem 1.5rem' }}>
+          {items.map((s) => (
+            <Link
+              key={s.id}
+              href={onHome ? `#${s.id}` : `/#${s.id}`}
+              onClick={go(s.id)}
+              className="no-underline text-ink py-3"
+              style={{ fontSize: 20, fontWeight: 500, letterSpacing: '-0.02em', borderBottom: '1px solid var(--line)' }}
+            >
+              {s.label}
+            </Link>
+          ))}
+          <a href="mailto:prestonschlagheck@gmail.com" className="btn btn-solid" style={{ marginTop: '1.25rem', justifyContent: 'center' }}>
+            Get in touch
+          </a>
+        </div>
+      </div>
+    </header>
   );
 };
 
-export default Navigation; 
+export default Navigation;

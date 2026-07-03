@@ -1,10 +1,45 @@
 import type { Metadata } from "next";
-import { Space_Grotesk } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
+import Navigation from "@/components/Navigation";
+import Footer from "@/components/Footer";
+import ScrollReveal from "@/components/ScrollReveal";
+import ScrollActive from "@/components/ScrollActive";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
+const helveticaNowDisplay = localFont({
+  src: [
+    {
+      path: "./fonts/helvetica-now-display/HelveticaNowDisplay-Light.woff2",
+      weight: "300",
+      style: "normal",
+    },
+    {
+      path: "./fonts/helvetica-now-display/HelveticaNowDisplay-Regular.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "./fonts/helvetica-now-display/HelveticaNowDisplay-RegIta.woff2",
+      weight: "400",
+      style: "italic",
+    },
+    {
+      path: "./fonts/helvetica-now-display/HelveticaNowDisplay-Medium.woff2",
+      weight: "500",
+      style: "normal",
+    },
+    {
+      path: "./fonts/helvetica-now-display/HelveticaNowDisplay-Bold.woff2",
+      weight: "700",
+      style: "normal",
+    },
+    {
+      path: "./fonts/helvetica-now-display/HelveticaNowDisplay-ExtraBold.woff2",
+      weight: "800",
+      style: "normal",
+    },
+  ],
+  variable: "--font-helvetica-now-display",
   display: "swap",
 });
 
@@ -12,7 +47,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://prestonschlagheck.c
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: "Preston Schlagheck — AI Systems Engineer",
+  title: "Preston Schlagheck - AI Systems Engineer",
   description: "Preston Schlagheck. Co-founder of Diffuse, a multi-model LLM pipeline. Building AI strategy and automation for defense-adjacent and enterprise environments. USC '28.",
   keywords: [
     "Preston Schlagheck",
@@ -55,7 +90,7 @@ export const metadata: Metadata = {
         url: '/heroopengraph.png',
         width: 1200,
         height: 630,
-        alt: 'Preston Schlagheck — AI Systems Engineer',
+        alt: 'Preston Schlagheck - AI Systems Engineer',
       },
     ],
   },
@@ -75,9 +110,13 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body
-        className={`${spaceGrotesk.variable} antialiased`}
+        className={`${helveticaNowDisplay.variable} antialiased`}
       >
+        <Navigation />
         {children}
+        <Footer />
+        <ScrollReveal />
+        <ScrollActive />
       </body>
     </html>
   );
