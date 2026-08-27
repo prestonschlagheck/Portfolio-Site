@@ -9,7 +9,6 @@ export const contentType = 'image/png';
 const PAPER = '#f2f1ea';
 const INK = '#17181a';
 const INK_3 = '#8b8d86';
-const LINE = 'rgba(23, 24, 26, 0.14)';
 
 /* Rendered at build time, so the card always matches the page copy. */
 export default async function Image() {
@@ -30,10 +29,10 @@ export default async function Image() {
           height: '100%',
           display: 'flex',
           flexDirection: 'column',
-          justifyContent: 'space-between',
+          justifyContent: 'center',
           background: PAPER,
           color: INK,
-          padding: '76px 80px',
+          padding: '72px 80px',
           fontFamily: 'Helvetica Now Display',
         }}
       >
@@ -43,7 +42,7 @@ export default async function Image() {
               display: 'flex',
               alignItems: 'flex-start',
               justifyContent: 'space-between',
-              marginBottom: 54,
+              marginBottom: 48,
             }}
           >
             <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -55,20 +54,19 @@ export default async function Image() {
             <img src={avatar} alt="" width={96} height={96} style={{ borderRadius: 96 }} />
           </div>
 
-          <div style={{ display: 'flex', fontSize: 31, lineHeight: 1.45, marginBottom: 26 }}>
+          <div style={{ display: 'flex', fontSize: 31, lineHeight: 1.45, marginBottom: 24 }}>
             Born in Hartford, CT, now based in Columbia, SC, where I study Finance &amp; Business
             Analytics at the University of South Carolina.
           </div>
 
-          <div style={{ display: 'flex', fontSize: 31, lineHeight: 1.45 }}>
+          <div style={{ display: 'flex', fontSize: 31, lineHeight: 1.45, marginBottom: 24 }}>
             I&rsquo;m Head of Product at Mano Wellness, where we built Manny, a private health coach
             that adapts to you.
           </div>
-        </div>
 
-        <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', height: 1, background: LINE, marginBottom: 22 }} />
-          <div style={{ display: 'flex', fontSize: 25, color: INK_3 }}>prestonschlagheck.com</div>
+          <div style={{ display: 'flex', fontSize: 31, lineHeight: 1.45 }}>
+            If you want to learn more, explore my portfolio at prestonsch.com.
+          </div>
         </div>
       </div>
     ),
