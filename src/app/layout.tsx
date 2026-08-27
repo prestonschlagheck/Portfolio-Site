@@ -36,13 +36,12 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "Preston Schlagheck",
-    images: [{ url: "/heroopengraph.png", width: 1200, height: 630, alt: "Preston Schlagheck" }],
+    // Card image comes from app/opengraph-image.tsx; setting it here would override that.
   },
   twitter: {
     card: "summary_large_image",
     title: "Preston Schlagheck",
     description,
-    images: ["/heroopengraph.png"],
   },
 };
 
