@@ -1,78 +1,42 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Design system — warm light "paper", near-black ink,
-   hairline structure, orange used only as a small signal.
-   Inspired by Palantir / Anduril editorial layouts.
+   Warm paper, near-black ink, volt accent.
+   One column, hairline rows, no ornament.
    ============================================================ */
 
 :root {
-  /* Surfaces */
-  --paper: #f2f1ea;        /* warm off-white page background */
-  --paper-2: #e4e2d9;      /* distinct warm grey band (alt sections) */
-  --surface: #ffffff;      /* cards / raised surfaces */
-  --on-dark: #f2f1ea;      /* text on black sections */
-  --on-dark-2: rgba(242,241,234,0.62);
-  --on-dark-3: rgba(242,241,234,0.42);
-  --on-dark-line: rgba(242,241,234,0.16);
+  --paper: #f2f1ea;
+  --ink: #17181a;
+  --ink-2: #5c5e5a;
+  --ink-3: #8b8d86;
+  --line: rgba(23, 24, 26, 0.14);
 
-  /* Ink */
-  --ink: #17181a;          /* near-black primary text */
-  --ink-2: #5c5e5a;        /* secondary text */
-  --ink-3: #8b8d86;        /* tertiary / captions / labels */
+  --accent: #c8f135;
 
-  /* Lines */
-  --line: rgba(23, 24, 26, 0.12);
-  --line-2: rgba(23, 24, 26, 0.22);
-
-  /* Accent (used sparingly) */
-  --accent: #c8f135;       /* volt yellow-green — accent for marks/lines & dark sections */
-  --accent-soft: #c8f135;
-
-  /* Legacy tokens kept so any un-migrated markup still resolves */
-  --background: var(--paper);
-  --foreground: var(--ink);
-  --text-secondary: var(--ink-2);
-
-  /* Layout */
-  --section-spacing: 6rem;
-  --container-padding: 2rem;
-  --maxw: 1240px;
+  --measure: 40rem;
+  --gutter: 5.25rem;
 }
 
 @theme inline {
   --color-background: var(--paper);
   --color-foreground: var(--ink);
-  --color-paper: var(--paper);
-  --color-paper-2: var(--paper-2);
-  --color-surface: var(--surface);
-  --color-ink: var(--ink);
-  --color-ink-2: var(--ink-2);
-  --color-ink-3: var(--ink-3);
-  --color-line: var(--line);
-  --color-accent: var(--accent);
   --font-sans: var(--font-helvetica-now-display);
-  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
 }
 
 html {
-  scroll-behavior: smooth;
   background: var(--paper);
-  min-height: 100vh;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-helvetica-now-display), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-weight: 400;
-  line-height: 1.55;
-  overflow-x: hidden;
-  min-height: 100vh;
+  font-family: var(--font-helvetica-now-display), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: 15.5px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: "kern" 1, "liga" 1, "cv01" 1;
 }
 
 ::selection {
@@ -80,357 +44,315 @@ body {
   color: var(--ink);
 }
 
-/* ---------- Typography ---------- */
-h1, h2, h3, h4, h5, h6 {
-  font-family: inherit;
-  color: var(--ink);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.02;
-  text-wrap: balance;
+/* ---------- Page shell ---------- */
+.page {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 6rem 1.5rem 4rem;
 }
 
-/* Oversized editorial display type */
-.display {
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
+/* ---------- Header ---------- */
+.masthead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
 }
 
-/* Uppercase micro-label (Anduril / Palantir style) */
-.label {
-  font-size: 0.6875rem;              /* 11px */
-  line-height: 1;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+.name {
   font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.updated {
   color: var(--ink-3);
 }
 
-.label-ink {
-  color: var(--ink);
+/* Sized and offset so the circle spans exactly cap-top of "Preston" to the
+   baseline of "Updated": height = line-height + cap-height, pushed down by the
+   half-leading plus the gap between the ascender and the cap. */
+.avatar {
+  flex: none;
+  width: 2.312em;
+  height: 2.312em;
+  margin-top: 0.443em;
+  border-radius: 50%;
+  overflow: hidden;
 }
 
-.mono-index {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.02em;
-  color: var(--ink-3);
-}
-
-/* ---------- Layout helpers ---------- */
-.section-container {
-  padding: var(--section-spacing) var(--container-padding);
-  max-width: var(--maxw);
-  margin: 0 auto;
+.avatar img {
   width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.section-container-wide {
-  padding: var(--section-spacing) var(--container-padding);
-  max-width: 1440px;
-  margin: 0 auto;
-  width: 100%;
+/* ---------- Prose ---------- */
+.prose p {
+  margin-bottom: 1.05rem;
+  text-wrap: pretty;
 }
 
-.hairline {
-  border: 0;
-  border-top: 1px solid var(--line);
-  width: 100%;
+.prose p:last-child {
+  margin-bottom: 0;
 }
 
-/* ---------- Surfaces (squared, no corner rounding) ---------- */
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 0;
-  box-shadow: none;
-  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
-}
-
-.card:hover {
-  border-color: var(--line-2);
-  box-shadow: 0 12px 40px rgba(23, 24, 26, 0.08);
-}
-
-/* Legacy .glass now maps to a light card so un-migrated markup is legible */
-.glass {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 0;
-}
-
-/* ---------- Buttons — squared, invert fill on hover ---------- */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  padding: 0.8rem 1.3rem;
-  border-radius: 0;
-  border: 1px solid var(--ink);
-  color: var(--ink);
-  background: transparent;
-  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-/* outline on light → fills ink on hover */
-.btn:hover {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-}
-
-/* solid on light: black fill, white text → inverts to white fill, black text */
-.btn-solid {
-  background: var(--ink);
-  color: var(--paper);
-  border-color: var(--ink);
-}
-.btn-solid:hover {
-  background: var(--accent);
-  color: var(--ink);
-  border-color: var(--accent);
-}
-
-/* compact buttons on mobile so paired CTAs fit one line each */
-@media (max-width: 767px) {
-  .btn-compact {
-    font-size: 0.66rem;
-    letter-spacing: 0.06em;
-    padding-left: 0.6rem;
-    padding-right: 0.6rem;
-  }
-}
-
-/* on dark sections: light edge/text → inverts to light fill, dark text */
-.btn-invert {
-  border-color: var(--paper);
-  color: var(--paper);
-  background: transparent;
-}
-.btn-invert:hover {
-  background: var(--paper);
-  color: var(--ink);
-  border-color: var(--paper);
-}
-
-/* ---------- Animated hover underline (thin orange sweep) ---------- */
-.sweep {
-  position: relative;
-}
-.sweep::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -2px;
-  height: 1.5px;
-  width: 100%;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.sweep:hover::after,
-.group:hover .sweep::after {
-  transform: scaleX(1);
-}
-
-/* Underlined uppercase inline link (BOLT / ALTIUS / GHOST style) */
-.linkcaps {
-  font-size: 0.75rem;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  font-weight: 500;
-  color: var(--ink);
+a {
+  color: inherit;
   text-decoration: underline;
-  text-underline-offset: 5px;
   text-decoration-thickness: 1px;
-  text-decoration-color: var(--line-2);
-  transition: color 0.2s ease, text-decoration-color 0.2s ease;
-}
-.linkcaps:hover {
-  color: var(--ink);
-  text-decoration-color: var(--accent);
-}
-
-/* Inline clickable text (names in prose, capability links) */
-.text-link {
-  color: var(--ink);
-  text-decoration: underline;
-  text-decoration-color: transparent;
   text-underline-offset: 3px;
-  text-decoration-thickness: 1.5px;
-  transition: text-decoration-color 0.2s ease;
-  cursor: pointer;
-}
-.text-link:hover {
-  text-decoration-color: var(--accent);
+  text-decoration-color: var(--line);
+  transition: text-decoration-color 0.18s ease;
 }
 
-/* Inline link with a persistent accent underline (key names in prose) */
-.text-link-accent {
-  color: var(--ink);
+/* Looks like a link, isn't one yet. Swap for an <a> once the URL exists. */
+.faux-link {
   text-decoration: underline;
-  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  text-decoration-thickness: 2px;
-  transition: text-decoration-thickness 0.2s ease;
-}
-.text-link-accent:hover {
-  text-decoration-thickness: 3px;
+  text-decoration-color: var(--line);
 }
 
-/* Image tile hover primitives */
-.tile-media {
-  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+/* Thick enough that the volt reads as a marker stroke rather than a hairline. */
+a:hover {
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.16em;
+  text-underline-offset: 0.1em;
 }
-.group:hover .tile-media,
-.group.active .tile-media {
-  transform: scale(1.05);
+
+/* ---------- Timelines ---------- */
+.section {
+  margin-top: 3.75rem;
 }
-.tile-shift {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+
+.section-title {
+  color: var(--ink-3);
+  margin-bottom: 0.5rem;
 }
-.group:hover .tile-shift,
-.group.active .tile-shift {
-  transform: translateY(-3px);
-}
-/* Arrow etc. that fades in on tile hover / scroll-active */
-.tile-reveal {
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1), transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.group:hover .tile-reveal,
-.group.active .tile-reveal {
+
+.row {
+  display: grid;
+  grid-template-columns: var(--gutter) 1fr;
   opacity: 1;
-  transform: none;
+  transition: opacity 0.22s ease;
 }
 
-/* Subtitle that expands on hover, pushing the bottom-anchored title upward */
-.tile-sub {
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, margin-top 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.group:hover .tile-sub,
-.group.active .tile-sub {
-  max-height: 7rem;
-  opacity: 1;
-  margin-top: 10px;
-}
+/* Focusing a row mutes the rest. On pointers that's hover; on touch it's the
+   .open class a tap sets. Only the link half counts as "over a row", so
+   running the cursor down the year gutter leaves the list alone. */
+@media (hover: hover) {
+  .rows:has(.row-link:hover) .row {
+    opacity: 0.32;
+  }
 
-/* ---------- Scrollbar ---------- */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: var(--paper);
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(23, 24, 26, 0.18);
-  border-radius: 6px;
-  border: 3px solid var(--paper);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(23, 24, 26, 0.32);
-}
-
-/* ---------- Scroll-triggered reveal (IntersectionObserver adds .in) ---------- */
-[data-reveal] {
-  opacity: 0;
-  transform: translateY(26px);
-  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
-}
-[data-reveal].in {
-  opacity: 1;
-  transform: none;
-}
-@media (prefers-reduced-motion: reduce) {
-  [data-reveal] { opacity: 1; transform: none; transition: none; }
-}
-
-/* Experience description — collapsible dropdown on mobile, always shown on desktop */
-.exp-desc {
-  max-height: 0;
-  opacity: 0;
-  margin-top: 0;
-  overflow: hidden;
-  transition: max-height 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, margin-top 0.45s ease;
-}
-.exp-desc.open {
-  max-height: 16rem;
-  opacity: 1;
-  margin-top: 12px;
-}
-@media (min-width: 768px) {
-  .exp-desc { max-height: none; opacity: 1; margin-top: 12px; overflow: visible; }
-}
-
-/* Project tile title — same size across tiles on mobile; flagship grows on desktop */
-.tile-title {
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  line-height: 1.05;
-  font-size: clamp(1.35rem, 5.5vw, 1.7rem);
-}
-@media (min-width: 1024px) {
-  .tile-title-lg {
-    font-size: clamp(1.9rem, 3.4vw, 2.9rem);
+  .rows .row:has(.row-link:hover) {
+    opacity: 1;
   }
 }
 
-/* Whole tile text block lifts on hover */
-.tile-textwrap {
-  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.group:hover .tile-textwrap,
-.group.active .tile-textwrap {
-  transform: translateY(-10px);
+.rows:has(.row.open) .row {
+  opacity: 0.32;
 }
 
-/* ---------- CSS reveal (autoplays; robust without JS) ---------- */
-@keyframes revealUp {
-  from { opacity: 0; transform: translateY(18px); }
-  to   { opacity: 1; transform: none; }
-}
-.reveal-up {
-  animation: revealUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-@keyframes revealScale {
-  from { opacity: 0; transform: scale(0.965); }
-  to   { opacity: 1; transform: none; }
-}
-.reveal-scale {
-  animation: revealScale 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+/* Repeats :has() so this outweighs the dimming rule above, which is (0,4,0). */
+.rows:has(.row.open) .row.open {
+  opacity: 1;
 }
 
-/* ---------- Tools & Platforms marquee ---------- */
-@keyframes toolsMarquee {
-  0%   { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-50%, 0, 0); }
-}
-.tools-marquee-track {
-  animation: toolsMarquee 45s linear infinite;
-  will-change: transform;
+.row-year {
+  color: var(--ink-3);
+  padding-top: 0.72rem;
+  font-variant-numeric: tabular-nums;
 }
 
-/* ---------- Reveal-on-view helper for reduced motion ---------- */
-@media (prefers-reduced-motion: reduce) {
-  .tools-marquee-track { animation: none; will-change: auto; }
-  * { scroll-behavior: auto; }
+.row-link {
+  display: block;
+  text-decoration: none;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
-@media (max-width: 768px) {
+span.row-link {
+  cursor: default;
+}
+
+.row-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.row-label {
+  text-wrap: pretty;
+}
+
+.row-meta {
+  flex: none;
+  color: var(--ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .row-link:hover .row-meta {
+    color: var(--ink-2);
+  }
+}
+
+.row.open .row-meta {
+  color: var(--ink-2);
+}
+
+/* A sentence or two that unfolds under the title on hover. The 0fr → 1fr grid
+   row animates to the text's real height without hard-coding one. */
+.row-desc {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-top: 0;
+  opacity: 0;
+  color: var(--ink-3);
+  font-size: 0.9em;
+  line-height: 1.5;
+  text-wrap: pretty;
+  transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    margin-top 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+}
+
+.row-desc > span {
+  overflow: hidden;
+  padding-right: 3.5rem;
+}
+
+@media (hover: hover) {
+  .row-link:hover .row-desc {
+    grid-template-rows: 1fr;
+    margin-top: 0.4rem;
+    opacity: 1;
+  }
+}
+
+.row.open .row-desc {
+  grid-template-rows: 1fr;
+  margin-top: 0.4rem;
+  opacity: 1;
+}
+
+/* ---------- Hand-circled "New" mark ---------- */
+.new {
+  position: relative;
+  display: inline-block;
+  margin-left: 0.6rem;
+  padding: 0 0.3rem;
+  font-size: 0.82em;
+  font-style: normal;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+
+.new svg {
+  position: absolute;
+  left: -0.32rem;
+  top: 50%;
+  width: calc(100% + 0.64rem);
+  height: 1.75em;
+  transform: translateY(-50%) rotate(-3.5deg);
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* The loop draws itself once on load, and redraws on hover. Two identically
+   shaped keyframes so swapping the name actually restarts the animation. */
+.new path {
+  stroke-dasharray: 146;
+  stroke-dashoffset: 146;
+  animation: scribble-in 0.95s cubic-bezier(0.4, 0, 0.25, 1) 0.5s forwards;
+}
+
+@media (hover: hover) {
+  .row-link:hover .new path {
+    animation: scribble-again 0.7s cubic-bezier(0.4, 0, 0.25, 1) forwards;
+  }
+}
+
+.row.open .new path {
+  animation: scribble-again 0.7s cubic-bezier(0.4, 0, 0.25, 1) forwards;
+}
+
+@keyframes scribble-in {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes scribble-again {
+  from {
+    stroke-dashoffset: 146;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  margin-top: 4rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  color: var(--ink-2);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
   :root {
-    --section-spacing: 4rem;
-    --container-padding: 1.25rem;
+    --gutter: 3.1rem;
+  }
+
+  body {
+    font-size: 15px;
+  }
+
+  .page {
+    padding: 3.5rem 1.25rem 3rem;
+  }
+
+  /* Stack the date under the title so long titles get the full column. */
+  .row-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.1rem;
+  }
+
+  .row-meta {
+    font-size: 0.86em;
+  }
+
+  .row-desc > span {
+    padding-right: 0;
+  }
+
+  /* Taps shouldn't flash a highlight box over a whole row. */
+  .row-link {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+
+  /* Show the finished loop instead of drawing it. */
+  .new path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .row-link:hover .new path,
+  .row.open .new path {
+    animation: none;
   }
 }
