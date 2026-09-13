@@ -253,7 +253,7 @@ export default function Home() {
       <header className="masthead">
         <div>
           <h1 className="name">Preston Schlagheck</h1>
-          <p className="updated">Updated Aug 27, 2026</p>
+          <p className="updated">Updated Sep 13, 2026</p>
         </div>
         <div className="avatar">
           <Image
