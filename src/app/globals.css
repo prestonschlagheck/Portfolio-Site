@@ -167,6 +167,7 @@ a:hover {
 }
 
 .row-link {
+  position: relative;
   display: block;
   text-decoration: none;
   padding: 0.72rem 0;
@@ -236,6 +237,54 @@ span.row-link {
   grid-template-rows: 1fr;
   margin-top: 0.4rem;
   opacity: 1;
+}
+
+/* ---------- Touch: tap toggles, the arrow follows ---------- */
+/* A tap can't both reveal the description and open the link, so it only
+   toggles, and this arrow carries the link. The slot is reserved whether or
+   not the row is open, so the label never re-wraps mid-animation. */
+.row-go {
+  display: none;
+}
+
+@media (hover: none) {
+  .row-head {
+    padding-right: 1.6rem;
+  }
+
+  .row-go {
+    position: absolute;
+    /* Centred on the first line of the label: row padding + half the leading. */
+    top: 1rem;
+    right: 0;
+    display: block;
+    width: 0.95rem;
+    height: 0.95rem;
+    color: var(--ink-3);
+    opacity: 0;
+    transform: translateY(-0.15rem);
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* A thumb-sized target without moving the glyph off its line. */
+  .row-go::after {
+    content: '';
+    position: absolute;
+    inset: -0.7rem -0.6rem -0.7rem -0.8rem;
+  }
+
+  .row-go svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .row.open .row-go {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
 }
 
 /* ---------- Hand-circled "New" mark ---------- */

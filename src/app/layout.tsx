@@ -22,7 +22,7 @@ const helveticaNowDisplay = localFont({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.prestonsch.com";
 
 const description =
-  "Preston Schlagheck — Head of Product at Mano Wellness, CTO at Garnet Fund, and a Finance and Business Analytics student at the University of South Carolina.";
+  "Preston Schlagheck — Head of Product at Mano Wellness, CTO at Garnet Fund, and a Finance and Business Analytics student at USC.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

@@ -34,7 +34,7 @@ const work: Row[] = [
   {
     year: '2026',
     label: 'Head of Product at Mano Wellness',
-    meta: 'Aug',
+    meta: 'Sep',
     href: LINKS.mano,
     isNew: true,
     desc: 'Building Manny, a private health coach trained on real coaching that reads your wearables, sleep, and nutrition to keep you on track.',
@@ -102,14 +102,14 @@ const education: Row[] = [
     label: 'President at Sigma Phi Epsilon, SC Alpha',
     meta: 'Nov 2025',
     href: LINKS.sigep,
-    desc: 'Budget, recruitment, and compliance for 240+ members, leading the campus in GPA and size.',
+    desc: 'Budget, recruitment, and compliance for 230+ members, leading the campus in GPA and size.',
   },
   {
     year: '',
     label: 'Alpha Fund Manager at Alpha Kappa Psi',
     meta: 'Jun 2025',
     href: LINKS.akpsi,
-    desc: 'Ran a $23,000 portfolio with 12 analysts, up 18% over 12 months.',
+    desc: 'Ran a $23,000 portfolio with 12 analysts, up 12% over six months.',
   },
 ];
 
@@ -141,6 +141,25 @@ function NewMark() {
   );
 }
 
+/* Touch has no hover, so a tap can't both open a row and follow its link. The
+   tap toggles the row; this arrow, revealed once it's open, is the link. */
+function GoMark() {
+  return (
+    <span className="row-go" aria-hidden="true">
+      <svg viewBox="0 0 16 16">
+        <path
+          d="M4.75 11.25 11.25 4.75M5.5 4.75h5.75v5.75"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
 function Timeline({
   title,
   rows,
@@ -160,21 +179,24 @@ function Timeline({
           const id = `${title}-${i}`;
           const isOpen = openId === id;
 
-          /* Without hover there is nowhere to show the description, so the
-             first tap opens the row and the second follows the link. */
+          /* Without hover there is nowhere to show the description, so taps
+             open and close the row and never navigate. GoMark carries the link. */
           const touch = () => !window.matchMedia('(hover: hover)').matches;
 
           const onClick = (e: React.MouseEvent) => {
             if (!touch()) return;
-            if (!isOpen) {
-              e.preventDefault();
-              setOpenId(id);
-            }
+            /* The arrow is the only way out of the row, so its taps fall
+               through to the anchor wrapping it. */
+            if ((e.target as Element).closest('.row-go')) return;
+            e.preventDefault();
+            setOpenId(isOpen ? null : id);
           };
 
-          /* Rows with nowhere to link just toggle, and only where hover can't. */
-          const onToggle = () => {
-            if (touch()) setOpenId(isOpen ? null : id);
+          /* Rows with nowhere to link just toggle, and only where hover can't.
+             Their descriptions carry their own links, which still navigate. */
+          const onToggle = (e: React.MouseEvent) => {
+            if (!touch() || (e.target as Element).closest('a')) return;
+            setOpenId(isOpen ? null : id);
           };
 
           const body = (
@@ -205,6 +227,7 @@ function Timeline({
                   onClick={onClick}
                 >
                   {body}
+                  <GoMark />
                 </a>
               ) : (
                 <span
@@ -246,8 +269,8 @@ export default function Home() {
 
       <div className="prose">
         <p>
-          Born in Hartford, CT, now based in Columbia, SC, where I study Finance &amp; Business Analytics at
-          the University of South Carolina.
+          Born in Hartford, CT, now based in Columbia, SC, where I study Finance &amp; Business Analytics
+          at USC.
         </p>
 
         <p>
@@ -258,8 +281,8 @@ export default function Home() {
         </p>
 
         <p>
-          This past summer I worked at <a href={LINKS.djh}>Direct Journeyline Holdings</a> developing an AI
-          strategy for forecasting, automations, and paid ad campaigns across their logistics portfolio.
+          I also work at <a href={LINKS.djh}>Direct Journeyline Holdings</a> developing an AI strategy for
+          forecasting, automations, and paid ad campaigns across their logistics portfolio.
         </p>
 
         <p>

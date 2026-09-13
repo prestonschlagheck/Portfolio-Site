@@ -56,7 +56,7 @@ export default async function Image() {
 
           <div style={{ display: 'flex', fontSize: 31, lineHeight: 1.45, marginBottom: 24 }}>
             Born in Hartford, CT, now based in Columbia, SC, where I study Finance &amp; Business
-            Analytics at the University of South Carolina.
+            Analytics at USC.
           </div>
 
           <div style={{ display: 'flex', fontSize: 31, lineHeight: 1.45, marginBottom: 24 }}>
