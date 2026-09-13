@@ -36,7 +36,6 @@ const work: Row[] = [
     label: 'Head of Product at Mano Wellness',
     meta: 'Sep',
     href: LINKS.mano,
-    isNew: true,
     desc: 'Building Manny, a private health coach trained on real coaching that reads your wearables, sleep, and nutrition to keep you on track.',
   },
   {
