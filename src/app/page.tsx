@@ -36,21 +36,21 @@ const work: Row[] = [
     label: 'Head of Product at Mano Wellness',
     meta: 'Sep',
     href: LINKS.mano,
-    desc: 'Building Manny, a private health coach trained on real coaching that reads your wearables, sleep, and nutrition to keep you on track.',
+    desc: 'Building Manny, a private health coach that reads your wearables, sleep, and nutrition. Hundreds of users and 4+ corporate clients since launch.',
   },
   {
     year: '2026',
     label: 'AI Strategy & Automations at Direct Journeyline Holdings',
     meta: 'May',
     href: LINKS.djh,
-    desc: 'Developed AI systems for forecasting models, agent tooling, and paid ad campaigns across a logistics portfolio.',
+    desc: 'Building forecasting models and automations across a logistics portfolio that save the team 10+ hours a week.',
   },
   {
     year: '2025',
     label: 'Co-Founder & Lead Engineer at Diffuse',
     meta: 'Dec',
     href: LINKS.diffuse,
-    desc: 'Scaling local journalism by making it affordable to turn audio, documents, and public records into publication-ready articles in minutes.',
+    desc: 'Built an AI journalism product that reached 25,000+ monthly readers and turned a profit in four months.',
   },
   {
     year: '2025',
@@ -94,7 +94,7 @@ const education: Row[] = [
     label: 'Chief Technology Officer at Garnet Fund',
     meta: 'Jul 2026',
     href: LINKS.garnet,
-    desc: 'Building the trading analytics platform for USC’s first hedge fund.',
+    desc: 'Built the portfolio platform for USC’s first student-run investment fund, with live Schwab data and risk monitoring for 30 members.',
   },
   {
     year: '',
@@ -252,7 +252,7 @@ export default function Home() {
       <header className="masthead">
         <div>
           <h1 className="name">Preston Schlagheck</h1>
-          <p className="updated">Updated Sep 13, 2026</p>
+          <p className="updated">Updated Oct 12, 2026</p>
         </div>
         <div className="avatar">
           <Image
@@ -275,13 +275,15 @@ export default function Home() {
         <p>
           I&rsquo;m Head of Product at <a href={LINKS.mano}>Mano Wellness</a>, where we built Manny, a
           private health coach that adapts to you. It reads your wearables, sleep, and nutrition to
-          automatically track your habits and hold you accountable. Available on{' '}
+          track your habits and hold you accountable. Since launching in September, Manny has grown to
+          hundreds of users with no paid marketing and is live with 4+ corporate clients. Available on{' '}
           <a href={LINKS.manoApp}>iPhone</a> and <a href={LINKS.manoWeb}>web</a>.
         </p>
 
         <p>
-          I also work at <a href={LINKS.djh}>Direct Journeyline Holdings</a> developing an AI strategy for
-          forecasting, automations, and paid ad campaigns across their logistics portfolio.
+          I also work at <a href={LINKS.djh}>Direct Journeyline Holdings</a>, where I build forecasting
+          models and automations across their logistics portfolio. My workflows save the team 10+ hours a
+          week.
         </p>
 
         <p>
@@ -289,6 +291,10 @@ export default function Home() {
           <a href={LINKS.cognodes}>CogNodes</a>, where we built different AI products for clients. Recently
           we finished <span className="faux-link">Lookr</span>, a fit-based feed that gives you live outfit
           feedback and matches you with people who dress like you and wear your sizes.
+        </p>
+
+        <p>
+          I&rsquo;m recruiting for Summer 2027 internships in operations, supply chain and finance.
         </p>
 
         <p>

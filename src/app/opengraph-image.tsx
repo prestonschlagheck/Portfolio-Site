@@ -49,7 +49,7 @@ export default async function Image() {
               <div style={{ fontSize: 46, fontWeight: 500, letterSpacing: '-0.01em' }}>
                 Preston Schlagheck
               </div>
-              <div style={{ fontSize: 28, color: INK_3, marginTop: 8 }}>Updated Sep 13, 2026</div>
+              <div style={{ fontSize: 28, color: INK_3, marginTop: 8 }}>Updated Oct 12, 2026</div>
             </div>
             <img src={avatar} alt="" width={96} height={96} style={{ borderRadius: 96 }} />
           </div>
