@@ -354,6 +354,82 @@ span.row-link {
   color: var(--ink-2);
 }
 
+/* ---------- Résumé picker ---------- */
+.resume {
+  position: relative;
+}
+
+/* Reads as the footer links beside it, underline and all. */
+.resume-trigger {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line);
+  transition: text-decoration-color 0.18s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* The wrapper's bottom padding bridges the gap to the label, so the cursor
+   can travel up into the list without the hover dropping. */
+.resume-menu {
+  position: absolute;
+  left: -0.75rem;
+  bottom: 100%;
+  z-index: 10;
+  padding-bottom: 0.5rem;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(0.3rem);
+  transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.3s;
+}
+
+.resume-menu ul {
+  padding: 0.5rem 0.75rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  box-shadow: 0 6px 20px -8px rgba(23, 24, 26, 0.18);
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+.resume-menu li + li {
+  margin-top: 0.15rem;
+}
+
+.resume.open .resume-menu,
+.resume:focus-within .resume-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.resume.open .resume-trigger {
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.16em;
+  text-underline-offset: 0.1em;
+}
+
+@media (hover: hover) {
+  .resume:hover .resume-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .resume:hover .resume-trigger {
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 0.16em;
+    text-underline-offset: 0.1em;
+  }
+}
+
 /* ---------- Mobile ---------- */
 @media (max-width: 640px) {
   :root {
@@ -381,6 +457,12 @@ span.row-link {
 
   .row-desc > span {
     padding-right: 0;
+  }
+
+  /* Résumé sits last in the footer, so open leftward to stay on screen. */
+  .resume-menu {
+    left: auto;
+    right: -0.75rem;
   }
 
   /* Taps shouldn't flash a highlight box over a whole row. */

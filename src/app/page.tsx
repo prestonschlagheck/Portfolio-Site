@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 
 const LINKS = {
@@ -18,8 +18,13 @@ const LINKS = {
   linkedin: 'https://www.linkedin.com/in/preston-schlagheck/',
   x: 'https://x.com/prestonschlag',
   email: 'mailto:prestonschlagheck@gmail.com',
-  resume: '/Preston-Schlagheck-Resume.pdf',
 };
+
+const RESUMES = [
+  { label: 'Finance & Consulting', href: '/Preston-Schlagheck-Resume-Finance-Consulting.pdf' },
+  { label: 'Supply Chain & Operations', href: '/Preston-Schlagheck-Resume-Supply-Chain-Operations.pdf' },
+  { label: 'Tech & Data', href: '/Preston-Schlagheck-Resume-Tech-Data.pdf' },
+];
 
 interface Row {
   year: string;
@@ -156,6 +161,52 @@ function GoMark() {
         />
       </svg>
     </span>
+  );
+}
+
+/* One résumé per track. Hover (or keyboard focus) lifts the three links above
+   the label; touch has no hover, so a tap toggles them instead. */
+function ResumeMenu() {
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: PointerEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  return (
+    <div ref={ref} className={open ? 'resume open' : 'resume'}>
+      <button
+        type="button"
+        className="resume-trigger"
+        aria-expanded={open}
+        aria-controls="resume-menu"
+        onClick={() => setOpen(!open)}
+      >
+        Résumé
+      </button>
+      <div id="resume-menu" className="resume-menu">
+        <ul>
+          {RESUMES.map((r) => (
+            <li key={r.href}>
+              <a href={r.href} target="_blank" rel="noopener noreferrer">
+                {r.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
   );
 }
 
@@ -311,7 +362,7 @@ export default function Home() {
         <a href={LINKS.email}>Email</a>
         <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href={LINKS.x} target="_blank" rel="noopener noreferrer">X</a>
-        <a href={LINKS.resume} target="_blank" rel="noopener noreferrer">Résumé</a>
+        <ResumeMenu />
       </footer>
     </main>
   );
