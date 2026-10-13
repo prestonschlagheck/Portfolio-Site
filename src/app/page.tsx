@@ -65,17 +65,17 @@ const work: Row[] = [
     // anchor can't nest inside another anchor.
     desc: (
       <>
-        AI strategy and production builds for clients, namely <a href={LINKS.mano}>Mano</a> and{' '}
+        AI strategy and production builds for 8 paying clients, including <a href={LINKS.mano}>Mano</a> and{' '}
         <span className="faux-link">Lookr</span>.
       </>
     ),
   },
   {
     year: '2025',
-    label: 'Generative & Agentic AI Intern at US HealthConnect',
+    label: 'Generative & Agentic AI Integrations Intern at US HealthConnect',
     meta: 'Sep',
     href: LINKS.ushc,
-    desc: 'Created agent workflows and dashboards to cut operational turnaround.',
+    desc: 'Built 6 automation workflows and 2 AI agents for finance, compliance, and operations teams, cutting turnaround time 35%.',
   },
   {
     year: '2025',
@@ -92,14 +92,14 @@ const education: Row[] = [
     label: 'B.S. in Business Administration at the University of South Carolina',
     meta: 'Exp May 2028',
     href: LINKS.moore,
-    desc: 'Finance & Business Analytics at the Darla Moore School, 3.79 GPA.',
+    desc: 'Finance & Business Analytics at the Darla Moore School, 3.72 GPA.',
   },
   {
     year: '',
     label: 'Chief Technology Officer at Garnet Fund',
     meta: 'Jul 2026',
     href: LINKS.garnet,
-    desc: 'Built the portfolio platform for USC’s first student-run investment fund, with live Schwab data and risk monitoring for 30 members.',
+    desc: 'Built the portfolio platform for USC’s first student-run investment fund, with live Schwab data and risk monitoring for 35+ members and $100K+ in assets.',
   },
   {
     year: '',
