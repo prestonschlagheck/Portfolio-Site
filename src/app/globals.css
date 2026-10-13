@@ -349,14 +349,16 @@ span.row-link {
   padding-top: 1.5rem;
   border-top: 1px solid var(--line);
   display: flex;
-  flex-wrap: wrap;
   gap: 1.25rem;
   color: var(--ink-2);
 }
 
 /* ---------- Résumé picker ---------- */
+/* The links live inside .resume, so the hover holds while the cursor moves
+   right across them. */
 .resume {
-  position: relative;
+  display: flex;
+  align-items: baseline;
 }
 
 /* Reads as the footer links beside it, underline and all. */
@@ -372,55 +374,55 @@ span.row-link {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* The wrapper's bottom padding bridges the gap to the label, so the cursor
-   can travel up into the list without the hover dropping. */
-.resume-menu {
-  position: absolute;
-  left: -0.75rem;
-  bottom: 100%;
-  z-index: 10;
-  padding-bottom: 0.5rem;
+/* Same 0fr → 1fr trick as the row descriptions, turned sideways: the column
+   grows to the links' real width while they slide in from the left. */
+.resume-links {
+  display: grid;
+  grid-template-columns: 0fr;
   opacity: 0;
-  visibility: hidden;
-  transform: translateY(0.3rem);
-  transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0s linear 0.3s;
+  transition: grid-template-columns 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
 }
 
-.resume-menu ul {
-  padding: 0.5rem 0.75rem;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 0.5rem;
-  box-shadow: 0 6px 20px -8px rgba(23, 24, 26, 0.18);
+.resume-links > div {
+  display: flex;
+  gap: 1.25rem;
+  overflow: hidden;
   white-space: nowrap;
-  color: var(--ink);
+  transform: translateX(-0.6rem);
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.resume-menu li + li {
-  margin-top: 0.15rem;
+/* The footer's own gap, as margin rather than padding so the closed column
+   really is zero wide. */
+.resume-links a:first-child {
+  margin-left: 1.25rem;
 }
 
-.resume.open .resume-menu,
-.resume:focus-within .resume-menu {
+.resume.pinned .resume-links,
+.resume:has(:focus-visible) .resume-links {
+  grid-template-columns: 1fr;
   opacity: 1;
-  visibility: visible;
-  transform: none;
-  transition-delay: 0s;
 }
 
-.resume.open .resume-trigger {
+.resume.pinned .resume-links > div,
+.resume:has(:focus-visible) .resume-links > div {
+  transform: none;
+}
+
+.resume.pinned .resume-trigger {
   text-decoration-color: var(--accent);
   text-decoration-thickness: 0.16em;
   text-underline-offset: 0.1em;
 }
 
 @media (hover: hover) {
-  .resume:hover .resume-menu {
+  .resume:hover .resume-links {
+    grid-template-columns: 1fr;
     opacity: 1;
-    visibility: visible;
+  }
+
+  .resume:hover .resume-links > div {
     transform: none;
-    transition-delay: 0s;
   }
 
   .resume:hover .resume-trigger {
@@ -459,10 +461,51 @@ span.row-link {
     padding-right: 0;
   }
 
-  /* Résumé sits last in the footer, so open leftward to stay on screen. */
-  .resume-menu {
-    left: auto;
-    right: -0.75rem;
+  /* No room to slide right, so the résumés drop onto their own line under the
+     footer links instead, unfolding downward. */
+  .footer {
+    flex-wrap: wrap;
+    row-gap: 0;
+  }
+
+  .resume {
+    display: contents;
+  }
+
+  .resume-links {
+    flex-basis: 100%;
+    grid-template-columns: none;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  }
+
+  .resume-links > div {
+    flex-direction: column;
+    gap: 0.35rem;
+    transform: translateY(-0.4rem);
+  }
+
+  .resume-links a:first-child {
+    margin-left: 0;
+    margin-top: 0.85rem;
+  }
+
+  .resume.pinned .resume-links,
+  .resume:has(:focus-visible) .resume-links {
+    grid-template-columns: none;
+    grid-template-rows: 1fr;
+  }
+
+  /* Guarded, or a phone's sticky hover would keep it open after unpinning. */
+  @media (hover: hover) {
+    .resume:hover .resume-links {
+      grid-template-columns: none;
+      grid-template-rows: 1fr;
+    }
+  }
+
+  .resume-links a {
+    align-self: flex-start;
   }
 
   /* Taps shouldn't flash a highlight box over a whole row. */

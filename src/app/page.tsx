@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 
 const LINKS = {
@@ -22,7 +22,7 @@ const LINKS = {
 
 const RESUMES = [
   { label: 'Finance & Consulting', href: '/Preston-Schlagheck-Resume-Finance-Consulting.pdf' },
-  { label: 'Supply Chain & Operations', href: '/Preston-Schlagheck-Resume-Supply-Chain-Operations.pdf' },
+  { label: 'Supply Chain', href: '/Preston-Schlagheck-Resume-Supply-Chain-Operations.pdf' },
   { label: 'Tech & Data', href: '/Preston-Schlagheck-Resume-Tech-Data.pdf' },
 ];
 
@@ -164,47 +164,31 @@ function GoMark() {
   );
 }
 
-/* One résumé per track. Hover (or keyboard focus) lifts the three links above
-   the label; touch has no hover, so a tap toggles them instead. */
+/* One résumé per track. Hovering the label slides the three out to its right,
+   and they stay open while the cursor travels across them. A click pins them
+   open until the label is clicked again; on touch that tap is the only way in. */
 function ResumeMenu() {
-  const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: PointerEvent) => {
-      if (!ref.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false);
-    document.addEventListener('pointerdown', close);
-    document.addEventListener('keydown', onKey);
-    return () => {
-      document.removeEventListener('pointerdown', close);
-      document.removeEventListener('keydown', onKey);
-    };
-  }, [open]);
+  const [pinned, setPinned] = useState(false);
 
   return (
-    <div ref={ref} className={open ? 'resume open' : 'resume'}>
+    <div className={pinned ? 'resume pinned' : 'resume'}>
       <button
         type="button"
         className="resume-trigger"
-        aria-expanded={open}
-        aria-controls="resume-menu"
-        onClick={() => setOpen(!open)}
+        aria-expanded={pinned}
+        aria-controls="resume-links"
+        onClick={() => setPinned(!pinned)}
       >
         Résumé
       </button>
-      <div id="resume-menu" className="resume-menu">
-        <ul>
+      <div id="resume-links" className="resume-links">
+        <div>
           {RESUMES.map((r) => (
-            <li key={r.href}>
-              <a href={r.href} target="_blank" rel="noopener noreferrer">
-                {r.label}
-              </a>
-            </li>
+            <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer">
+              {r.label}
+            </a>
           ))}
-        </ul>
+        </div>
       </div>
     </div>
   );
