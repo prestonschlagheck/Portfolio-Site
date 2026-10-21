@@ -17,6 +17,7 @@ const LINKS = {
   moore: 'https://www.sc.edu/study/colleges_schools/moore/',
   linkedin: 'https://www.linkedin.com/in/preston-schlagheck/',
   x: 'https://x.com/prestonschlag',
+  github: 'https://github.com/prestonschlagheck',
   email: 'mailto:prestonschlagheck@gmail.com',
 };
 
@@ -300,7 +301,7 @@ export default function Home() {
         </p>
 
         <p>
-          You can find me on <a href={LINKS.linkedin}>LinkedIn</a> and <a href={LINKS.x}>X</a>, or reach me
+          You can find me on <a href={LINKS.github}>GitHub</a>, <a href={LINKS.linkedin}>LinkedIn</a> and <a href={LINKS.x}>X</a>, or reach me
           at <a href={LINKS.email}>prestonschlagheck@gmail.com</a>.
         </p>
       </div>
@@ -311,6 +312,7 @@ export default function Home() {
 
       <footer className="footer">
         <a href={LINKS.email}>Email</a>
+        <a href={LINKS.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href={LINKS.x} target="_blank" rel="noopener noreferrer">X</a>
         <a href={RESUME} target="_blank" rel="noopener noreferrer">Résumé</a>
