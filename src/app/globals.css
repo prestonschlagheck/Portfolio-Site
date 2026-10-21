@@ -353,85 +353,6 @@ span.row-link {
   color: var(--ink-2);
 }
 
-/* ---------- Résumé picker ---------- */
-/* The links live inside .resume, so the hover holds while the cursor moves
-   right across them. */
-.resume {
-  display: flex;
-  align-items: baseline;
-}
-
-/* Reads as the footer links beside it, underline and all. */
-.resume-trigger {
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--line);
-  transition: text-decoration-color 0.18s ease;
-  -webkit-tap-highlight-color: transparent;
-}
-
-/* Same 0fr → 1fr trick as the row descriptions, turned sideways: the column
-   grows to the links' real width while they slide in from the left. */
-.resume-links {
-  display: grid;
-  grid-template-columns: 0fr;
-  opacity: 0;
-  transition: grid-template-columns 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-}
-
-.resume-links > div {
-  display: flex;
-  gap: 1.25rem;
-  overflow: hidden;
-  white-space: nowrap;
-  transform: translateX(-0.6rem);
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* The footer's own gap, as margin rather than padding so the closed column
-   really is zero wide. */
-.resume-links a:first-child {
-  margin-left: 1.25rem;
-}
-
-.resume.pinned .resume-links,
-.resume:has(:focus-visible) .resume-links {
-  grid-template-columns: 1fr;
-  opacity: 1;
-}
-
-.resume.pinned .resume-links > div,
-.resume:has(:focus-visible) .resume-links > div {
-  transform: none;
-}
-
-.resume.pinned .resume-trigger {
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 0.16em;
-  text-underline-offset: 0.1em;
-}
-
-@media (hover: hover) {
-  .resume:hover .resume-links {
-    grid-template-columns: 1fr;
-    opacity: 1;
-  }
-
-  .resume:hover .resume-links > div {
-    transform: none;
-  }
-
-  .resume:hover .resume-trigger {
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 0.16em;
-    text-underline-offset: 0.1em;
-  }
-}
-
 /* ---------- Mobile ---------- */
 @media (max-width: 640px) {
   :root {
@@ -459,53 +380,6 @@ span.row-link {
 
   .row-desc > span {
     padding-right: 0;
-  }
-
-  /* No room to slide right, so the résumés drop onto their own line under the
-     footer links instead, unfolding downward. */
-  .footer {
-    flex-wrap: wrap;
-    row-gap: 0;
-  }
-
-  .resume {
-    display: contents;
-  }
-
-  .resume-links {
-    flex-basis: 100%;
-    grid-template-columns: none;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
-  }
-
-  .resume-links > div {
-    flex-direction: column;
-    gap: 0.35rem;
-    transform: translateY(-0.4rem);
-  }
-
-  .resume-links a:first-child {
-    margin-left: 0;
-    margin-top: 0.85rem;
-  }
-
-  .resume.pinned .resume-links,
-  .resume:has(:focus-visible) .resume-links {
-    grid-template-columns: none;
-    grid-template-rows: 1fr;
-  }
-
-  /* Guarded, or a phone's sticky hover would keep it open after unpinning. */
-  @media (hover: hover) {
-    .resume:hover .resume-links {
-      grid-template-columns: none;
-      grid-template-rows: 1fr;
-    }
-  }
-
-  .resume-links a {
-    align-self: flex-start;
   }
 
   /* Taps shouldn't flash a highlight box over a whole row. */

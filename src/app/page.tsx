@@ -20,11 +20,8 @@ const LINKS = {
   email: 'mailto:prestonschlagheck@gmail.com',
 };
 
-const RESUMES = [
-  { label: 'Finance & Consulting', href: '/Preston-Schlagheck-Resume-Finance-Consulting.pdf' },
-  { label: 'Supply Chain', href: '/Preston-Schlagheck-Resume-Supply-Chain-Operations.pdf' },
-  { label: 'Tech & Data', href: '/Preston-Schlagheck-Resume-Tech-Data.pdf' },
-];
+/* Set to the uploaded PDF's path; until then the footer offers it by email. */
+const RESUME: string | null = null;
 
 interface Row {
   year: string;
@@ -48,14 +45,14 @@ const work: Row[] = [
     label: 'AI Strategy & Automations at Direct Journeyline Holdings',
     meta: 'May',
     href: LINKS.djh,
-    desc: 'Building forecasting models and automations across a logistics portfolio that save the team 10+ hours a week.',
+    desc: 'Automating month-end reconciliation, reporting, and forecasting across a 26-lot logistics portfolio, saving the team 10+ hours a week.',
   },
   {
     year: '2025',
     label: 'Co-Founder & Lead Engineer at Diffuse',
     meta: 'Dec',
     href: LINKS.diffuse,
-    desc: 'Built an AI journalism product that reached 25,000+ monthly readers and turned a profit in four months.',
+    desc: 'Built an AI newsroom that let one person run a county’s local news, reaching 26,000+ monthly pageviews across 3 sites and turning a profit in four months.',
   },
   {
     year: '2025',
@@ -96,10 +93,10 @@ const education: Row[] = [
   },
   {
     year: '',
-    label: 'Chief Technology Officer at Garnet Fund',
+    label: 'Chief Technology Officer & Executive Board at Garnet Fund',
     meta: 'Jul 2026',
     href: LINKS.garnet,
-    desc: 'Built the portfolio platform for USC’s first student-run investment fund, with live Schwab data and risk monitoring for 35+ members and $100K+ in assets.',
+    desc: 'Executive board member of the University of South Carolina’s first student-run fund, a $100K+ long/short portfolio. Built its risk platform for 35+ members.',
   },
   {
     year: '',
@@ -161,36 +158,6 @@ function GoMark() {
         />
       </svg>
     </span>
-  );
-}
-
-/* One résumé per track. Hovering the label slides the three out to its right,
-   and they stay open while the cursor travels across them. A click pins them
-   open until the label is clicked again; on touch that tap is the only way in. */
-function ResumeMenu() {
-  const [pinned, setPinned] = useState(false);
-
-  return (
-    <div className={pinned ? 'resume pinned' : 'resume'}>
-      <button
-        type="button"
-        className="resume-trigger"
-        aria-expanded={pinned}
-        aria-controls="resume-links"
-        onClick={() => setPinned(!pinned)}
-      >
-        Résumé
-      </button>
-      <div id="resume-links" className="resume-links">
-        <div>
-          {RESUMES.map((r) => (
-            <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer">
-              {r.label}
-            </a>
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -287,7 +254,7 @@ export default function Home() {
       <header className="masthead">
         <div>
           <h1 className="name">Preston Schlagheck</h1>
-          <p className="updated">Updated Oct 12, 2026</p>
+          <p className="updated">Updated Oct 20, 2026</p>
         </div>
         <div className="avatar">
           <Image
@@ -304,7 +271,7 @@ export default function Home() {
       <div className="prose">
         <p>
           Born in Hartford, CT, now based in Columbia, SC, where I study Finance &amp; Business Analytics
-          at USC.
+          at the University of South Carolina.
         </p>
 
         <p>
@@ -316,9 +283,9 @@ export default function Home() {
         </p>
 
         <p>
-          I also work at <a href={LINKS.djh}>Direct Journeyline Holdings</a>, where I build forecasting
-          models and automations across their logistics portfolio. My workflows save the team 10+ hours a
-          week.
+          I also work at <a href={LINKS.djh}>Direct Journeyline Holdings</a>, where I automate month-end
+          reconciliation, reporting, and forecasting across a 26-lot logistics portfolio. My tools save the
+          team 10+ hours a week.
         </p>
 
         <p>
@@ -329,7 +296,8 @@ export default function Home() {
         </p>
 
         <p>
-          I&rsquo;m recruiting for Summer 2027 internships in operations, supply chain and finance.
+          I&rsquo;m recruiting for Summer 2027 internships in finance, operations, and supply chain, especially
+          roles where finance, data, and AI meet.
         </p>
 
         <p>
@@ -346,7 +314,11 @@ export default function Home() {
         <a href={LINKS.email}>Email</a>
         <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href={LINKS.x} target="_blank" rel="noopener noreferrer">X</a>
-        <ResumeMenu />
+        {RESUME ? (
+          <a href={RESUME} target="_blank" rel="noopener noreferrer">Résumé</a>
+        ) : (
+          <a href={LINKS.email}>Résumé available on request</a>
+        )}
       </footer>
     </main>
   );
