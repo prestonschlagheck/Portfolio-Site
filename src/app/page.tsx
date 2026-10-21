@@ -44,7 +44,7 @@ const work: Row[] = [
     label: 'AI Strategy & Automations at Direct Journeyline Holdings',
     meta: 'May',
     href: LINKS.djh,
-    desc: 'Automating month-end reconciliation, reporting, and forecasting across a 26-lot logistics portfolio, saving the team 10+ hours a week.',
+    desc: 'Automating month-end reconciliation, reporting, and forecasting across a multi-company truck parking and logistics portfolio, saving the team 10+ hours a week.',
   },
   {
     year: '2025',
@@ -283,7 +283,7 @@ export default function Home() {
 
         <p>
           I also work at <a href={LINKS.djh}>Direct Journeyline Holdings</a>, where I automate month-end
-          reconciliation, reporting, and forecasting across a 26-lot logistics portfolio. My tools save the
+          reconciliation, reporting, and forecasting across a multi-company truck parking and logistics portfolio. My tools save the
           team 10+ hours a week.
         </p>
 
