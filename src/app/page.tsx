@@ -20,11 +20,7 @@ const LINKS = {
   email: 'mailto:prestonschlagheck@gmail.com',
 };
 
-const RESUMES = [
-  { label: 'Finance & Consulting', href: '/Preston-Schlagheck-Resume-Finance-Consulting.pdf' },
-  { label: 'Supply Chain', href: '/Preston-Schlagheck-Resume-Supply-Chain-Operations.pdf' },
-  { label: 'Tech & Data', href: '/Preston-Schlagheck-Resume-Tech-Data.pdf' },
-];
+const RESUME = '/Preston-Schlagheck-Resume.pdf';
 
 interface Row {
   year: string;
@@ -161,36 +157,6 @@ function GoMark() {
         />
       </svg>
     </span>
-  );
-}
-
-/* One résumé per track. Hovering the label slides the three out to its right,
-   and they stay open while the cursor travels across them. A click pins them
-   open until the label is clicked again; on touch that tap is the only way in. */
-function ResumeMenu() {
-  const [pinned, setPinned] = useState(false);
-
-  return (
-    <div className={pinned ? 'resume pinned' : 'resume'}>
-      <button
-        type="button"
-        className="resume-trigger"
-        aria-expanded={pinned}
-        aria-controls="resume-links"
-        onClick={() => setPinned(!pinned)}
-      >
-        Résumé
-      </button>
-      <div id="resume-links" className="resume-links">
-        <div>
-          {RESUMES.map((r) => (
-            <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer">
-              {r.label}
-            </a>
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -347,7 +313,7 @@ export default function Home() {
         <a href={LINKS.email}>Email</a>
         <a href={LINKS.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href={LINKS.x} target="_blank" rel="noopener noreferrer">X</a>
-        <ResumeMenu />
+        <a href={RESUME} target="_blank" rel="noopener noreferrer">Résumé</a>
       </footer>
     </main>
   );
