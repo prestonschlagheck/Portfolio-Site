@@ -96,6 +96,12 @@ body {
   bottom: calc(var(--sub-fs) * 0.381 - var(--sink));
   height: calc((100% - var(--name-fs) * 0.233 - var(--sub-fs) * 0.381 + var(--lift) + var(--sink)) / 0.93);
   aspect-ratio: 1;
+  /* Touch: no grey tap flash, long-press callout or text selection. Scrolling
+     (touch-action) is deliberately left alone. */
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .portrait {

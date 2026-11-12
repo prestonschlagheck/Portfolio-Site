@@ -11,7 +11,8 @@ import DOTS from './portrait-dots.json';
    ink sits in its centre pixel first and spills into the rest only for darker
    tones, capped so no cell fills completely.
 
-   Hovering crossfades into a 100x100 grid of round dots
+   Hovering (or touching: a tap scatters and returns, a hold keeps it
+   scattered and follows the finger) crossfades into a 100x100 grid of round dots
    (scripts/portrait-dots.mjs) that fly outward from the cursor along a slight
    arc, shrinking and fading until the portrait is gone. Leaving reverses it.
    The canvas is padded on every side so scattered dots have room to travel. */
@@ -121,6 +122,13 @@ export default function PixelPortrait({ alt }: { alt: string }) {
     let raf = 0;
     let last = 0;
     let still: HTMLCanvasElement | null = null;
+    // Touch: a tap scatters and comes straight back ("bounce"); a hold keeps
+    // it scattered until the finger lifts. Scrolls are left to the browser,
+    // which cancels the pointer when it starts panning.
+    let touchId: number | null = null;
+    let touchStart = 0;
+    let bounce = false;
+    const TAP_MS = 300;
     let toneFailed = false;
     const tone = new Image();
 
@@ -179,6 +187,10 @@ export default function PixelPortrait({ alt }: { alt: string }) {
       origin.y += (pointer.y - origin.y) * follow;
       const step = dt / DURATION;
       progress = goal > progress ? Math.min(goal, progress + step) : Math.max(goal, progress - step);
+      if (bounce && progress >= 1) {
+        bounce = false;
+        goal = 0;
+      }
       draw();
       raf = progress !== goal ? requestAnimationFrame(tick) : 0;
     };
@@ -223,9 +235,23 @@ export default function PixelPortrait({ alt }: { alt: string }) {
       };
     };
 
+    const kick = () => {
+      if (!raf && progress !== goal) {
+        last = 0;
+        raf = requestAnimationFrame(tick);
+      }
+    };
+
     const onMove = (e: PointerEvent) => {
-      if (e.pointerType !== 'mouse') return;
       const p = toPortrait(e);
+      if (e.pointerType !== 'mouse') {
+        // Finger dragging while held: the scatter follows it.
+        if (e.pointerId !== touchId) return;
+        pointer.x = p.x;
+        pointer.y = p.y;
+        kick();
+        return;
+      }
       pointer.x = p.x;
       pointer.y = p.y;
       if (goal === 0) {
@@ -239,6 +265,38 @@ export default function PixelPortrait({ alt }: { alt: string }) {
     const onLeave = (e: PointerEvent) => {
       if (e.pointerType === 'mouse') setGoal(0);
     };
+
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === 'mouse' || touchId !== null) return;
+      touchId = e.pointerId;
+      touchStart = performance.now();
+      bounce = false;
+      const p = toPortrait(e);
+      pointer.x = p.x;
+      pointer.y = p.y;
+      if (progress === 0) Object.assign(origin, p);
+      setGoal(1);
+    };
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerId !== touchId) return;
+      touchId = null;
+      if (performance.now() - touchStart < TAP_MS && progress < 1) {
+        // A tap: finish scattering, then come back together.
+        bounce = true;
+        kick();
+      } else {
+        setGoal(0);
+      }
+    };
+    // The browser took the gesture (a scroll): just reassemble.
+    const onCancel = (e: PointerEvent) => {
+      if (e.pointerId !== touchId) return;
+      touchId = null;
+      bounce = false;
+      setGoal(0);
+    };
+    // No long-press callout or selection menu over the portrait.
+    const onContext = (e: Event) => e.preventDefault();
 
     tone.onload = resize;
     tone.onerror = () => {
@@ -255,6 +313,10 @@ export default function PixelPortrait({ alt }: { alt: string }) {
     const zone = canvas.parentElement!;
     zone.addEventListener('pointermove', onMove);
     zone.addEventListener('pointerleave', onLeave);
+    zone.addEventListener('pointerdown', onDown);
+    zone.addEventListener('pointerup', onUp);
+    zone.addEventListener('pointercancel', onCancel);
+    zone.addEventListener('contextmenu', onContext);
     return () => {
       ro.disconnect();
       cancelAnimationFrame(raf);
@@ -262,6 +324,10 @@ export default function PixelPortrait({ alt }: { alt: string }) {
       tone.onerror = null;
       zone.removeEventListener('pointermove', onMove);
       zone.removeEventListener('pointerleave', onLeave);
+      zone.removeEventListener('pointerdown', onDown);
+      zone.removeEventListener('pointerup', onUp);
+      zone.removeEventListener('pointercancel', onCancel);
+      zone.removeEventListener('contextmenu', onContext);
     };
   }, []);
 
