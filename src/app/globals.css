@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Warm paper, near-black ink, volt accent.
+   Warm paper, near-black ink, soft grey accent.
    One column, hairline rows, no ornament.
    ============================================================ */
 
@@ -12,7 +12,7 @@
   --ink-3: #8b8d86;
   --line: rgba(23, 24, 26, 0.14);
 
-  --accent: #c8f135;
+  --accent: #d6d5cb;
 
   --measure: 40rem;
   --gutter: 5.25rem;
@@ -21,7 +21,7 @@
 @theme inline {
   --color-background: var(--paper);
   --color-foreground: var(--ink);
-  --font-sans: var(--font-helvetica-now-display);
+  --font-sans: var(--font-jakarta);
 }
 
 html {
@@ -30,9 +30,10 @@ html {
 }
 
 body {
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--font-helvetica-now-display), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   font-size: 15.5px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -51,43 +52,67 @@ body {
   padding: 6rem 1.5rem 4rem;
 }
 
-/* ---------- Header ---------- */
-.masthead {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1.5rem;
-  margin-bottom: 2.25rem;
+/* ---------- Intro: name, subtitle, portrait ---------- */
+/* Name and subtitle on the left; the portrait on the right spans exactly from
+   just above the cap-top of the name to the baseline of the subtitle's last
+   line, however the subtitle wraps.
+
+   Measured Plus Jakarta Sans metrics: the cap-top sits 0.233em below the top of
+   the name's line box (line-height 1.15), and the baseline sits 0.381em above
+   the bottom of the subtitle's line box (line-height 1.6). The portrait's dots
+   occupy 7%-100% of its square, hence the / 0.93. */
+.intro {
+  --name-fs: 2.25rem;
+  --sub-fs: 15.5px;
+  /* On desktop the portrait overhangs the text block a little at both ends so
+     it reads bigger; phones keep it tight. */
+  --lift: 12px; /* how far the hair rises above the cap line */
+  --sink: 12px; /* how far the faded suit reaches below the baseline */
+  --portrait-w: 5.6rem; /* reserved width; matches the computed height */
+  position: relative;
+  padding-right: calc(var(--portrait-w) + 1.25rem);
+  margin-bottom: 2rem;
 }
 
 .name {
+  font-size: var(--name-fs);
   font-weight: 500;
-  letter-spacing: -0.01em;
+  line-height: 1.15;
+  letter-spacing: -0.033em;
+  margin-bottom: 0.4rem;
 }
 
-.updated {
-  color: var(--ink-3);
+.subtitle {
+  font-size: var(--sub-fs);
+  line-height: 1.6;
+  color: var(--ink-2);
 }
 
-/* Sized and offset so the circle spans exactly cap-top of "Preston" to the
-   baseline of "Updated": height = line-height + cap-height, pushed down by the
-   half-leading plus the gap between the ascender and the cap. */
-.avatar {
-  flex: none;
-  width: 2.312em;
-  height: 2.312em;
-  margin-top: 0.443em;
-  border-radius: 50%;
-  overflow: hidden;
+/* The wrap is the visible portrait; the canvas overflows it by 30% on every
+   side so scattered dots can fly past its edges. */
+.portrait-wrap {
+  position: absolute;
+  right: 0;
+  bottom: calc(var(--sub-fs) * 0.381 - var(--sink));
+  height: calc((100% - var(--name-fs) * 0.233 - var(--sub-fs) * 0.381 + var(--lift) + var(--sink)) / 0.93);
+  aspect-ratio: 1;
 }
 
-.avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.portrait {
+  position: absolute;
+  left: -30%;
+  top: -30%;
+  width: 160%;
+  height: 160%;
+  pointer-events: none;
 }
 
 /* ---------- Prose ---------- */
+/* Company names never break across lines. */
+.nowrap {
+  white-space: nowrap;
+}
+
 .prose p {
   margin-bottom: 1.05rem;
   text-wrap: pretty;
@@ -114,7 +139,7 @@ a {
   text-decoration-color: var(--line);
 }
 
-/* Thick enough that the volt reads as a marker stroke rather than a hairline. */
+/* Thick enough that the grey reads as a marker stroke rather than a hairline. */
 a:hover {
   text-decoration-color: var(--accent);
   text-decoration-thickness: 0.16em;
@@ -353,6 +378,111 @@ span.row-link {
   color: var(--ink-2);
 }
 
+/* ---------- GitHub contributions ---------- */
+.contrib-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.contrib-head .section-title {
+  margin-bottom: 0;
+  border: 0;
+}
+
+.contrib-total {
+  color: var(--ink-3);
+  font-size: 0.86em;
+}
+
+/* One cell size and one gap for everything: grid, weekday labels, month
+   labels and legend. The cell is whatever fills the section's width. */
+.contrib-section {
+  container-type: inline-size;
+  --gap: 3px;
+  --labels: 1.9rem;
+  --cell: calc((100cqw - var(--labels) - (var(--weeks) - 1) * var(--gap)) / var(--weeks));
+}
+
+.contrib {
+  display: grid;
+  grid-template-columns: var(--labels) auto;
+}
+
+.contrib-months,
+.contrib-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--weeks), var(--cell));
+  column-gap: var(--gap);
+}
+
+.contrib-months {
+  grid-column: 2;
+  color: var(--ink-3);
+  font-size: 0.75em;
+  margin-bottom: 0.35rem;
+  height: 1.2em;
+}
+
+.contrib-months span {
+  grid-row: 1;
+  white-space: nowrap;
+}
+
+.contrib-weekdays {
+  grid-column: 1;
+  grid-row: 2;
+  display: grid;
+  grid-template-rows: repeat(7, var(--cell));
+  row-gap: var(--gap);
+  color: var(--ink-3);
+  font-size: 0.7em;
+  line-height: 1;
+}
+
+.contrib-weekdays span {
+  display: flex;
+  align-items: center;
+}
+
+.contrib-grid {
+  grid-column: 2;
+  grid-row: 2;
+  grid-template-rows: repeat(7, var(--cell));
+  row-gap: var(--gap);
+  grid-auto-flow: column;
+}
+
+/* Rounded squares in the portrait's ink, darkening with intensity. */
+.contrib-day {
+  display: block;
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: 2px;
+  background: #252521;
+  opacity: 0.08;
+}
+
+.contrib-day.l1 { opacity: 0.25; }
+.contrib-day.l2 { opacity: 0.45; }
+.contrib-day.l3 { opacity: 0.68; }
+.contrib-day.l4 { opacity: 0.9; }
+
+.contrib-legend {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--gap);
+  margin-top: 0.75rem;
+  color: var(--ink-3);
+  font-size: 0.75em;
+}
+
+.contrib-legend .contrib-day:first-of-type { margin-left: 0.4rem; }
+.contrib-legend .contrib-day:last-of-type { margin-right: 0.4rem; }
+
 /* ---------- Mobile ---------- */
 @media (max-width: 640px) {
   :root {
@@ -365,6 +495,24 @@ span.row-link {
 
   .page {
     padding: 3.5rem 1.25rem 3rem;
+  }
+
+  .intro {
+    /* As big as fits on one line beside the portrait. */
+    --name-fs: min(1.85rem, 6.6vw);
+    --sub-fs: 15px;
+    --lift: 3px;
+    --sink: 3px;
+    --portrait-w: 5.1rem;
+  }
+
+  .contrib-section {
+    --gap: 2px;
+  }
+
+  .contrib-head {
+    flex-direction: column;
+    gap: 0.1rem;
   }
 
   /* Stack the date under the title so long titles get the full column. */

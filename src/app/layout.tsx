@@ -1,21 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import localFont from "next/font/local";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const helveticaNowDisplay = localFont({
-  src: [
-    {
-      path: "./fonts/helvetica-now-display/HelveticaNowDisplay-Regular.woff2",
-      weight: "400",
-      style: "normal",
-    },
-    {
-      path: "./fonts/helvetica-now-display/HelveticaNowDisplay-Medium.woff2",
-      weight: "500",
-      style: "normal",
-    },
-  ],
-  variable: "--font-helvetica-now-display",
+const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -58,7 +48,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${helveticaNowDisplay.variable} antialiased`}>{children}</body>
+      <body className={`${jakarta.variable} antialiased`}>{children}</body>
     </html>
   );
 }
