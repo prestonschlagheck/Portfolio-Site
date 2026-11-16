@@ -25,6 +25,9 @@
 }
 
 html {
+  /* The portrait's canvas reaches past the right edge on phones; mobile Safari
+     only stops sideways scrolling when html clips too, not body alone. */
+  overflow-x: clip;
   background: var(--paper);
   -webkit-text-size-adjust: 100%;
 }
