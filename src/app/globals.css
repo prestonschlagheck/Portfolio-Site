@@ -432,8 +432,7 @@ span.row-link {
 .contrib-months span {
   grid-row: 1;
   grid-column-start: var(--col);
-  /* Each label is centred on its week's column, overhanging both sides. */
-  justify-self: center;
+  /* Each label starts on the left edge of its week's column. */
   white-space: nowrap;
 }
 

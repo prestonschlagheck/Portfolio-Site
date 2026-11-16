@@ -5,12 +5,12 @@ import { USER, loadContributions } from './github';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-// How far each label's ink sits right of its text box's centre, in em,
-// measured in Plus Jakarta Sans. Shifting back by this centres the letters
-// themselves, not the box, over the week's column.
-const INK_OFFSET: Record<string, number> = {
-  Jan: -0.005, Feb: 0.017, Mar: 0.039, Apr: 0, May: 0.039, Jun: -0.005,
-  Jul: -0.011, Aug: -0.033, Sep: 0, Oct: 0.006, Nov: 0.039, Dec: 0.017,
+// How far each label's first letter starts right of its text box, in em,
+// measured in Plus Jakarta Sans. Shifting back by this puts the ink itself,
+// not the box, on the left edge of the week's column.
+const INK_LEFT: Record<string, number> = {
+  Jan: 0.055, Feb: 0.088, Mar: 0.088, Apr: 0.011, May: 0.088, Jun: 0.055,
+  Jul: 0.055, Aug: 0.011, Sep: 0.055, Oct: 0.066, Nov: 0.088, Dec: 0.088,
 };
 
 export default async function Contributions() {
@@ -53,7 +53,7 @@ export default async function Contributions() {
                 {
                   '--col': m.col + 1,
                   '--phone-col': m.col - phoneStart + 1,
-                  translate: `${-INK_OFFSET[m.name]}em 0`,
+                  translate: `${-INK_LEFT[m.name]}em 0`,
                 } as React.CSSProperties
               }
             >
