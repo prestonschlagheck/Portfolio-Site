@@ -12,6 +12,9 @@ export default async function Contributions() {
   const { total, days } = data;
   const firstWeekday = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
   const weeks = Math.ceil((days.length + firstWeekday) / 7);
+  // Phones show only the most recent weeks so the squares stay readable.
+  const PHONE_WEEKS = 26;
+  const phoneStart = weeks - PHONE_WEEKS;
 
   // A month label sits over the first week whose Sunday falls in that month.
   const monthCols: { col: number; name: string }[] = [];
@@ -24,7 +27,7 @@ export default async function Contributions() {
   });
 
   return (
-    <section className="section contrib-section" style={{ '--weeks': weeks } as React.CSSProperties}>
+    <section className="section contrib-section" style={{ '--weeks': weeks, '--phone-weeks': PHONE_WEEKS } as React.CSSProperties}>
       <div className="contrib-head">
         <a className="section-title" href={`https://github.com/${USER}`} target="_blank" rel="noopener noreferrer">
           GitHub
@@ -35,21 +38,20 @@ export default async function Contributions() {
       <div className="contrib">
         <div className="contrib-months" aria-hidden="true">
           {monthCols.map((m) => (
-            <span key={m.col} style={{ gridColumnStart: m.col + 1 }}>
+            <span
+              key={m.col}
+              className={m.col < phoneStart ? 'contrib-early' : undefined}
+              style={{ '--col': m.col + 1, '--phone-col': m.col - phoneStart + 1 } as React.CSSProperties}
+            >
               {m.name}
             </span>
-          ))}
-        </div>
-        <div className="contrib-weekdays" aria-hidden="true">
-          {['', 'Mon', '', 'Wed', '', 'Fri', ''].map((d, i) => (
-            <span key={i}>{d}</span>
           ))}
         </div>
         <div className="contrib-grid" role="img" aria-label={`${total} GitHub contributions in the last year`}>
           {days.map((d, i) => (
             <span
               key={d.date}
-              className={`contrib-day l${d.level}`}
+              className={`contrib-day l${d.level}${Math.floor((i + firstWeekday) / 7) < phoneStart ? ' contrib-early' : ''}`}
               title={d.label}
               style={i === 0 ? { gridRowStart: firstWeekday + 1 } : undefined}
             />
