@@ -432,6 +432,8 @@ span.row-link {
 .contrib-months span {
   grid-row: 1;
   grid-column-start: var(--col);
+  /* Each label is centred on its week's column, overhanging both sides. */
+  justify-self: center;
   white-space: nowrap;
 }
 
@@ -459,16 +461,21 @@ span.row-link {
 .contrib-legend {
   display: flex;
   justify-content: flex-end;
-  /* Squares sit on the text baseline, about as tall as the capitals. */
-  align-items: baseline;
+  align-items: center;
   gap: var(--gap);
   margin-top: 0.75rem;
   color: var(--ink-3);
   font-size: 0.75em;
 }
 
-.contrib-legend .contrib-day:first-of-type { margin-left: 0.4rem; }
-.contrib-legend .contrib-day:last-of-type { margin-right: 0.4rem; }
+.contrib-legend-label {
+  line-height: 1;
+  /* Centre the letters (baseline to cap height), not the font's line box. */
+  translate: 0 -0.04em;
+}
+
+.contrib-legend-label:first-child { margin-right: 0.4rem; }
+.contrib-legend-label:last-child { margin-left: 0.4rem; }
 
 /* ---------- Mobile ---------- */
 @media (max-width: 640px) {
@@ -493,7 +500,7 @@ span.row-link {
     --portrait-w: 5.1rem;
   }
 
-  /* Only the last six months, so the squares are about twice the size. The
+  /* Only the last nine months, so the squares are bigger than with the full year. The
      cut falls on a week boundary, so the first shown day is a Sunday. */
   .contrib-section {
     --gap: 2px;

@@ -5,6 +5,14 @@ import { USER, loadContributions } from './github';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
+// How far each label's ink sits right of its text box's centre, in em,
+// measured in Plus Jakarta Sans. Shifting back by this centres the letters
+// themselves, not the box, over the week's column.
+const INK_OFFSET: Record<string, number> = {
+  Jan: -0.005, Feb: 0.017, Mar: 0.039, Apr: 0, May: 0.039, Jun: -0.005,
+  Jul: -0.011, Aug: -0.033, Sep: 0, Oct: 0.006, Nov: 0.039, Dec: 0.017,
+};
+
 export default async function Contributions() {
   const data = await loadContributions();
   if (!data) return null;
@@ -13,7 +21,7 @@ export default async function Contributions() {
   const firstWeekday = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
   const weeks = Math.ceil((days.length + firstWeekday) / 7);
   // Phones show only the most recent weeks so the squares stay readable.
-  const PHONE_WEEKS = 26;
+  const PHONE_WEEKS = 39;
   const phoneStart = weeks - PHONE_WEEKS;
 
   // A month label sits over the first week whose Sunday falls in that month.
@@ -41,7 +49,13 @@ export default async function Contributions() {
             <span
               key={m.col}
               className={m.col < phoneStart ? 'contrib-early' : undefined}
-              style={{ '--col': m.col + 1, '--phone-col': m.col - phoneStart + 1 } as React.CSSProperties}
+              style={
+                {
+                  '--col': m.col + 1,
+                  '--phone-col': m.col - phoneStart + 1,
+                  translate: `${-INK_OFFSET[m.name]}em 0`,
+                } as React.CSSProperties
+              }
             >
               {m.name}
             </span>
@@ -60,11 +74,11 @@ export default async function Contributions() {
       </div>
 
       <div className="contrib-legend" aria-hidden="true">
-        Less
+        <span className="contrib-legend-label">Less</span>
         {[0, 1, 2, 3, 4].map((l) => (
           <span key={l} className={`contrib-day l${l}`} />
         ))}
-        More
+        <span className="contrib-legend-label">More</span>
       </div>
     </section>
   );
