@@ -1,13 +1,16 @@
 import { ImageResponse } from 'next/og';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { loadContributions } from './github';
+import { loadContributions } from '../github';
 
-export const alt = 'Preston Schlagheck, Finance + Business Analytics at the University of South Carolina';
-export const size = { width: 1200, height: 630 };
-export const contentType = 'image/png';
-// Re-rendered hourly so the calendar and total stay current.
-export const revalidate = 3600;
+/* The share card. A plain route rather than opengraph-image.tsx because Next
+   serves that file with a one-year immutable cache and a URL that only changes
+   on deploy, so the card froze at the last build. layout.tsx links here with
+   the current total in the query, so each new total is a new URL that social
+   sites fetch fresh; the CDN keeps a copy for an hour. */
+export const dynamic = 'force-dynamic';
+
+const size = { width: 1200, height: 630 };
 
 const PAPER = '#f2f1ea';
 const INK = '#17181a';
@@ -28,7 +31,7 @@ const NAME = 104;
 const CAP_INSET = Math.round(NAME * 0.16); // space above the caps inside the line box
 
 /* Name, title, then the GitHub contributions calendar. */
-export default async function Image() {
+export async function GET() {
   const dir = join(process.cwd(), 'src/app');
   const [regular, medium, data] = await Promise.all([
     readFile(join(dir, 'og-fonts/PlusJakartaSans-400.ttf')),
@@ -121,6 +124,7 @@ export default async function Image() {
     ),
     {
       ...size,
+      headers: { 'Cache-Control': 'public, max-age=0, s-maxage=3600, stale-while-revalidate=86400' },
       fonts: [
         { name: 'Plus Jakarta Sans', data: regular, weight: 400, style: 'normal' },
         { name: 'Plus Jakarta Sans', data: medium, weight: 500, style: 'normal' },

@@ -2,7 +2,7 @@
 
 My personal site: a one-page résumé with work, education and projects, at [prestonsch.com](https://www.prestonsch.com).
 
-Each row in the timeline opens on hover to show a short description. Touch screens have no hover, so a tap opens the row and an arrow inside it follows the link. The Open Graph image is drawn at build time in `opengraph-image.tsx` with the same type as the page.
+Each row in the timeline opens on hover to show a short description. Touch screens have no hover, so a tap opens the row and an arrow inside it follows the link. The Open Graph image is drawn in `src/app/og/route.tsx` with the same type as the page, and refreshes hourly with the GitHub total.
 
 Stack: Next.js 15 (App Router), React 19, Tailwind CSS 4, TypeScript. Deployed on Vercel.
 

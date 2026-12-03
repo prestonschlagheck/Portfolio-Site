@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { loadContributions } from "./github";
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -14,7 +15,17 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.prestonsch.com"
 const description =
   "Preston Schlagheck is Head of Product at Mano Wellness, CTO at Garnet Fund, and a Finance and Business Analytics student at USC.";
 
-export const metadata: Metadata = {
+export async function generateMetadata(): Promise<Metadata> {
+  // The total in the query gives the card a new URL whenever it changes, so
+  // link previews pick up the latest calendar instead of a cached one.
+  const data = await loadContributions();
+  const image = {
+    url: `/og?c=${data?.total.replace(/,/g, "") ?? "0"}`,
+    width: 1200,
+    height: 630,
+    alt: "Preston Schlagheck, Finance + Business Analytics at the University of South Carolina",
+  };
+  return {
   metadataBase: new URL(siteUrl),
   title: "Preston Schlagheck",
   description,
@@ -26,14 +37,16 @@ export const metadata: Metadata = {
     type: "website",
     url: siteUrl,
     siteName: "Preston Schlagheck",
-    // Card image comes from app/opengraph-image.tsx; setting it here would override that.
+    images: [image],
   },
   twitter: {
     card: "summary_large_image",
     title: "Preston Schlagheck",
     description,
+    images: [image],
   },
-};
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",
