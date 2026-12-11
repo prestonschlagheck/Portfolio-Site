@@ -1,12 +1,13 @@
 'use client';
 
+import Image from 'next/image';
 import { useState } from 'react';
-import PixelPortrait from './pixel-portrait';
 
 const LINKS = {
   usc: 'https://sc.edu/',
   manoApp: 'https://apps.apple.com/us/app/mano-wellness/id6783495822',
   manoWeb: 'https://manowellness.app/',
+  lookr: 'https://apps.apple.com/us/app/lookr/id6778651805',
   garnet: 'https://www.garnetfund.org/',
   djh: 'https://www.directjh.com/',
   diffuse: 'https://www.diffuse.press/',
@@ -38,21 +39,21 @@ const work: Row[] = [
     label: 'Head of Product at Mano Wellness',
     meta: 'Sep',
     href: LINKS.manoApp,
-    desc: 'Building Manny, a private health coach that reads your wearables, sleep, and nutrition. Hundreds of users and 4+ corporate clients since launch.',
+    desc: 'Leading product on Manny, an AI health coach for wearables, sleep, and nutrition. Hundreds of users and 4+ corporate clients.',
   },
   {
     year: '2026',
     label: 'AI Strategy & Automations at Direct Journeyline Holdings',
     meta: 'May',
     href: LINKS.djh,
-    desc: 'Automating month-end reconciliation, reporting, and forecasting across a multi-company truck parking and logistics portfolio, saving the team 10+ hours a week.',
+    desc: 'Automating month-end close, reporting, and forecasting for a truck parking and logistics group, saving 10+ hours a week.',
   },
   {
     year: '2025',
     label: 'Co-Founder & Lead Engineer at Diffuse',
     meta: 'Dec',
     href: LINKS.diffuse,
-    desc: 'Built an AI newsroom that let one person run a county’s local news, reaching 26,000+ monthly pageviews across 3 sites and turning a profit in four months.',
+    desc: 'Built an AI newsroom that one editor runs, reaching 26,000+ monthly pageviews across 3 sites. Profitable in four months.',
   },
   {
     year: '2025',
@@ -63,7 +64,7 @@ const work: Row[] = [
     desc: (
       <>
         AI strategy and production builds for 8 paying clients, including <a href={LINKS.manoApp}>Mano</a> and{' '}
-        <span className="faux-link">Lookr</span>.
+        <a href={LINKS.lookr}>Lookr</a>.
       </>
     ),
   },
@@ -72,14 +73,14 @@ const work: Row[] = [
     label: 'Generative & Agentic AI Integrations Intern at US HealthConnect',
     meta: 'Sep',
     href: LINKS.ushc,
-    desc: 'Built 6 automation workflows and 2 AI agents for finance, compliance, and operations teams, cutting turnaround time 35%.',
+    desc: 'Built 6 automation workflows and 2 AI agents for finance, compliance, and operations, cutting turnaround time 35%.',
   },
   {
     year: '2025',
     label: 'Web Developer at Direct Journeyline Holdings',
     meta: 'Jul',
     href: LINKS.djh,
-    desc: 'Rebuilt the portfolio sites and cut average click paths in half.',
+    desc: 'Rebuilt the company’s portfolio sites and cut the average click path in half.',
   },
 ];
 
@@ -89,28 +90,28 @@ const education: Row[] = [
     label: 'B.S. in Business Administration at the University of South Carolina',
     meta: 'Exp May 2028',
     href: LINKS.moore,
-    desc: 'Finance & Business Analytics at the Darla Moore School, 3.72 GPA.',
+    desc: 'Finance and Business Analytics, Darla Moore School, 3.72 GPA.',
   },
   {
     year: '',
     label: 'Chief Technology Officer & Executive Board at Garnet Fund',
     meta: 'Jul 2026',
     href: LINKS.garnet,
-    desc: 'Executive board member of the University of South Carolina’s first student-run fund, a $100K+ long/short portfolio. Built its risk platform for 35+ members.',
+    desc: 'Built the risk platform for USC’s first student-run fund.',
   },
   {
     year: '',
     label: 'President at Sigma Phi Epsilon, SC Alpha',
     meta: 'Nov 2025',
     href: LINKS.sigep,
-    desc: 'Budget, recruitment, and compliance for 230+ members, leading the campus in GPA and size.',
+    desc: 'Led 230+ members, first on campus in size and GPA.',
   },
   {
     year: '',
     label: 'Alpha Fund Manager at Alpha Kappa Psi',
     meta: 'Jun 2025',
     href: LINKS.akpsi,
-    desc: 'Ran a $23,000 portfolio with 12 analysts, up 12% over six months.',
+    desc: 'Ran a $23,000 portfolio with 12 analysts, up 12% in six months.',
   },
 ];
 
@@ -119,7 +120,7 @@ const additional: Row[] = [
     year: '2026',
     label: 'Stealth',
     meta: 'Aug',
-    desc: 'Internal products I’m building that aren’t public yet.',
+    desc: 'Products I’m building that aren’t public yet.',
   },
 ];
 
@@ -264,7 +265,9 @@ export default function Home({ contributions }: { contributions?: React.ReactNod
   return (
     <main className="page">
       <section className="intro">
-        <PixelPortrait alt="Dot portrait of Preston Schlagheck" />
+        <div className="avatar">
+          <Image src="/headshot2.jpeg" alt="Preston Schlagheck" width={176} height={176} priority quality={95} />
+        </div>
         <header className="masthead">
           <h1 className="name">Preston Schlagheck</h1>
           <p className="subtitle">
@@ -275,27 +278,23 @@ export default function Home({ contributions }: { contributions?: React.ReactNod
 
       <div className="prose">
         <p>
-          Currently, I&rsquo;m Head of Product at <a href={LINKS.manoApp}>Mano Wellness</a>, where I built
-          Manny, a private health coach that reads your wearables, sleep, and nutrition, now used by
-          hundreds of people and corporate clients on <a href={LINKS.manoApp}>iPhone</a> and{' '}
+          I&rsquo;m Head of Product at <a href={LINKS.manoApp}>Mano Wellness</a>, where I built Manny, a
+          private health coach that reads your wearables, sleep, and nutrition. Hundreds of people and
+          several corporate clients use it on <a href={LINKS.manoApp}>iPhone</a> and{' '}
           <a href={LINKS.manoWeb}>web</a>.
         </p>
 
         <p>
-          At <a className="nowrap" href={LINKS.djh}>Direct Journeyline Holdings</a>, I automate month-end
-          reconciliation, reporting, and forecasting, saving the team 10+ hours a week.
+          I also lead AI strategy at <a className="nowrap" href={LINKS.djh}>Direct Journeyline Holdings</a>,
+          where I automate month-end close, reporting, and forecasting for a group of truck parking and
+          logistics companies.
         </p>
 
         <p>
-          Before that I co-founded <a href={LINKS.diffuse}>Diffuse</a> and{' '}
-          <a href={LINKS.cognodes}>CogNodes</a>, building AI products for clients, most recently{' '}
-          <span className="faux-link">Lookr</span>, a fit-based feed that gives live outfit feedback and
-          matches you with people who share your style and niche.
-        </p>
-
-        <p>
-          I&rsquo;m recruiting for Summer 2027 internships in finance, operations, and supply chain, especially
-          roles where finance, data, and AI meet.
+          Before that I co-founded <a href={LINKS.diffuse}>Diffuse</a>, an AI newsroom, and{' '}
+          <a href={LINKS.cognodes}>CogNodes</a>, where we build AI products for clients. The latest is{' '}
+          <a href={LINKS.lookr}>Lookr</a>, a style feed that rates your outfit and connects you with people
+          who dress like you.
         </p>
       </div>
 

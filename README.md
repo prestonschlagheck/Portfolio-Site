@@ -17,4 +17,4 @@ The site runs at http://localhost:3000. Set `NEXT_PUBLIC_SITE_URL` to change the
 
 ## Editing
 
-All the content lives in `src/app/page.tsx`: links at the top, then the `work`, `education` and `additional` rows. The résumé PDF is `public/Preston-Schlagheck-Resume.pdf`.
+All the content lives in `src/app/home.tsx`: links at the top, then the `work`, `education` and `additional` rows. The résumé PDF is `public/Preston-Schlagheck-Resume.pdf`.
