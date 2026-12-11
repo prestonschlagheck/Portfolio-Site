@@ -23,6 +23,8 @@ export default async function Contributions() {
   // Phones show only the most recent weeks so the squares stay readable.
   const PHONE_WEEKS = 39;
   const phoneStart = weeks - PHONE_WEEKS;
+  // A label needs about three columns; any closer to the end, it's right-aligned.
+  const END_COLS = 3;
 
   // A month label sits over the first week whose Sunday falls in that month.
   const monthCols: { col: number; name: string }[] = [];
@@ -45,21 +47,24 @@ export default async function Contributions() {
 
       <div className="contrib">
         <div className="contrib-months" aria-hidden="true">
-          {monthCols.map((m) => (
-            <span
-              key={m.col}
-              className={m.col < phoneStart ? 'contrib-early' : undefined}
-              style={
-                {
-                  '--col': m.col + 1,
-                  '--phone-col': m.col - phoneStart + 1,
-                  translate: `${-INK_LEFT[m.name]}em 0`,
-                } as React.CSSProperties
-              }
-            >
-              {m.name}
-            </span>
-          ))}
+          {monthCols.map((m) => {
+            const end = weeks - m.col < END_COLS;
+            return (
+              <span
+                key={m.col}
+                className={[m.col < phoneStart && 'contrib-early', end && 'contrib-end'].filter(Boolean).join(' ') || undefined}
+                style={
+                  {
+                    '--col': m.col + 1,
+                    '--phone-col': m.col - phoneStart + 1,
+                    translate: end ? undefined : `${-INK_LEFT[m.name]}em 0`,
+                  } as React.CSSProperties
+                }
+              >
+                {m.name}
+              </span>
+            );
+          })}
         </div>
         <div className="contrib-grid" role="img" aria-label={`${total} GitHub contributions in the last year`}>
           {days.map((d, i) => (
