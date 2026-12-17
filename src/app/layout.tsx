@@ -13,7 +13,7 @@ const jakarta = Plus_Jakarta_Sans({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.prestonsch.com";
 
 const description =
-  "Preston Schlagheck is Head of Product at Mano Wellness, CTO at Garnet Fund, and a Finance and Business Analytics student at USC.";
+  "Preston Schlagheck is Head of Product at Mano Wellness, an incoming finance data analyst intern at Anduril, and a Finance and Business Analytics student at USC.";
 
 export async function generateMetadata(): Promise<Metadata> {
   // The total in the query gives the card a new URL whenever it changes, so

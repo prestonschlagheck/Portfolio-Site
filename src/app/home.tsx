@@ -6,6 +6,8 @@ import { useState } from 'react';
 const LINKS = {
   usc: 'https://sc.edu/',
   manoApp: 'https://apps.apple.com/us/app/mano-wellness/id6783495822',
+  manoAndroid: 'https://play.google.com/store/apps/details?id=com.manowellness.mano',
+  anduril: 'https://www.anduril.com/',
   manoWeb: 'https://manowellness.app/',
   garnet: 'https://www.garnetfund.org/',
   djh: 'https://www.directjh.com/',
@@ -35,43 +37,51 @@ interface Row {
 const work: Row[] = [
   {
     year: '2026',
-    label: 'Head of Product at Mano Wellness',
-    meta: 'Sep',
-    href: LINKS.manoApp,
-    desc: 'Leading product on Manny, a private AI health coach that reads your wearables, sleep, and nutrition. Available on iPhone and web.',
+    label: 'Incoming at Anduril Industries',
+    meta: 'Starts May',
+    href: LINKS.anduril,
+    desc: 'Finance Data Analyst Intern',
+    isNew: true,
   },
   {
     year: '2026',
-    label: 'AI Strategy & Automations at Direct Journeyline Holdings',
-    meta: 'May',
+    label: 'Head of Product at Mano Wellness',
+    meta: 'Sep – Present',
+    href: LINKS.manoApp,
+    desc: 'Product lead on Manny, a private AI health coach built on your wearables, sleep, and nutrition.',
+  },
+  {
+    year: '2026',
+    label: 'AI Strategy Intern at Direct Journeyline Holdings',
+    meta: 'May – Sep',
     href: LINKS.djh,
     desc: 'Automating month-end close, reporting, and forecasting across a portfolio of logistics companies.',
   },
   {
     year: '2025',
     label: 'Co-Founder & Lead Engineer at Diffuse',
-    meta: 'Dec',
+    meta: 'Dec – Aug 2026',
     href: LINKS.diffuse,
     desc: 'Built an AI newsroom that one editor runs, reaching close to 40,000 monthly pageviews across 3 sites. Profitable in four months.',
   },
   {
     year: '2025',
     label: 'Co-Founder & AI Strategy Consultant at CogNodes',
-    meta: 'Oct',
+    meta: 'Oct – Aug 2026',
     href: LINKS.cognodes,
     desc: 'AI strategy and production builds for 4 paying clients.',
   },
   {
     year: '2025',
     label: 'Generative & Agentic AI Integrations Intern at US HealthConnect',
-    meta: 'Sep',
+    meta: 'Sep – Mar 2026',
     href: LINKS.ushc,
     desc: 'Built automation workflows and AI agents for finance, compliance, and operations.',
   },
   {
     year: '2025',
     label: 'Web Developer at Direct Journeyline Holdings',
-    meta: 'Jul',
+    meta: 'Jul – May 2026',
     href: LINKS.djh,
     desc: 'Rebuilt the company’s portfolio sites.',
   },
@@ -88,21 +98,21 @@ const education: Row[] = [
   {
     year: '',
     label: 'Chief Technology Officer at Garnet Fund',
-    meta: 'Jul 2026',
+    meta: 'Jul – Dec 2026',
     href: LINKS.garnet,
     desc: 'Built the risk platform for USC’s first student-run fund.',
   },
   {
     year: '',
     label: 'President at Sigma Phi Epsilon, SC Alpha',
-    meta: 'Nov 2025',
+    meta: 'Nov 2025 – Nov 2026',
     href: LINKS.sigep,
     desc: 'Led 230+ members, first on campus in size and GPA.',
   },
   {
     year: '',
     label: 'Alpha Fund Manager at Alpha Kappa Psi',
-    meta: 'Jun 2025',
+    meta: 'Jun – Nov 2025',
     href: LINKS.akpsi,
     desc: 'Ran a $23,000 portfolio with 12 analysts, up 12% in six months.',
   },
@@ -271,22 +281,22 @@ export default function Home({ contributions }: { contributions?: React.ReactNod
 
       <div className="prose">
         <p>
-          I&rsquo;m Head of Product at <a href={LINKS.manoApp}>Mano Wellness</a>, where I built{' '}
+          I study finance and business analytics at USC, and most of what I do sits between money and
+          software. I&rsquo;m Head of Product at <a href={LINKS.manoApp}>Mano Wellness</a>, where I built{' '}
           <a href={LINKS.manoApp}>Manny</a>, a private health coach that reads your wearables, sleep, and
-          nutrition. It&rsquo;s available now on <a href={LINKS.manoApp}>iPhone</a> and{' '}
-          <a href={LINKS.manoWeb}>web</a>, and coming soon to Android.
+          nutrition. It&rsquo;s on <a href={LINKS.manoApp}>iPhone</a>,{' '}
+          <a href={LINKS.manoAndroid}>Android</a>, and <a href={LINKS.manoWeb}>web</a>.
         </p>
 
         <p>
-          I also lead AI strategy at <a className="nowrap" href={LINKS.djh}>Direct Journeyline Holdings</a>,
-          where I automate month-end close, reporting, and forecasting for a portfolio of logistics
-          companies.
+          Before that, I did AI strategy at <a className="nowrap" href={LINKS.djh}>Direct Journeyline Holdings</a>,
+          co-founded <a href={LINKS.diffuse}>Diffuse</a>, co-founded <a href={LINKS.cognodes}>CogNodes</a>, and
+          was CTO of <a href={LINKS.garnet}>Garnet Fund</a>.
         </p>
 
         <p>
-          Before that I co-founded <a href={LINKS.diffuse}>Diffuse</a>, an AI newsroom, and{' '}
-          <a href={LINKS.cognodes}>CogNodes</a>, where we build AI products for clients. At school I&rsquo;m
-          CTO of <a href={LINKS.garnet}>Garnet Fund</a>, USC&rsquo;s first student-run investment fund.
+          This summer, I&rsquo;ll be joining <a href={LINKS.anduril}>Anduril</a> as a finance data analyst
+          intern.
         </p>
       </div>
 
